@@ -1,0 +1,27 @@
+/* Touch. Loaded last on every page.
+   On a phone, a tablet or any coarse pointer every control is at least 44 by 44 CSS pixels,
+   and text fields are 16px so that iOS does not zoom the page when one takes focus. */
+@media (max-width: 1020px), (pointer: coarse) {
+  .skip { padding: 13px 14px; }
+  .nav .logo { min-height: 44px; display: inline-flex; align-items: center; }
+  .nav .pill.sm, .foot .pill.sm { min-height: 44px; }
+
+  /* home: the opening sequence */
+  .jr .j-rail { gap: 0; }
+  .j-rail button { height: 44px; min-width: 32px; }
+  .jr .j-skip { display: flex; align-items: center; min-height: 44px; padding: 0; bottom: 8px; }
+
+  /* home: sections */
+  .shortcuts button, .tabs button, .rs-move, .rchip, .mk-chip, .mk-dot, .mk-all, .mk-more { min-height: 44px; }
+  .rs-step, .rpad { width: 44px; height: 44px; flex: none; }
+  .rfind input, .mk-find input { font-size: 16px; min-height: 46px; }
+  .log .more, .ph-key a, .j-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0; }
+
+  /* footer site map */
+  .foot-in a, .foot-base a { display: flex; align-items: center; min-height: 44px; min-width: 44px; padding-block: 0; }
+  .foot .foot-brand .pill { display: inline-flex; padding-inline: 18px; }
+}
+@media (max-width: 1020px), (pointer: coarse) {
+  /* overlays */
+  .player .p-close, .mk-x, .mk-pad { min-width: 44px; min-height: 44px; }
+}

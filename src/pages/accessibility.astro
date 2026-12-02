@@ -1,0 +1,136 @@
+---
+// The accessibility page, ported from the ASAP design record on 2 December 2026. This file is the source now.
+// A status word here (Available, In development, Planned) is a claim: keep it in step with the product.
+import AsapLayout from '../layouts/AsapLayout.astro';
+---
+
+<AsapLayout page="accessibility" title="Accessibility — ASAP" description="The accessibility statement of the ASAP site: conformance state, measured results, known problems, how to report one and the plan.">
+<header class="ph">
+    <p class="eyebrow">Accessibility</p>
+    <h1>Accessibility statement.</h1>
+    <p class="lead">ASAP commits to making this site accessible, following the French accessibility framework <span lang="fr">RGAA</span> 4.1.2 (<span lang="fr">Référentiel général d’amélioration de l’accessibilité</span>), which applies WCAG 2.1 levels A and AA. This statement applies to this website.</p>
+  </header>
+
+  <nav class="toc" aria-label="On this page"><ul>
+    <li><a href="#statement">Conformance</a></li><li><a href="#results">Results</a></li><li><a href="#issues">Known problems</a></li><li><a href="#method">How we tested</a></li><li><a href="#contact">Report a problem</a></li><li><a href="#recourse">Recourse</a></li><li><a href="#plan">Plan</a></li>
+  </ul></nav>
+
+  <section class="sec" id="statement">
+    <div class="sec-in">
+      <div class="sec-head">
+        <p class="eyebrow">Conformance state</p>
+        <h2>Not compliant yet: the full audit is in progress.</h2>
+        <p>The ASAP site is <strong>not compliant</strong> (<span lang="fr">non conforme</span>) with RGAA 4.1.2. This is the status the framework requires until a complete audit of all 106 criteria, including the tests that need screen readers, has been done and its rate published. It does not mean the site was found inaccessible: the measured results below are the work done so far.</p>
+        <p>The team checked all 106 criteria on the eleven pages of the site. 77 apply: 74 are met on every page and none failed. The other 3 (4.13 media players, 7.1 scripted components, 7.5 status messages) can only be confirmed with a screen reader, which has not been done yet. So no rate is published for now.</p>
+        <p>Statement made on 2 December 2026, from a self-assessment carried out by the ASAP team on 2 December 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="results">
+    <div class="sec-in">
+      <div class="sec-head">
+        <p class="eyebrow">Test results</p>
+        <h2>What was measured, on all eleven pages.</h2>
+        <p>Every number comes from a tool run on 2 December 2026, at desktop width (1440 px) and phone width (390 px, and 320 px where stated). Automated tools find only part of the problems; these results are not a conformance rate.</p>
+      </div>
+      <div class="tbl"><div class="tbl-scroll" tabindex="0" role="region" aria-label="Measured results (scrolls sideways on small screens)">
+        <table>
+          <caption class="vh">Measured results per check</caption>
+          <thead><tr><th scope="col">Check</th><th scope="col">Tool</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">RGAA 4.1.2, all 106 criteria</th><td>Self-assessment of the eleven pages</td><td>74 met, 0 failed, 3 waiting for screen-reader tests, 29 not applicable</td></tr>
+            <tr><th scope="row">RGAA 4.1.2 automatic rules</th><td>Asqatasun 6.0.0-rc.6</td><td>0 failed on every page</td></tr>
+            <tr><th scope="row">WCAG 2.1 A and AA rules</th><td>axe-core 4.14, Chrome and Firefox, 1440 and 390 px</td><td>0 violations</td></tr>
+            <tr><th scope="row">WCAG 2.1 AA rules</th><td>HTML_CodeSniffer 2.5.1</td><td>0 errors</td></tr>
+            <tr><th scope="row">WCAG 2.1 rules</th><td>IBM Equal Access 4.0.34</td><td>0 violations</td></tr>
+            <tr><th scope="row">Valid generated code (RGAA 8.2)</th><td>W3C Nu validator 26.11.17</td><td>0 errors</td></tr>
+            <tr><th scope="row">Browser accessibility issues</th><td>Chrome DevTools Issues</td><td>0 issues</td></tr>
+            <tr><th scope="row">Lighthouse accessibility score</th><td>Lighthouse 13.6.0, phone and desktop</td><td>100 on every page</td></tr>
+            <tr><th scope="row">Text contrast on rendered pixels (RGAA 3.2)</th><td>Pixel contrast measurement, 1440, 390 and 320 px, animations paused and playing, with every menu, dialog, video player, form message and detail opened</td><td>0 texts below the threshold</td></tr>
+            <tr><th scope="row">Contrast of icons and field edges (RGAA 3.3)</th><td>Pixel measurement, 1440 and 390 px</td><td>0 below 3:1</td></tr>
+            <tr><th scope="row">Keyboard only (RGAA 7.3, 10.7, 12.8, 12.9)</th><td>Tab walk of every page, 12 scripted keyboard scenarios</td><td>Every control reached, no trap, 12 of 12 scenarios pass</td></tr>
+            <tr><th scope="row">Reflow at 320 px and at 256 px high (RGAA 10.11)</th><td>Width and height checks, every page</td><td>No horizontal scrolling of the page; fixed bars keep most of the screen free</td></tr>
+            <tr><th scope="row">Nothing moves in “Pause animations” mode (RGAA 13.8)</th><td>Screenshots two seconds apart, three places per page</td><td>0 pixels change on every page</td></tr>
+            <tr><th scope="row">Text spacing, 200 % zoom, styles off (RGAA 10.12, 10.4, 10.2)</th><td>Display-mode checks, every page</td><td>Nothing cut off, no text only in styles</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="issues">
+    <div class="sec-in">
+      <div class="sec-head">
+        <p class="eyebrow">Non-accessible content</p>
+        <h2>Known problems and what is not tested yet.</h2>
+      </div>
+      <h3>Not tested yet</h3>
+      <ul>
+        <li>Use with screen readers (NVDA and JAWS on Windows, VoiceOver on macOS and iOS, TalkBack on Android) has not been tested. Names, states and announcements were checked with automated tools and in the code only. This leaves criteria 4.13, 7.1 and 7.5 open.</li>
+      </ul>
+      <h3>Known problems</h3>
+      <ul>
+        <li>The product videos are silent screen recordings. Each has a written description of what it shows, next to it, and a version with spoken audio description. These descriptions were written by the team and are not yet reviewed by people who use them.</li>
+      </ul>
+      <h3>Exemptions</h3>
+      <p>None claimed.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="method">
+    <div class="sec-in">
+      <div class="sec-head">
+        <p class="eyebrow">How we tested</p>
+        <h2>Technologies, environment and pages.</h2>
+      </div>
+      <ul>
+        <li><strong>Technologies used by the site:</strong> HTML5, CSS, JavaScript, WebGL (illustrations, each with a text alternative), SVG, MP4 and WebM video.</li>
+        <li><strong>Test environment:</strong> Google Chrome 149 and Firefox (Playwright build 1572) on Linux, desktop and phone viewports; forced colours (dark and light) emulated in Chrome.</li>
+        <li><strong>Tools:</strong> axe-core, HTML_CodeSniffer, IBM Equal Access Accessibility Checker, W3C Nu validator, Chrome DevTools Issues, Lighthouse, Asqatasun (RGAA 4.1.2 rules), and our own scripts for text and non-text contrast on rendered pixels, keyboard-only use, display modes and the page inventory used for the manual review.</li>
+        <li><strong>Pages tested:</strong> <a href="/">Home</a>, <a href="/product/">Product</a>, <a href="/platform/">Platform</a>, <a href="/agents/">Agents</a>, <a href="/extensions/">Extensions</a>, <a href="/developers/">Developers</a>, <a href="/company/">Company</a>, <a href="/accessibility/">Accessibility</a>, <a href="/sitemap/">Site map</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="sec-in">
+      <div class="sec-head">
+        <p class="eyebrow">Feedback and contact</p>
+        <h2>Tell us when something blocks you.</h2>
+        <p>If you cannot reach a content or a service, tell us: we will send you the information in another form or fix the page.</p>
+        <p class="method">Placeholder: the accessibility contact address will be published here with the site. It is not live yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="recourse">
+    <div class="sec-in">
+      <div class="sec-head">
+        <p class="eyebrow" lang="fr">Voies de recours</p>
+        <h2>If you got no answer that works for you.</h2>
+        <p>If you reported a problem and did not get an answer you could use, you can contact the French Defender of Rights (<span lang="fr">Défenseur des droits</span>):</p>
+      </div>
+      <ul>
+        <li>Write online: <a href="https://formulaire.defenseurdesdroits.fr/" lang="fr">formulaire du Défenseur des droits</a></li>
+        <li>Meet a delegate in your region: <a href="https://www.defenseurdesdroits.fr/carte-des-delegues" lang="fr">carte des délégués</a></li>
+        <li>Send a letter, free of charge, without a stamp: <span lang="fr">Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="plan">
+    <div class="sec-in">
+      <div class="sec-head">
+        <p class="eyebrow">Plan</p>
+        <h2>What comes next.</h2>
+      </div>
+      <ol>
+        <li>Test with screen readers on Windows, macOS, iOS and Android, with people who use them, then publish the rate of the full RGAA grid.</li>
+        <li>Have the video descriptions reviewed by people who rely on them.</li>
+        <li>Measure again with the same tools after every change to the site.</li>
+        <li>Publish a multi-year accessibility plan (<span lang="fr">schéma pluriannuel</span>) and the yearly action plan once the company is set up.</li>
+      </ol>
+    </div>
+  </section>
+</AsapLayout>

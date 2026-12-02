@@ -1,0 +1,94 @@
+---
+// The developers page, ported from the ASAP design record on 2 December 2026. This file is the source now.
+// A status word here (Available, In development, Planned) is a claim: keep it in step with the product.
+import AsapLayout from '../layouts/AsapLayout.astro';
+---
+
+<AsapLayout page="developers" title="Developers — ASAP" description="Documentation, architecture, test suites and source code for ASAP. More than 140 pages of documentation, public code, and a conformance battery for every data engine.">
+<header class="ph">
+    <p class="eyebrow">Developers</p>
+    <h1>Read it, run it, <span class="muted">check it yourself.</span></h1>
+    <p class="lead">ASAP is built in the open. The documentation runs to more than 140 pages, the code is public, and the checks behind every “Available” on this site can be run again by anyone.</p>
+    <p class="ctas"><a class="pill" href="/docs/">Open the documentation</a><a class="pill glass" href="https://github.com/Univers42" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a></p>
+  </header>
+
+  <nav class="toc" aria-label="On this page"><ul>
+    <li><a href="#docs">Documentation</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#tests">Testing</a></li><li><a href="#source">Source code</a></li>
+  </ul></nav>
+
+  <section class="sec" id="docs">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Documentation</p>
+        <h2>Twelve sections, 145 pages.</h2>
+        <p>From a first install to the internals of the data layer. Page counts were taken from the documentation source on 2 December 2026.</p>
+      </div>
+      <ul class="cards" data-reveal>
+        <li class="card"><span class="tag">15 pages</span><h3>Guides</h3><ul><li>Getting started</li><li>Installation and prerequisites</li><li>Health checks</li><li>Common failure modes</li></ul></li>
+        <li class="card"><span class="tag">13 pages</span><h3>Workspace</h3><ul><li>The workspace shell</li><li>Command palette</li><li>Splittable grid</li><li>Deep links</li></ul></li>
+        <li class="card"><span class="tag">13 pages</span><h3>Editor</h3><ul><li>What the block editor is</li><li>Block types</li><li>Slash commands</li><li>Tables</li></ul></li>
+        <li class="card"><span class="tag">14 pages</span><h3>Databases</h3><ul><li>Supported engines</li><li>Create, read, update and delete across engines</li><li>Table view</li><li>Charts</li></ul></li>
+        <li class="card"><span class="tag">12 pages</span><h3>Graph</h3><ul><li>The graph model</li><li>A graph across engines</li><li>Semantic zoom</li><li>Performance tuning</li></ul></li>
+        <li class="card"><span class="tag">12 pages</span><h3>Messenger</h3><ul><li>Overview</li><li>Channels</li><li>Direct messages</li><li>Real-time delivery</li></ul></li>
+        <li class="card"><span class="tag">12 pages</span><h3>Collaboration</h3><ul><li>Permission masks</li><li>Groups</li><li>People directory</li><li>Shared live collaboration</li></ul></li>
+        <li class="card"><span class="tag">13 pages</span><h3>Architecture</h3><ul><li>Three languages, three layers</li><li>Control, data and application layers</li><li>How a page edit travels</li><li>Directory map</li></ul></li>
+        <li class="card"><span class="tag">14 pages</span><h3>Backend</h3><ul><li>The Go control layer</li><li>The Rust data layer</li><li>The API gateway</li><li>Verification gates</li></ul></li>
+        <li class="card"><span class="tag">13 pages</span><h3>Platform</h3><ul><li>Security model</li><li>Row-level security</li><li>Continuous integration</li><li>Supply-chain lockdown</li></ul></li>
+        <li class="card"><span class="tag">12 pages</span><h3>Design</h3><ul><li>Design system</li><li>Token architecture</li><li>Light and dark themes</li><li>Accessibility and contrast</li></ul></li>
+        <li class="card"><span class="tag">2 pages</span><h3>Reference</h3><ul><li>Markup reference</li><li>Style showcase</li></ul></li>
+      </ul>
+      <div class="note" data-reveal><strong>Read this first</strong><p>The documentation is published today on our current site, still under the product’s earlier name. It moves to ASAP with the rest of the site. Documentation describes the code: a topic appearing there is not a statement that a feature has passed our checks. The status labels on the <a href="/product/">Product</a> and <a href="/platform/">Platform</a> pages are.</p></div>
+      <p class="gap-above" data-reveal><a class="more" href="/docs/">Open the documentation</a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="architecture">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Architecture</p>
+        <h2>A workspace on top of a three-layer platform.</h2>
+        <p>The workspace is a web application. Under it, the platform is divided by job, and each part is written in the language that suits that job.</p>
+      </div>
+      <ol class="steps plain four" data-reveal>
+        <li><p class="step-k">Workspace · TypeScript, React</p><h3>The workspace</h3><p>The block editor, database views, messaging, the graph and the agent pane. The whiteboard is Rust compiled to WebAssembly.</p></li>
+        <li><p class="step-k">Application · TypeScript</p><h3>Application layer</h3><p>Services for permissions, query routing, schema, sessions and storage, and the agent service.</p></li>
+        <li><p class="step-k">Data · Rust</p><h3>Data layer</h3><p>A router and a pool of adapters, one per engine. Attribute-based access rules are enforced here.</p></li>
+        <li><p class="step-k">Control · Go</p><h3>Control layer</h3><p>Tenants, provisioning, organisations, teams, authorisation, metering and backup.</p></li>
+      </ol>
+      <div class="note" data-reveal><strong>Where it stands</strong><p>The data layer is being moved from TypeScript to Rust and the move is still in progress. Seven data sources have passed the conformance battery; see <a href="/platform/#engines">the results</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="tests">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Testing</p>
+        <h2>How we test, and what we ran ourselves.</h2>
+        <p>A capability becomes Available on this site only after it has passed the checks that apply to it. These are the suites behind that rule.</p>
+      </div>
+      <ul class="cards four" data-reveal>
+        <li class="card"><div class="big">326</div><h3>Browser test files</h3><p>End-to-end tests for the workspace, written with Playwright.</p></li>
+        <li class="card"><div class="big">229</div><h3>Agent service tests</h3><p>Conversations, streamed runs, tool calls and the approval step before a write.</p></li>
+        <li class="card"><div class="big">140</div><h3>Control layer test files</h3><p>Tests for the Go services that manage tenants and access.</p></li>
+        <li class="card"><div class="big">76<span class="unit">/ 0</span></div><h3>Conformance checks</h3><p>Passed and failed across seven data sources, run on 1 December 2026.</p></li>
+      </ul>
+      <div class="note" data-reveal><strong>What we ran</strong><p>The first three figures are counts from the public code, read at the versions of 23 and 28 November 2026. We did not run those suites ourselves. The conformance battery we ran ourselves, engine by engine, against real engines in containers (DynamoDB against its local emulator). It checks create, read, update and delete, upsert, atomic batches, aggregates, filtering, transactions and introspection, and it checks honesty: an operation an adapter says it does not support must fail.</p></div>
+      <p class="gap-above" data-reveal><a class="more" href="/platform/#engines">Results, engine by engine</a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="source">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Source code</p>
+        <h2>Public by default.</h2>
+        <p>The workspace and the platform are developed in public repositories. Public code shows how the product is built. It is not, by itself, a claim that every part is ready for production; that is what the status labels are for.</p>
+      </div>
+      <div class="next" data-reveal>
+        <a class="card" href="https://github.com/Univers42" rel="noopener"><span class="tag">GitHub <span aria-hidden="true">↗</span></span><h3>The repositories</h3><p>Workspace, platform and this website.</p></a>
+        <a class="card" href="/platform/#access"><span class="tag">Platform</span><h3>Tokens and keys</h3><p>Personal access tokens, SSH and GPG keys.</p></a>
+        <a class="card" href="/agents/#mcp"><span class="tag">Agents</span><h3>MCP server</h3><p>Let external AI tools work with your workspace.</p></a>
+      </div>
+    </div>
+  </section>
+</AsapLayout>

@@ -1,0 +1,109 @@
+---
+// The agents page, ported from the ASAP design record on 2 December 2026. This file is the source now.
+// A status word here (Available, In development, Planned) is a claim: keep it in step with the product.
+import AsapLayout from '../layouts/AsapLayout.astro';
+import { counts as n } from '../data/asap/extensions';
+---
+
+<AsapLayout page="agents" title="Agents — ASAP" description="Five agents are built into the ASAP workspace. They propose, a person decides: every write waits for approval, and memory is kept only when you approve it." player>
+<header class="ph">
+    <p class="eyebrow">Agents</p>
+    <h1>Agents that ask first. <span class="muted">They propose, you decide.</span></h1>
+    <p class="lead">Five agents work inside the workspace today, each with one speciality. Nothing an agent changes is saved until a person approves it, and nothing is remembered unless you say so.</p>
+    <p class="ctas"><a class="pill" href="/#cta">Get early access</a><a class="pill glass" href="/#agents">Meet them on the home page</a></p>
+    <p class="ph-key"><span class="st ok">Available</span><span>inside the workspace.</span><span class="st plan">Planned</span><span>acting across other systems.</span></p>
+  </header>
+
+  <nav class="toc" aria-label="On this page"><ul>
+    <li><a href="#team">The team</a></li><li><a href="#approval">Approval</a></li><li><a href="#memory">Memory</a></li><li><a href="#skills">Skills</a></li>
+    <li><a href="#mcp">MCP server</a></li><li><a href="#models">Model key</a></li><li><a href="#planned">Planned</a></li>
+  </ul></nav>
+
+  <section class="sec" id="team">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="label"><span class="eyebrow">The built-in team</span><span class="st ok">Available</span></p>
+        <h2>Five agents, one job each.</h2>
+        <p>They live in the workspace, next to the pages and tables they work on. Ask one from the top bar, or from the assistant pane.</p>
+      </div>
+      <ul class="cards" data-reveal>
+        <li class="card"><span class="tag">General agent</span><h3>Assistant</h3><p>Answers questions about anything in the workspace and can hand you to a specialist.</p></li>
+        <li class="card"><span class="tag">Database agent</span><h3>Architect</h3><p>Shapes your tables. Every change it proposes waits for your approval.</p></li>
+        <li class="card"><span class="tag">Doc agent</span><h3>Writer</h3><p>Drafts pages next to the work they describe.</p></li>
+        <li class="card"><span class="tag">Analysis agent</span><h3>Analyst</h3><p>Reads across your workspace and shows what it found.</p></li>
+        <li class="card"><span class="tag">Guide agent</span><h3>Guide</h3><p>Shows you around the product.</p></li>
+        <li class="card"><span class="tag">Every answer shows its work</span><h3>Nothing hidden in a run</h3><p>A run names the model that answered and shows its reasoning. You can retry it, ask another agent, or have the answer read aloud.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="approval">
+    <div class="sec-in split">
+      <div class="split-copy" data-reveal>
+        <p class="label"><span class="eyebrow">Approval</span><span class="st ok">Available</span></p>
+        <h2>Every write waits for a person.</h2>
+        <p>An agent can read, compare and draft on its own. The moment it wants to change something, it stops and shows you exactly what would change.</p>
+        <ol class="ticks">
+          <li><strong>It proposes.</strong> You see each change before anything is saved.</li>
+          <li><strong>You decide.</strong> Approve or reject.</li>
+          <li><strong>Only then is it written.</strong> A rejected proposal changes nothing.</li>
+        </ol>
+        <div class="note"><strong>What we checked</strong><p>We asked the assistant questions in a live workspace and it answered with a reasoning model. The approval step is in the interface and in the agent service’s code, which carries 229 tests. We have not yet run an approval from start to finish ourselves.</p></div>
+      </div>
+      <div data-reveal>
+        <div class="vidbox"><a class="vid" href="/asap/motion/media/assistant.mp4" data-webm="/asap/motion/media/assistant-960.webm" data-title="Asking an agent" data-tx="assistant" data-ad="/asap/motion/media/assistant-ad.mp4"><img src="/asap/site/img/ui-assistant.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Asking an agent</strong><span>Screen recording · 0:17</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Asking an agent</span></summary>
+<p class="tx-note">Silent screen recording, 0:17. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Assistant tab, new chat: “Good evening, Demo” and “How can I help you today?” above an “Ask ASAP AI…” box.</li>
+  <li><time datetime="PT3S">0:03</time> Typed: “Draft a follow-up plan for the five largest open invoices”.</li>
+  <li><time datetime="PT8S">0:08</time> Below the box: “Get better answers from your apps”, “Connect your own model”, Slack, Gmail, Google Drive, GitHub, Linear.</li>
+  <li><time datetime="PT11S">0:11</time> The pointer hovers the shortcuts “Summarize the open page”, “Catch up on this week”, “Find what I wrote” and “Draft a page”. The prompt is not sent.</li>
+</ol>
+<p class="tx-ad"><a href="/asap/motion/media/assistant-ad.mp4">Asking an agent, version with spoken audio description (MP4, 0:17)</a></p></details></div>
+        <p class="figcap">The assistant pane in the Acme demo workspace.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="memory">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Memory and skills</p>
+        <h2>They learn what you let them learn.</h2>
+      </div>
+      <ul class="cards two" data-reveal>
+        <li class="card"><span class="st ok">Available</span><h3>Memory you approve</h3><p>When an agent thinks a fact is worth keeping, it asks. The fact is stored only after you approve it, and the memory panel lists what is kept.</p></li>
+        <li class="card" id="skills"><span class="st ok">Available</span><h3>Skills you write</h3><p>Teach the agents a new job by importing a skill file: a plain text file, written by you, that describes how the job is done.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="mcp">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Connect</p>
+        <h2>Open in both directions.</h2>
+        <p>Use the model you choose inside ASAP, and let the AI tools you already use reach your workspace.</p>
+      </div>
+      <ul class="cards two" data-reveal>
+        <li class="card"><span class="st ok">Available</span><h3>An MCP server</h3><p>ASAP can expose your workspace over the Model Context Protocol, so external AI tools that speak it can work with your pages and data. It is a switch in the settings, and it is yours to turn on.</p></li>
+        <li class="card" id="models"><span class="st ok">Available</span><h3>Your own model key</h3><p>Bring your own key for the model provider you prefer. Keys stay on the server.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="planned">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="label"><span class="eyebrow">Next</span><span class="st plan">Planned</span></p>
+        <h2>Agents across the systems you already use.</h2>
+        <p>Today the agents work inside the workspace. Acting in other systems, such as posting to a team chat, is not built yet. We will mark it available when it has passed its checks, and not before. No date is promised.</p>
+      </div>
+      <div class="next" data-reveal>
+        <a class="card" href="/extensions/"><span class="tag">Extensions</span><h3>What connects today</h3><p>{n.ok} available, {n.dev} in development, {n.plan} planned.</p></a>
+        <a class="card" href="/platform/#permissions"><span class="tag">Platform</span><h3>Permissions</h3><p>Roles, clearance levels, field masks and a live decision test.</p></a>
+        <a class="card" href="/company/#claims"><span class="tag">Company</span><h3>How we label claims</h3><p>What Available, In development and Planned mean here.</p></a>
+      </div>
+    </div>
+  </section>
+</AsapLayout>

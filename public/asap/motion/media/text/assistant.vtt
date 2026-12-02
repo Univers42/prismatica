@@ -1,0 +1,17 @@
+WEBVTT - text descriptions (kind: descriptions) for assistant.mp4, video only, no audio
+
+assistant-1
+00:00:00.000 --> 00:00:03.000
+Assistant: “How can I help you today?”
+
+assistant-2
+00:00:03.000 --> 00:00:08.000
+Typed: “Draft a follow-up plan for the five largest open invoices”.
+
+assistant-3
+00:00:08.000 --> 00:00:11.500
+Connectors offered: Slack, Gmail, Google Drive, GitHub, Linear.
+
+assistant-4
+00:00:11.500 --> 00:00:17.134
+Pointer hovers four shortcuts, from “Summarize the open page” to “Draft a page”.
