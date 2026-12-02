@@ -4,46 +4,37 @@
 // what portal.ts and its tests look up — restyle freely, rename nothing.
 
 import { authConfig } from '../lib/auth-config';
-import { APP_GLYPH_PATHS } from '../data/app-glyphs';
 import { loginApproveMarkup } from './portal-login-approve';
 import { loginCodeMarkup } from './portal-login-code';
 import { oauthMarkup } from './portal-oauth';
 import type { PortalMode } from './portal';
 
-// Mirrors components/brand/PrismaticaLogo.astro (decorative variant).
-const LOGO = `<svg class="prismatica-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><path d="M14.4 16c.9-.78 2.3-.78 3.2 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="11" cy="16" r="8" stroke="currentColor" stroke-width="1.65"/><circle cx="21" cy="16" r="8" stroke="currentColor" stroke-width="1.65"/><circle cx="11" cy="16" r="3" fill="var(--prismatica-logo-left)"/><circle cx="21" cy="16" r="3" fill="var(--prismatica-logo-right)"/></svg>`;
+// The ASAP mark: an A whose crossbar is the "one line". Decorative; the name is written beside it.
+const LOGO = `<svg class="portal-brand__mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="portal-brand__a" d="M21 104 L50 16 H70 L99 104 H80.5 L60 41.5 L39.5 104 Z"/><rect class="portal-brand__line" x="10" y="66" width="100" height="14" rx="7"/><circle class="portal-brand__line" cx="10" cy="73" r="9.5"/><circle class="portal-brand__line" cx="110" cy="73" r="9.5"/></svg>`;
 
 const CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
 // One SVG; the slash shows once the password is visible (aria-pressed="true").
 const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="portal-eye__slash" d="M4 20L20 4"/></svg>';
 
+export const LOGIN_NOTE = 'Sign in with your ASAP account to open your workspace.';
+
 const TICK = '<span class="portal-check" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span>';
 
-// Six apps around one account: the dialog's side panel on wide screens.
-function orbitMarkup(): string {
-	const apps = Object.keys(APP_GLYPH_PATHS) as (keyof typeof APP_GLYPH_PATHS)[];
-	const nodes = apps.map((app, index) => {
-		const angle = (-90 + index * 60) * (Math.PI / 180);
-		const x = (160 + Math.cos(angle) * 112).toFixed(1);
-		const y = (160 + Math.sin(angle) * 112).toFixed(1);
-		const glyph = APP_GLYPH_PATHS[app].map((d) => `<path d="${d}"/>`).join('');
-		return {
-			wire: `<path class="portal-orbit__wire" d="M${x} ${y}L160 160"/><path class="portal-orbit__flow portal-orbit__flow--${index}" d="M${x} ${y}L160 160" pathLength="1"/>`,
-			node: `<g class="portal-orbit__node" transform="translate(${x} ${y})"><rect x="-23" y="-23" width="46" height="46" rx="13"/><g class="portal-orbit__glyph" transform="translate(-11 -11) scale(0.917)">${glyph}</g></g>`,
-		};
-	});
-	return `
-		<svg class="portal-orbit" viewBox="0 0 320 320" focusable="false">
-			<circle class="portal-orbit__ring" cx="160" cy="160" r="112"/>
-			<circle class="portal-orbit__ring portal-orbit__ring--far" cx="160" cy="160" r="150"/>
-			${nodes.map((node) => node.wire).join('')}
-			${nodes.map((node) => node.node).join('')}
-			<circle class="portal-orbit__halo" cx="160" cy="160" r="40"/>
-			<circle class="portal-orbit__core" cx="160" cy="160" r="34"/>
-			<g transform="translate(140 140) scale(1.25)">${LOGO.replace('class="prismatica-logo"', 'class="portal-orbit__logo" width="32" height="32"')}</g>
-		</svg>`;
-}
+// The story beside the form on wide screens. Each line is a capability the product has today.
+const ASIDE = `
+				<aside class="portal__aside" aria-label="About your ASAP account">
+					<div class="portal__story" data-sky-quiet>
+					<p class="portal__kicker">ASAP account</p>
+					<p class="portal__aside-title">One account for your whole workspace.</p>
+					<ul class="portal__points">
+						<li>Pages, databases, whiteboard and messages in one place.</li>
+						<li>Your data stays in its engine: ASAP reads and writes it in place.</li>
+						<li>Agents ask before they act: a person approves what they propose.</li>
+					</ul>
+					<p class="portal__aside-text">A sign-in from an unknown browser can ask for your approval by email.</p>
+					</div>
+				</aside>`;
 
 export function createPortalMarkup(mode: PortalMode): string {
 	const quick = mode === 'connect';
@@ -54,14 +45,18 @@ export function createPortalMarkup(mode: PortalMode): string {
 	return `
 		<dialog id="portal" class="portal portal--${quick ? 'quick' : 'start'}" aria-labelledby="portal-title">
 			<div class="portal__frame">
+				<canvas class="portal-ribbon" data-portal-sky aria-hidden="true"></canvas>
+				<div class="portal__card">
+				<span class="portal__halo" aria-hidden="true"></span>
+				<span class="portal__shine" aria-hidden="true"></span>
 				<section class="portal__main" aria-label="Your account">
 					<header class="portal__bar">
-						<span class="portal-brand">${LOGO}<span>Prismatica</span></span>
+						<span class="portal-brand">${LOGO}<span>ASAP</span></span>
 						<button class="portal__close" type="button" aria-label="Close" data-close-portal>${CLOSE}</button>
 					</header>
 					<div class="portal-login-area">
 						<h2 id="portal-title" class="portal__title" data-auth-title>${quick ? 'Open your workspace' : 'Create your workspace'}</h2>
-						<p class="portal-note" data-auth-note>${quick ? 'Sign in to connect Prismatica with the osionos app.' : registerNote}</p>
+						<p class="portal-note" data-auth-note>${quick ? LOGIN_NOTE : registerNote}</p>
 						<div class="portal-auth-switch" role="group" aria-label="Account mode">
 							<button class="portal-auth-switch__button" type="button" data-auth-switch="register" aria-pressed="${quick ? 'false' : 'true'}">Create account</button>
 							<button class="portal-auth-switch__button" type="button" data-auth-switch="login" aria-pressed="${quick ? 'true' : 'false'}">Sign in</button>
@@ -111,7 +106,7 @@ export function createPortalMarkup(mode: PortalMode): string {
 								</label>
 								<label class="checkbox-label" for="portal-newsletter-consent">
 									<input id="portal-newsletter-consent" name="newsletterConsent" type="checkbox" />${TICK}
-									<span>Keep me updated on Prismatica product updates (optional)</span>
+									<span>Email me product release news (optional)</span>
 								</label>
 							</div>
 							<div class="portal-turnstile-wrapper" data-turnstile-slot>
@@ -125,11 +120,7 @@ export function createPortalMarkup(mode: PortalMode): string {
 						${loginApproveMarkup()}
 					</div>
 				</section>
-				<aside class="portal__aside" aria-hidden="true">
-					${orbitMarkup()}
-					<p class="portal__aside-title">One account. Every app.</p>
-					<p class="portal__aside-text">Pages, boards, mail and calendar open in the same workspace the moment you sign in.</p>
-				</aside>
+				</div>${ASIDE}
 			</div>
 		</dialog>
 	`;

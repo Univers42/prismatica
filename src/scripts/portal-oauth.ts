@@ -6,9 +6,11 @@ export type OAuthProvider = 'google' | 'github';
 
 type ProviderMark = { label: string; viewBox: string; paths: ReadonlyArray<readonly [d: string, fill: string]> };
 
-// Logo-only buttons: the brand mark is what people recognise, the name lives in aria-label and in
-// the hover/focus tooltip. Google's mark keeps its four brand colours (their guidelines forbid
-// recolouring it); GitHub's follows the text colour so it stays visible in both themes.
+// Each button shows the brand mark and "Continue with <provider>", which is also its accessible
+// name; where the screen is short the buttons sit side by side and show the provider's name only
+// (still part of the accessible name). The description says what the button does; it is read by
+// assistive tech and never pops up. Google's mark keeps its four brand colours (their guidelines
+// forbid recolouring it); GitHub's follows the text colour.
 const PROVIDER_MARKS: Record<OAuthProvider, ProviderMark> = {
 	google: {
 		label: 'Google',
@@ -114,7 +116,13 @@ function providerButton(provider: OAuthProvider): HTMLButtonElement {
 	tooltip.setAttribute('role', 'tooltip');
 	tooltip.textContent = `Sign in or create your account with ${label}`;
 	button.setAttribute('aria-describedby', tooltip.id);
-	button.append(providerLogo(PROVIDER_MARKS[provider]), tooltip);
+	const lead = document.createElement('span');
+	lead.className = 'portal-oauth__lead';
+	lead.textContent = 'Continue with ';
+	const text = document.createElement('span');
+	text.className = 'portal-oauth__label';
+	text.append(lead, label);
+	button.append(providerLogo(PROVIDER_MARKS[provider]), text, tooltip);
 	return button;
 }
 

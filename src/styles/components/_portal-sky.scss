@@ -1,103 +1,202 @@
-// Sign-in dialog: the card sizes and the night-sky side panel (the six apps
-// orbiting one account). The panel uses the hero's local sky colours,
-// declared on dialog.portal in _portal-dialog.scss.
+// Sign-in dialog: the stage. The frame is a dark scene; ASAP's "one line" is
+// drawn behind everything on a canvas (scripts/portal-sky.ts); the form sits
+// on a frosted card; on wide screens the story stands beside it, on a patch
+// the canvas keeps dark. Local colours on purpose: the scene is the same in
+// every site theme. Everything that moves stops under reduced motion and
+// under the site's "pause motion" switch.
+
+@property --portal-angle {
+	syntax: '<angle>';
+	inherits: false;
+	initial-value: 0deg;
+}
+
+.portal__frame {
+	isolation: isolate;
+	grid-template-rows: minmax(0, 1fr);
+	background:
+		radial-gradient(55% 45% at 82% 18%, rgb(35 64 200 / 24%), transparent 70%),
+		radial-gradient(50% 40% at 70% 92%, rgb(35 64 200 / 26%), transparent 70%),
+		radial-gradient(40% 35% at 6% 50%, rgb(91 124 255 / 10%), transparent 70%),
+		#050608;
+}
+
+.portal-ribbon {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 1.6s ease;
+
+	&.is-on {
+		opacity: 1;
+	}
+}
+
+// The card has no fill of its own: a frosted layer behind the form, a halo
+// behind that, a ring of light in front. All four share one grid cell, so the
+// card needs no positioning and the close button can float over the frame.
+// It is as tall as its step: on a phone a short step leaves the line in view
+// below it, a long one fills the screen and scrolls inside.
+.portal__card {
+	isolation: isolate;
+	display: grid;
+	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+	align-self: start;
+	min-height: 0;
+	max-height: 100%;
+	border-radius: 0 0 28px 28px;
+
+	> *,
+	&::before {
+		grid-area: 1 / 1;
+		border-radius: inherit;
+	}
+
+	&::before {
+		content: '';
+		z-index: -1;
+		background: linear-gradient(180deg, rgb(20 22 29 / 78%), rgb(13 14 19 / 88%));
+		box-shadow: inset 0 -1px 0 rgb(255 255 255 / 10%), 0 30px 70px -30px rgb(0 0 0 / 90%);
+		backdrop-filter: blur(30px) saturate(150%);
+		pointer-events: none;
+	}
+
+	&.is-morphing .portal__main {
+		overflow: hidden;
+	}
+}
+
+// A long step scrolls inside the card: its last lines fade out until the end is reached.
+.portal__main::after {
+	content: '';
+	position: sticky;
+	bottom: 0;
+	z-index: 1;
+	height: 3.5rem;
+	margin-top: -3.5rem;
+	border-radius: inherit;
+	background: linear-gradient(transparent, rgb(13 14 19 / 96%));
+	opacity: 0;
+	pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+	.portal__main::after {
+		animation: portal-more linear both;
+		animation-timeline: scroll(nearest block);
+		animation-range: calc(100% - 3rem) 100%;
+	}
+}
+
+// Shown while a request is running (the submit button carries aria-busy).
+.portal__halo {
+	z-index: -2;
+	margin: 6px;
+	background: conic-gradient(from var(--portal-angle), #2340c8, #8ea2ff, #d6ddff, #5b4bff, #2340c8);
+	filter: blur(26px);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 700ms ease;
+	animation: portal-turn 3.6s linear infinite paused;
+}
+
+// A light that wanders along a 1px ring: the padding box is masked out, the
+// border box stays (Magic UI "shine-border", MIT, adapted).
+.portal__shine {
+	z-index: 1;
+	display: none;
+	padding: 1px;
+	background: radial-gradient(transparent, transparent, #8ea2ff, #d6ddff, transparent, transparent) 0 0 / 300% 300%;
+	opacity: 0.5;
+	pointer-events: none;
+	mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+	transition: opacity 600ms ease;
+	animation: portal-shine 14s linear infinite;
+}
+
+.portal__card:has([aria-busy='true']) {
+	.portal__halo {
+		opacity: 0.7;
+		animation-play-state: running;
+	}
+
+	.portal__shine {
+		opacity: 1;
+		animation-duration: 3.2s;
+	}
+}
 
 .portal__aside {
 	display: none;
 }
 
-.portal-orbit {
-	width: min(100%, 320px);
-	overflow: visible;
-}
-
-.portal-orbit__ring {
-	fill: none;
-	stroke: color-mix(in srgb, var(--portal-sky-text) 12%, transparent);
-}
-
-.portal-orbit__ring--far {
-	stroke-dasharray: 2 6;
-}
-
-.portal-orbit__wire {
-	stroke: color-mix(in srgb, var(--portal-sky-text) 20%, transparent);
-}
-
-.portal-orbit__flow {
-	fill: none;
-	stroke: var(--portal-signal);
-	stroke-width: 2;
-	stroke-linecap: round;
-	stroke-dasharray: 0.14 1;
-	stroke-dashoffset: 0.14;
-	animation: portal-flow 3.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-}
-
-.portal-orbit__flow--1 {
-	animation-delay: -0.6s;
-}
-
-.portal-orbit__flow--2 {
-	animation-delay: -1.9s;
-}
-
-.portal-orbit__flow--3 {
-	animation-delay: -1.2s;
-}
-
-.portal-orbit__flow--4 {
-	animation-delay: -2.7s;
-}
-
-.portal-orbit__flow--5 {
-	animation-delay: -0.3s;
-}
-
-.portal-orbit__node rect {
-	fill: var(--portal-sky-text);
-	filter: drop-shadow(0 6px 14px rgb(0 0 0 / 45%));
-}
-
-.portal-orbit__glyph {
-	fill: none;
-	stroke: var(--portal-sky-ink);
-	stroke-width: 1.9;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-}
-
-.portal-orbit__core {
-	fill: var(--portal-signal);
-}
-
-.portal-orbit__halo {
-	fill: none;
-	stroke: var(--portal-signal);
-	stroke-width: 1.5;
-	transform-box: fill-box;
-	transform-origin: center;
-	animation: portal-halo 2.8s ease-out infinite;
-}
-
-.portal-orbit__logo {
-	color: var(--portal-sky-text);
+.portal__kicker {
+	margin: 0 0 0.9rem;
+	font: 500 0.78rem/1 'JetBrains Mono', ui-monospace, monospace;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--portal-signal);
 }
 
 .portal__aside-title {
-	margin: 0.5rem 0 0;
-	font-size: 1.5rem;
-	font-weight: 650;
-	letter-spacing: -0.02em;
-	color: var(--portal-sky-text);
+	margin: 0 0 1.6rem;
+	font-size: clamp(2rem, 3.4vw, 2.9rem);
+	font-weight: 700;
+	line-height: 1.04;
+	letter-spacing: -0.035em;
+	color: #fff;
+	text-wrap: balance;
+}
+
+.portal__points {
+	display: grid;
+	gap: 0.85rem;
+	margin: 0;
+	padding: 0;
+	font-size: 1rem;
+	line-height: 1.5;
+	color: #b4b8c1;
+	list-style: none;
+
+	li {
+		position: relative;
+		padding-inline-start: 2.1rem;
+	}
+
+	li::before {
+		content: '';
+		position: absolute;
+		inset-block-start: 1px;
+		inset-inline-start: 0;
+		width: 22px;
+		height: 22px;
+		border-radius: 7px;
+		background: rgb(142 162 255 / 14%);
+		box-shadow: inset 0 0 0 1px rgb(142 162 255 / 35%);
+	}
+
+	li::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 8px;
+		inset-inline-start: 7px;
+		width: 8px;
+		height: 4px;
+		border-block-end: 2px solid var(--portal-signal);
+		border-inline-start: 2px solid var(--portal-signal);
+		transform: rotate(-45deg);
+	}
 }
 
 .portal__aside-text {
-	max-width: 30ch;
-	margin: 0;
-	font-size: 0.95rem;
+	margin: 1.4rem 0 0;
+	font-size: 0.875rem;
 	line-height: 1.5;
-	color: color-mix(in srgb, var(--portal-sky-text) 70%, transparent);
+	color: #a6aab4;
 }
 
 @keyframes portal-in {
@@ -107,35 +206,38 @@
 	}
 }
 
-@keyframes portal-flow {
-	to {
-		stroke-dashoffset: -1;
+@keyframes portal-rise {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
 	}
 }
 
-@keyframes portal-halo {
+@keyframes portal-more {
 	from {
-		opacity: 0.8;
-		transform: scale(1);
+		opacity: 1;
 	}
 
 	to {
 		opacity: 0;
-		transform: scale(1.7);
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.portal__frame,
-	.portal-orbit__flow,
-	.portal-orbit__halo {
-		animation: none;
+@keyframes portal-turn {
+	to {
+		--portal-angle: 360deg;
 	}
 }
 
-:root.motion-paused .portal-orbit__flow,
-:root.motion-paused .portal-orbit__halo {
-	animation-play-state: paused;
+@keyframes portal-shine {
+	0%,
+	100% {
+		background-position: 0 0;
+	}
+
+	50% {
+		background-position: 100% 100%;
+	}
 }
 
 // A centred card once there is room around it.
@@ -145,30 +247,91 @@
 	}
 
 	.portal__frame {
-		width: min(30rem, 100%);
-		height: min(100%, 56rem);
-		border: 1px solid var(--system-dialog-border);
-		border-radius: 22px;
-		box-shadow: 0 40px 120px -30px rgb(0 0 0 / 60%);
+		width: min(31rem, 100%);
+		height: auto;
+		max-height: 100%;
+		border-radius: 28px;
+		box-shadow: 0 0 0 1px rgb(255 255 255 / 9%), 0 50px 130px -40px rgb(0 0 0 / 90%);
 	}
 
+	.portal__card {
+		align-self: stretch;
+		border-radius: 28px;
+
+		&::before {
+			box-shadow: none;
+		}
+	}
+
+	.portal__shine {
+		display: block;
+	}
+
+	// The brand sits on the form's left edge (the form is 27rem wide, centred, 2rem of padding).
 	.portal__bar {
 		position: static;
+		padding: 1.25rem 1.25rem 0 max(2rem, calc((100% - 27rem) / 2 + 2rem));
 		border-bottom: 0;
-		background: transparent;
 	}
 
 	.portal-login-area {
-		padding-inline: 2rem;
+		padding: 1.1rem 2rem 2.25rem;
+	}
+
+	.portal__title {
+		font-size: 1.85rem;
+	}
+
+	// The bar scrolls away with the form here, so the top edge fades too once the form has moved.
+	.portal__main {
+		grid-template-rows: auto auto 1fr;
+
+		&::before {
+			content: '';
+			position: sticky;
+			top: 0;
+			z-index: 1;
+			height: 2.5rem;
+			margin-bottom: -2.5rem;
+			border-radius: inherit;
+			background: linear-gradient(rgb(21 23 30 / 96%), transparent);
+			opacity: 0;
+			pointer-events: none;
+		}
+	}
+
+	@supports (animation-timeline: scroll()) {
+		.portal__main::before {
+			animation: portal-more linear reverse both;
+			animation-timeline: scroll(nearest block);
+			animation-range: 0 2.5rem;
+		}
 	}
 }
 
-// Split: form on the left, the sky on the right; close floats over the sky.
+// Split: the card on the left, the story on the right; close floats over the frame's corner.
 @media (width >= 900px) {
 	.portal__frame {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
-		width: min(62rem, 100%);
-		height: min(100%, 48rem);
+		grid-template-columns: minmax(0, 29.5rem) minmax(0, 1fr);
+		align-items: start;
+		width: min(66rem, 100%);
+		height: min(100%, 49rem);
+		padding: 14px;
+		border-radius: 34px;
+	}
+
+	.portal__card {
+		align-self: center;
+		border-radius: 22px;
+
+		&::before {
+			background: linear-gradient(180deg, rgb(24 26 34 / 80%), rgb(13 14 19 / 88%));
+			box-shadow:
+				inset 0 1px 0 rgb(255 255 255 / 10%),
+				inset 0 0 0 1px rgb(255 255 255 / 7%),
+				0 40px 90px -40px rgb(0 0 0 / 95%),
+				0 24px 60px -36px rgb(35 64 200 / 55%);
+		}
 	}
 
 	.portal__main {
@@ -177,50 +340,105 @@
 
 	.portal__close {
 		position: absolute;
-		top: 1rem;
-		right: 1rem;
+		top: 1.25rem;
+		right: 1.25rem;
 		z-index: 3;
-		border-color: color-mix(in srgb, var(--portal-sky-text) 22%, transparent);
-		background: color-mix(in srgb, var(--portal-sky-text) 8%, transparent);
-		color: var(--portal-sky-text);
+	}
 
-		&:hover {
-			background: color-mix(in srgb, var(--portal-sky-text) 16%, transparent);
-		}
+	.portal__bar {
+		padding: 1.6rem 4rem 0;
 	}
 
 	.portal-login-area {
-		padding: 0.75rem 2.75rem 2.5rem;
+		padding: 1.1rem 2.75rem 2.1rem;
 	}
 
 	.portal__aside {
-		position: relative;
-		display: grid;
-		align-content: center;
-		justify-items: center;
-		gap: 0.75rem;
-		padding: 3rem 2.5rem;
-		overflow: hidden;
-		background:
-			radial-gradient(110% 70% at 50% 115%, color-mix(in srgb, var(--portal-signal) 40%, transparent), transparent 62%),
-			linear-gradient(180deg, var(--portal-sky-ink), var(--portal-sky-deep));
-		text-align: center;
+		display: block;
+		align-self: stretch;
+		padding: clamp(3.5rem, 11vh, 5.5rem) 3rem 2rem 3.75rem;
+	}
 
-		// Two offset dot lattices read as a scattered star field.
-		&::before {
-			content: '';
-			position: absolute;
-			inset: 0;
-			background-image:
-				radial-gradient(circle, rgb(255 255 255 / 55%) 0.8px, transparent 1.2px),
-				radial-gradient(circle, rgb(255 255 255 / 30%) 0.6px, transparent 1px);
-			background-position: 0 0, 37px 53px;
-			background-size: 113px 97px, 71px 83px;
-			pointer-events: none;
-		}
+	.portal__story {
+		max-width: 27rem;
 
 		> * {
-			position: relative;
+			animation: portal-rise 800ms var(--portal-ease) both;
 		}
+
+		@for $i from 1 through 4 {
+			> :nth-child(#{$i}) {
+				animation-delay: #{180 + $i * 80}ms;
+			}
+		}
+	}
+}
+
+// Short screens (most laptops): tighter margins, so signing in needs no scrolling.
+@media (width >= 560px) and (height < 860px) {
+	dialog.portal[open] {
+		padding: 1rem;
+	}
+
+	.portal__bar {
+		padding-block-start: 1.2rem;
+	}
+}
+
+@media (width >= 900px) and (height < 860px) {
+	.portal__frame {
+		padding: 10px;
+	}
+}
+
+@media (height < 740px) {
+	dialog.portal[data-auth-mode='login']:not([data-portal-mode='recovery']) [data-auth-note] {
+		display: none;
+	}
+
+	.portal-login-area {
+		gap: 0.8rem;
+	}
+
+	.portal__title {
+		font-size: 1.6rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.portal__frame,
+	.portal__story > *,
+	.portal__halo,
+	.portal__shine {
+		animation: none;
+	}
+
+	.portal-ribbon {
+		transition: none;
+	}
+}
+
+:root.motion-paused {
+	.portal__frame,
+	.portal__story > *,
+	.portal__halo,
+	.portal__shine {
+		animation: none;
+	}
+
+	.portal-ribbon {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.portal__card {
+		border: 1px solid CanvasText;
+	}
+
+	.portal__halo,
+	.portal__shine,
+	.portal-ribbon {
+		display: none;
 	}
 }

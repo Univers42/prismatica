@@ -24,8 +24,8 @@ dialog.portal {
 
 	.field input {
 		min-height: 48px;
-		padding: 0.7rem 0.9rem;
-		border-radius: 10px;
+		padding: 0.7rem 1rem;
+		border-radius: var(--system-input-radius);
 	}
 
 	.field-validation-message[data-validation-state='idle'] {
@@ -258,8 +258,7 @@ dialog.portal[data-auth-mode='register'] .portal-forgot {
 	gap: 1rem;
 }
 
-dialog.portal .portal-cta,
-dialog.portal .button--primary {
+dialog.portal .portal-cta {
 	width: 100%;
 	min-height: 50px;
 	margin-top: 0.25rem;

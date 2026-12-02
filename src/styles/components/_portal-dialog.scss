@@ -1,16 +1,10 @@
 // Sign-in dialog (markup: src/scripts/portal-markup.ts). Phones get a
-// full-screen sheet; from 560px a centred card; from 900px the card splits
-// into the form and a night-sky panel echoing the hero. The form side uses
-// system tokens only, like every form; the sky panel keeps the hero's local
-// colours so it reads as the same scene in every theme.
+// full-screen sheet; from 560px a centred card; from 900px the frame splits
+// into the form card and the story (_portal-sky.scss). The form uses system
+// tokens only, like every form; _portal-asap.scss gives those tokens their
+// ASAP values inside the dialog, so it looks the same in every site theme.
 
 dialog.portal {
-	--portal-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
-	--portal-sky-ink: #05070c;
-	--portal-sky-deep: #0d121e;
-	--portal-sky-text: #f4f5f7;
-	--portal-signal: var(--brand-palette-primary);
-
 	width: 100%;
 	max-width: none;
 	height: 100%;
@@ -35,8 +29,8 @@ dialog.portal[open] {
 }
 
 dialog.portal::backdrop {
-	background: color-mix(in srgb, #05070c 64%, transparent);
-	backdrop-filter: blur(6px);
+	background: color-mix(in srgb, #030407 72%, transparent);
+	backdrop-filter: blur(10px);
 }
 
 dialog.portal .is-hidden {
@@ -50,7 +44,7 @@ dialog.portal .is-hidden {
 	height: 100%;
 	overflow: hidden;
 	background: var(--system-dialog-bg);
-	animation: portal-in 360ms var(--portal-ease) both;
+	animation: portal-in 620ms var(--portal-ease) both;
 }
 
 .portal__main {
@@ -82,9 +76,17 @@ dialog.portal .is-hidden {
 	font-weight: 700;
 	color: var(--system-text-strong);
 
-	.prismatica-logo {
-		width: 30px;
-		height: 30px;
+	.portal-brand__mark {
+		width: 26px;
+		height: 26px;
+	}
+
+	.portal-brand__a {
+		fill: currentcolor;
+	}
+
+	.portal-brand__line {
+		fill: var(--portal-signal);
 	}
 }
 
