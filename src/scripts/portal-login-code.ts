@@ -5,7 +5,7 @@ import { useAuth, type AuthResult } from '../hooks/useAuth';
 
 export function loginCodeMarkup(): string {
 	return `
-		<form class="portal-login-code" novalidate hidden>
+		<form class="portal-login-code" method="post" novalidate hidden>
 			<p class="portal-note">We emailed a 6-digit code to your address. It expires in a few minutes.</p>
 			<div class="field">
 				<label for="portal-login-code">Sign-in code</label>

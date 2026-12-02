@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { CONSENT_MAX_AGE_MONTHS, DATA_CONTROLLER, POLICY_LAST_UPDATED, POLICY_VERSION } from '../../data/legal';
+import { DATA_CONTROLLER, LEGAL_NOTICE, POLICY_LAST_UPDATED, POLICY_VERSION } from '../../data/legal';
 ---
 
 <Layout title="Privacy Policy — Prismatica" description="Prismatica privacy policy and GDPR information.">
@@ -30,8 +30,9 @@ import { CONSENT_MAX_AGE_MONTHS, DATA_CONTROLLER, POLICY_LAST_UPDATED, POLICY_VE
 
 		<section>
 			<h2 id="data-controller">Data controller</h2>
-			<p>{DATA_CONTROLLER.name} is the data controller for Prismatica.</p>
+			<p>{DATA_CONTROLLER.name} is the data controller for Prismatica. Who publishes and hosts the site: see the <a href="/legal/notice/">legal notice</a>.</p>
 			<p>Privacy contact: <a href={`mailto:${DATA_CONTROLLER.email}`}>{DATA_CONTROLLER.email}</a>.</p>
+			<p>Data protection officer (DPO): {DATA_CONTROLLER.dpo}.</p>
 		</section>
 
 		<section>
@@ -40,6 +41,9 @@ import { CONSENT_MAX_AGE_MONTHS, DATA_CONTROLLER, POLICY_LAST_UPDATED, POLICY_VE
 				<li><strong>Account data:</strong> email address, username, password (stored only as a hash) and account timestamps. Used to create your account and sign you in. Legal basis: contract and legitimate interest in account security.</li>
 				<li><strong>Preferences:</strong> theme and notification settings, and newsletter consent if you give it. Used to apply your settings. Legal basis: contract for service preferences and consent for optional communications.</li>
 				<li><strong>Sessions and security logs:</strong> the IP address and browser user agent of each signed-in session, the IP address in the sign-in audit log, and timestamps. IP addresses are personal data. Used to keep you signed in and to secure your account. Legal basis: legitimate interest in security, fraud prevention and troubleshooting.</li>
+				<li id="sign-in-alerts"><strong>Sign-in location and security alerts:</strong> when you sign in, or someone tries to sign in to your account, the sign-in service works out an approximate location (city, region and country) from the network headers that our hosting provider (Vercel) derives from your IP address. It records the IP address and this location in the sign-in audit log and emails you an alert with the time, location and browser, at most once a day for the same address, network and browser; failed attempts alert too. Used to warn you of sign-ins you did not make. Legal basis: legitimate interest in protecting your account.</li>
+				<li><strong>Sign in with Google or GitHub:</strong> if you choose it, that provider authenticates you and sends us your email address and name; we never see your password there.</li>
+				<li id="newsletter"><strong>Release emails (newsletter):</strong> your email address and the confirmation of your consent. You confirm by clicking a link we email you (double opt-in), and every email has an unsubscribe link. Used only to email you when a release ships. Legal basis: your consent, which you can withdraw at any time. You do not need an account.</li>
 				<li><strong>Tokens:</strong> password-reset, email-verification and session tokens. Used for secure authentication. Legal basis: contract and legitimate interest in secure authentication.</li>
 				<li><strong>Workspace profile:</strong> display name, username and, if you add them, a bio, a headline and an avatar. A hash of your email address links the profile to your account. Your profile appears in the workspace people directory unless you opt out. Used to show who you are to the people you work with.</li>
 				<li><strong>Content you create:</strong> pages, comments, chat messages and their attachments, tasks, favourites, notifications, connection requests, blocks and reports, and whiteboard drawings. Used to provide the workspace.</li>
@@ -51,22 +55,26 @@ import { CONSENT_MAX_AGE_MONTHS, DATA_CONTROLLER, POLICY_LAST_UPDATED, POLICY_VE
 		<section>
 			<h2 id="retention">Retention</h2>
 			<p>Data is kept while your account exists. There is no scheduled job that deletes or anonymises accounts, content, sessions, tokens or logs automatically, so data stays until it is deleted from the database. Some items you delete, such as whiteboards and chat messages, are marked as deleted rather than erased.</p>
-			<p>When you request deletion of your account, it is deactivated straight away and erased or anonymised within one month, unless the law requires us to keep something. Your consent choices in this browser are asked again every {CONSENT_MAX_AGE_MONTHS} months and whenever this policy changes.</p>
+			<p>This does not yet meet the GDPR principle that data is kept no longer than needed: retention periods for sessions, tokens, sign-in logs and newsletter records are being set, with jobs that enforce them, and will be published here.</p>
+			<p>When you request deletion of your account, it is deactivated straight away and erased or anonymised within one month, unless the law requires us to keep something.</p>
 		</section>
 
 		<section>
 			<h2 id="storage-recipients">Where your data is stored and who receives it</h2>
-			<p>Prismatica is self-hosted. All data is stored on the machine that runs the service, in its PostgreSQL, MongoDB and MinIO (file storage) databases. Emails the service sends are delivered to Mailpit, a mail catcher running on the same machine, and do not leave it. We do not sell personal data.</p>
-			<p>Personal data leaves that machine only in these cases:</p>
+			<p>Your account, workspace and newsletter data are stored on the machine that runs the service, in its PostgreSQL, MongoDB and MinIO (file storage) databases. Where that machine is, and who operates it: {LEGAL_NOTICE.serviceHost}. We do not sell personal data and do not use it for advertising.</p>
+			<p>These providers receive personal data to run the service for us:</p>
 			<ul>
-				<li>When Cloudflare Turnstile is enabled, the sign-up and sign-in pages load Cloudflare's script, and the sign-in service sends the Turnstile token and your IP address to Cloudflare to check that you are not a bot.</li>
-				<li>When you connect a Gmail, Outlook or Google Calendar account, the service fetches your mail and events from that provider.</li>
+				<li><strong>Vercel Inc.</strong> (United States) hosts this website. Every page request reaches Vercel with your IP address. Sign-in, sign-up and newsletter requests (email address, password, Turnstile token) also pass through Vercel, which forwards them to the machine that runs the service.</li>
+				<li><strong>Tailscale Inc.</strong> (United States): its Funnel service relays those forwarded requests over an encrypted connection to that machine.</li>
+				<li><strong>The email delivery service</strong> that sends confirmation, password-reset, sign-in alert and release emails: {LEGAL_NOTICE.mailProvider}.</li>
+				<li>When Cloudflare Turnstile is enabled, the sign-up and sign-in forms load Cloudflare's script, and the sign-in service sends the Turnstile token and your IP address to Cloudflare to check that you are not a bot.</li>
+				<li>When you sign in with Google or GitHub, or connect a Gmail, Outlook or Google Calendar account, the service exchanges data with that provider at your request.</li>
 			</ul>
 		</section>
 
 		<section>
 			<h2 id="international-transfers">International transfers</h2>
-			<p>The service is hosted on a single machine. Personal data reaches other countries only through the third parties listed above.</p>
+			<p>Vercel, Tailscale and, when enabled, Cloudflare are based in the United States, so personal data is transferred outside the European Union. Safeguard for each transfer: {LEGAL_NOTICE.transferSafeguards}. Google, GitHub and Microsoft receive data only when you use their sign-in or connect their accounts.</p>
 		</section>
 
 		<section>
@@ -93,18 +101,17 @@ import { CONSENT_MAX_AGE_MONTHS, DATA_CONTROLLER, POLICY_LAST_UPDATED, POLICY_VE
 
 		<section>
 			<h2 id="policy-changes">Changes to this policy</h2>
-			<p>We may update this policy from time to time. We will notify you of any changes by posting the new policy on this page.</p>
+			<p>We may update this policy from time to time. Each change is posted on this page with a new version number and date before it takes effect.</p>
 		</section>
 
 		<section>
 			<h2 id="security">Data security</h2>
-			<p>Prismatica employs technical and organizational measures to protect personal data against accidental or unlawful destruction, loss, alteration, unauthorised disclosure or access. All data is stored in self-hosted databases with access controls and encryption at rest.</p>
+			<p>Prismatica employs technical and organizational measures to protect personal data against accidental or unlawful destruction, loss, alteration, unauthorised disclosure or access. Data is stored in self-hosted databases with access controls, passwords are stored only as hashes, and every connection to the site is encrypted (HTTPS). Encryption of the databases and backups at rest: {LEGAL_NOTICE.encryptionAtRest}.</p>
 		</section>
 
 		<section>
 			<h2 id="cookies-tracking">Cookies and tracking</h2>
-			<p>The service uses a sign-in cookie and stores your preferences, consent choices and a workspace cache in your browser's local storage. It has no analytics or marketing scripts: the consent banner records your choice, and nothing else loads. See the <a href="/legal/cookies/">Cookie Policy</a> for the full list.</p>
-			<button class="button button--ghost" type="button" data-manage-cookies aria-label="Manage cookie preferences">Manage cookie preferences</button>
+			<p>The service uses sign-in cookies and stores your preferences and a workspace cache in your browser's local storage. All of it is needed for a feature you use, so French law (article 82 of the <span lang="fr">Loi Informatique et Libertés</span>) does not require your consent and no consent banner is shown. It has no analytics, advertising or social media scripts. See the <a href="/legal/cookies/">Cookie Policy</a> for the full list.</p>
 		</section>
 
 		<section>

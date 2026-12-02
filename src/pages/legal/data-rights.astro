@@ -28,10 +28,10 @@ import { DELETION_CONFIRMATION_PHRASE } from '../../lib/gdpr-account';
 					<p class="form-note">Withdrawing consent is as easy as giving it and does not affect processing done before.</p>
 					<div class="data-rights-account__actions">
 						<button class="button button--ghost" type="button" data-gdpr-withdraw-newsletter>Withdraw newsletter consent</button>
-						<button class="button button--ghost" type="button" data-manage-cookies>Cookie settings</button>
+						<a class="button button--ghost" href="/legal/cookies/">Cookies and storage</a>
 					</div>
 				</div>
-				<form class="data-rights-account__item" data-gdpr-deletion-form novalidate>
+				<form class="data-rights-account__item" method="post" data-gdpr-deletion-form novalidate>
 					<h3>Delete your account</h3>
 					<p class="form-note">Your account is deactivated straight away and erased or anonymised within one month, unless the law requires us to keep something. This cannot be undone. Download your data first if you want a copy.</p>
 					<div class="field">
@@ -47,7 +47,9 @@ import { DELETION_CONFIRMATION_PHRASE } from '../../lib/gdpr-account';
 		<section aria-labelledby="request-form-title">
 			<h2 id="request-form-title">Request form</h2>
 			<p>Use this form for any right, including correcting data you cannot edit yourself. Requests are recorded by email and verified before any disclosure or deletion.</p>
-			<form class="data-rights-form" data-gdpr-request-form novalidate>
+			<!-- method="post": without the script, the browser sends the fields in the request body, never in the URL
+			     (where the email and message would end up in server logs, browser history and Referer headers). -->
+			<form class="data-rights-form" method="post" data-gdpr-request-form novalidate>
 				<input type="hidden" name="csrf" data-csrf-token />
 				<div class="field">
 					<label for="rights-email">Email address</label>

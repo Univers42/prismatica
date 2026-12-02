@@ -66,7 +66,7 @@ export function createPortalMarkup(mode: PortalMode): string {
 							<button class="portal-auth-switch__button" type="button" data-auth-switch="register" aria-pressed="${quick ? 'false' : 'true'}">Create account</button>
 							<button class="portal-auth-switch__button" type="button" data-auth-switch="login" aria-pressed="${quick ? 'true' : 'false'}">Sign in</button>
 						</div>
-						<form class="portal-login" novalidate>
+						<form class="portal-login" method="post" novalidate>
 							${oauthMarkup()}
 							<div class="field-row portal-register-identity">
 								<div class="field field--half portal-register-only">
