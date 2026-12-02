@@ -79,3 +79,13 @@ describe('Personal data never travels in a URL', () => {
 		expect(offenders).toEqual([]);
 	});
 });
+
+describe('Email links carry no address', () => {
+	it('unsubscribe links hold only the token, never the email (it would land in server logs and history)', () => {
+		const dir = path.resolve(process.cwd(), 'src/email-templates');
+		for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.html'))) {
+			const html = fs.readFileSync(path.join(dir, file), 'utf-8');
+			expect(html, file).not.toMatch(/href="[^"]*[?&]email=/);
+		}
+	});
+});
