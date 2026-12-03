@@ -1,66 +1,125 @@
 ---
-// Product notes sign-up. Posts to the auth gateway's /api/newsletter/subscribe, which sends a confirmation email
-// (double opt-in). An error names the field, is announced at once (role="alert", RGAA 7.5.2) and stays tied to it
-// (aria-describedby, RGAA 11.10). Without script the form posts to the same endpoint.
+// Product notes sign-up (GDPR art. 6(1)(a), 7, 13; ePrivacy art. 13).
+// - Consent is a separate, unticked box; nothing is sent without it, and the gateway refuses a request without it.
+// - Double opt-in: the gateway only emails a confirmation link; the address joins the list once that link is opened.
+// - The address travels in a POST body, never in a URL. The answer is the same whether or not the address is known.
+// - Abuse: Cloudflare Turnstile when PUBLIC_TURNSTILE_SITE_KEY is set; the gateway also limits per IP and per address.
+// - Accessibility: errors name the field, are announced (role="alert", RGAA 7.5.2) and stay tied to it (RGAA 11.10).
+import { authConfig } from '../../lib/auth-config';
+
+const turnstile = Boolean(authConfig.turnstileSiteKey);
 ---
-<form class="ask light" action="/api/newsletter/subscribe" method="post" id="em2-form" novalidate aria-label="Subscribe to product notes" data-asap-newsletter>
-  <label class="ask-l" for="em2">Email for product notes</label><input id="em2" name="email" type="email" placeholder="name@company.com" autocomplete="email" required aria-describedby="em2-err">
-  <button class="pill" type="submit">Subscribe</button>
+<form class="nl" action="/api/newsletter/subscribe" method="post" novalidate aria-label="Subscribe to product notes" aria-describedby="nl-notice" data-asap-newsletter>
+  <div class="ask light">
+    <label class="ask-l" for="nl-email">Work email</label>
+    <input id="nl-email" name="email" type="email" inputmode="email" maxlength="254" placeholder="name@company.com" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="nl-err">
+    <button class="pill" type="submit">Subscribe</button>
+  </div>
+  <label class="nl-consent">
+    <input type="checkbox" name="newsletter_consent" value="true" required aria-describedby="nl-err">
+    <span>I agree to receive ASAP product notes by email. I can withdraw at any time with the link in every email.</span>
+  </label>
+  <input type="hidden" name="turnstileToken" value="" data-turnstile-token>
+  <div class="nl-check" data-turnstile-slot data-widget={turnstile ? '' : undefined}></div>
+  <p class="formerr" id="nl-err" role="alert"></p>
+  <p class="formnote" role="status"></p>
+  <p class="formlegal" id="nl-notice">
+    We use your address only to email you when something ships, and never sell it. Legal basis: your consent. You confirm it from the email we send first; until then nothing is added.
+    Who is responsible, how long we keep it and who processes it: <a href="/legal/privacy-policy/#newsletter">privacy notice</a>. Access, correction, deletion: <a href="/legal/data-rights/">your data rights</a>.
+  </p>
 </form>
-<p class="formlegal"><label><input type="checkbox" name="newsletter_consent" form="em2-form" value="true" data-asap-consent required> I agree to receive product notes by email.</label> ASAP uses this address only to email you when something ships, with an unsubscribe link in every email. <a href="/legal/privacy-policy/#newsletter">How long we keep it and your rights</a></p>
-<div class="formerr" id="em2-err" role="alert"></div>
-<div class="formnote" role="status"></div>
+
+<style>
+  .nl { display: grid; gap: 12px; }
+  .nl-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: inherit; cursor: pointer; }
+  .nl-consent input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--cobalt, #2340c8); cursor: pointer; }
+  .nl-consent input[aria-invalid="true"] { outline: 2px solid #FFB4A8; outline-offset: 2px; }
+  .nl-check:empty { display: none; }
+  .nl .formerr:empty, .nl .formnote:empty { display: none; }
+  .nl .formlegal { margin: 0; }
+  .nl .formerr { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; color: #FFB4A8; }
+  .nl .formnote { margin: 0; font-size: 14px; line-height: 1.45; }
+  .nl button[aria-busy="true"] { opacity: .7; cursor: progress; }
+</style>
 
 <script>
-	const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+	import { mountTurnstile, resetTurnstile } from '../../scripts/portal-turnstile';
+
+	const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+	const COOLDOWN_MS = 30_000;
+
 	document.querySelectorAll<HTMLFormElement>('form[data-asap-newsletter]').forEach((form) => {
-		const input = form.querySelector('input') as HTMLInputElement;
-		const legal = form.nextElementSibling as HTMLElement;
-		const consent = legal.querySelector<HTMLInputElement>('[data-asap-consent]');
-		const err = document.getElementById(input.getAttribute('aria-describedby') ?? '') as HTMLElement;
-		const note = err.nextElementSibling as HTMLElement;
-		const button = form.querySelector('button') as HTMLButtonElement;
+		const email = form.querySelector<HTMLInputElement>('input[type="email"]')!;
+		const consent = form.querySelector<HTMLInputElement>('input[name="newsletter_consent"]')!;
+		const token = form.querySelector<HTMLInputElement>('[data-turnstile-token]')!;
+		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+		const err = form.querySelector<HTMLElement>('.formerr')!;
+		const note = form.querySelector<HTMLElement>('.formnote')!;
+		const hasWidget = Boolean(form.querySelector('[data-turnstile-slot][data-widget]'));
+		let busyUntil = 0;
+
+		mountTurnstile(form);
+
+		const fail = (field: HTMLInputElement | null, message: string): void => {
+			note.textContent = '';
+			err.textContent = message;
+			if (field) {
+				field.setAttribute('aria-invalid', 'true');
+				field.focus();
+			}
+		};
+		const clear = (field: HTMLInputElement): void => {
+			if (field.getAttribute('aria-invalid') === 'true') field.setAttribute('aria-invalid', 'false');
+			err.textContent = '';
+		};
+		email.addEventListener('input', () => { if (EMAIL.test(email.value.trim())) clear(email); });
+		consent.addEventListener('change', () => { if (consent.checked) clear(consent); });
+
 		form.addEventListener('submit', async (event) => {
 			event.preventDefault();
-			const email = input.value.trim();
-			const ok = EMAIL.test(email);
-			input.setAttribute('aria-invalid', String(!ok));
-			note.textContent = '';
-			if (!ok) {
-				err.textContent = `Email for product notes: ${email ? 'this is not an email address' : 'this field is empty'}. Enter an address like name@company.com.`;
-				input.focus();
+			if (Date.now() < busyUntil) return;
+			const address = email.value.trim();
+			if (!EMAIL.test(address)) {
+				fail(email, `Work email: ${address ? 'this is not an email address' : 'this field is empty'}. Enter an address like name@company.com.`);
 				return;
 			}
-			if (consent && !consent.checked) {
-				err.textContent = 'Tick the box to agree to receive product notes.';
-				consent.focus();
+			if (!consent.checked) {
+				fail(consent, 'Consent: tick the box to agree to receive product notes. Without it we send nothing.');
+				return;
+			}
+			if (hasWidget && !token.value) {
+				fail(null, 'Security check: wait for the check above the button to finish, then subscribe again.');
 				return;
 			}
 			err.textContent = '';
 			button.disabled = true;
+			button.setAttribute('aria-busy', 'true');
 			note.textContent = 'Sending…';
 			try {
 				const response = await fetch('/api/newsletter/subscribe', {
 					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ email, newsletter_consent: true, turnstileToken: '' }),
+					headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+					credentials: 'same-origin',
+					body: JSON.stringify({ email: address, newsletter_consent: true, turnstileToken: token.value }),
 				});
-				const data = await response.json().catch(() => ({}));
-				if (!response.ok) throw new Error(data.message ?? data.error ?? '');
-				note.textContent = data.message ?? 'Check your inbox: we sent a link to confirm your address.';
+				const data = (await response.json().catch(() => ({}))) as { message?: string };
+				if (response.status === 429) {
+					const wait = Number(response.headers.get('retry-after')) || 60;
+					busyUntil = Date.now() + wait * 1000;
+					throw new Error(`Too many requests. Try again in about ${Math.ceil(wait / 60)} minute${wait > 60 ? 's' : ''}.`);
+				}
+				if (!response.ok) throw new Error(data.message || 'Could not subscribe right now. Please try again later.');
+				// The same answer whether or not the address was already on the list.
+				note.textContent = 'Almost done: open the email we just sent and confirm your address. Nothing is added until you do.';
 				form.reset();
-				if (consent) consent.checked = false;
+				busyUntil = Date.now() + COOLDOWN_MS;
 			} catch (error) {
-				note.textContent = '';
-				err.textContent = (error instanceof Error && error.message) || 'Could not subscribe right now. Please try again later.';
+				fail(null, error instanceof Error && error.message ? error.message : 'Could not subscribe right now. Please try again later.');
 			} finally {
 				button.disabled = false;
-			}
-		});
-		input.addEventListener('input', () => {
-			if (input.getAttribute('aria-invalid') === 'true' && EMAIL.test(input.value.trim())) {
-				input.setAttribute('aria-invalid', 'false');
-				err.textContent = '';
+				button.removeAttribute('aria-busy');
+				// A Turnstile token verifies once; get a fresh one for the next request.
+				resetTurnstile(form);
 			}
 		});
 	});
