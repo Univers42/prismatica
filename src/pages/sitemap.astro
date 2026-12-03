@@ -1,0 +1,32 @@
+---
+// The site map, written from the navigation data, so it always matches the header.
+import AsapLayout from '../layouts/AsapLayout.astro';
+import { NAV, LEGAL_NAV, MARK_LABEL, SIGN_IN_HREF, type NavLink } from '../data/asap/nav';
+
+const external = (href: string) => /^https?:/.test(href);
+const sections = NAV.map((m) => {
+	const links: NavLink[] = [...m.big.slice(1), ...m.cols.flatMap((c) => c.links)];
+	return { ...m, links: links.filter((l, i) => links.findIndex((x) => x.href === l.href) === i) };
+});
+---
+<AsapLayout page="sitemap" title="Site map — ASAP" description="Every page and section of the ASAP site." cta={false}>
+  <header class="ph">
+    <p class="eyebrow">Site map</p>
+    <h1>Every page, in one list.</h1>
+    <p class="lead">The same structure as the menu at the top of each page, with every section you can link to.</p>
+  </header>
+  <section class="sec" aria-labelledby="sm-h"><div class="sec-in"><h2 id="sm-h" class="vh">All pages and sections</h2>
+    <ul class="smap">
+      <li><a href="/">Home</a></li>
+      {sections.map((m) => (
+        <li><a href={m.href}>{m.label}</a><ul>{m.links.map((l) => (
+          <li><a href={l.href} rel={external(l.href) ? 'noopener' : undefined}>{l.label}</a>{l.mark && l.mark !== 'ext' && <> <span class={`st ${l.mark}`}>{MARK_LABEL[l.mark]}</span></>}</li>
+        ))}</ul></li>
+      ))}
+      <li><a href="/accessibility/">Accessibility</a></li>
+      <li>Legal<ul>{LEGAL_NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></li>
+      <li><a href={SIGN_IN_HREF}>Sign in</a></li>
+      <li><a href="/sitemap/" aria-current="page">Site map</a></li>
+    </ul>
+  </div></section>
+</AsapLayout>

@@ -42,6 +42,8 @@ export function messageMentions(message: string, ...keywords: string[]): boolean
 export function setPortalSubmitBusy(button: HTMLButtonElement | null, busy: boolean, isRegister: boolean): void {
 	if (!button) return;
 	button.disabled = busy;
+	if (busy) button.setAttribute('aria-busy', 'true');
+	else button.removeAttribute('aria-busy');
 	button.textContent = busy ? 'Please wait…' : isRegister ? 'Create workspace account' : 'Sign in';
 }
 
@@ -91,7 +93,7 @@ export async function processPortalRegistration(elements: PortalFormElements, tu
 		if (result.accessToken) setAccessToken(result.accessToken);
 		notifyWithMascot({
 			kind: 'success',
-			title: 'Welcome to Prismatica!',
+			title: 'Welcome to ASAP!',
 			message: authConfig.requireEmailVerification
 				? 'Your workspace account has been created. Check your inbox for the verification link.'
 				: 'Your local workspace account is ready.',

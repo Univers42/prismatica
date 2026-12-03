@@ -21,6 +21,7 @@ preserved).
 | `kalam-700.woff2`             | Kalam            |    700 | normal | Google Fonts                                                                  |
 | `special-elite-400.woff2`     | Special Elite    |    400 | normal | Google Fonts                                                                  |
 | `architects-daughter-400.woff2` | Architects Daughter | 400 | normal | Google Fonts                                                                  |
+| `schibsted-grotesk.woff2`     | Schibsted Grotesk | 400–900 (variable) | normal | Google Fonts (Open Font License 1.1); used by the sign-in dialog (`_portal-asap.scss`) |
 
 ## Quick fetch
 

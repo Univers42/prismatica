@@ -1,0 +1,41 @@
+---
+// Shared header: the floating bar and one large panel per top-level item (nav.js opens them; on phones it builds a
+// full-screen menu from the same panels). Without script every top-level link is a plain link to its page and the
+// menu button jumps to the site map in the footer.
+import Logo from './Logo.astro';
+import NavLink from './NavLink.astro';
+import { NAV, SIGN_IN_HREF, CREATE_ACCOUNT_HREF } from '../../data/asap/nav';
+
+type Props = { page: string };
+const { page } = Astro.props;
+const home = page === 'home';
+---
+<header class="nav" data-over="dark">
+  <div class="nav-in">
+    <a class="logo" href={home ? '#top' : '/'} aria-label="ASAP, home">
+      <Logo />
+      <span>ASAP</span>
+    </a>
+    <nav class="nav-main" aria-label="Main">
+      <ul>
+        {NAV.map((m) => (
+          <li><a class="nav-top" href={m.href} data-menu={m.id} aria-current={page === m.id ? 'page' : undefined}>{m.label}</a><button type="button" class="nav-x" data-menu={m.id} aria-expanded="false" aria-controls={`mg-${m.id}`} aria-label={`Show the ${m.label} menu`}><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="nav-end"><button type="button" class="nav-motion" data-motion aria-pressed="false"><svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span class="vh">Pause animations</span></button><button type="button" class="nav-k" data-palette aria-keyshortcuts="Control+K Meta+K"><span>Commands</span> <kbd data-mod>Ctrl</kbd> <kbd>K</kbd></button><a class="nav-link" href={SIGN_IN_HREF} aria-current={page === 'signin' ? 'page' : undefined}>Sign in</a><a class="pill sm" href={home ? '#cta' : CREATE_ACCOUNT_HREF}>Get early access</a><a class="nav-burger" href="#sitemap" aria-label="Menu"><span aria-hidden="true"></span></a></div>
+  </div>
+  <div class="mega" id="mega">
+    <div class="mega-in">
+      {NAV.map((m) => (
+        <div class="mg" id={`mg-${m.id}`} data-menu={m.id} role="group" aria-label={m.label}>
+          <div class="mg-big"><p class="mg-h">Explore {m.label}</p>{m.big.map((l) => <NavLink link={l} />)}</div>
+          {m.cols.map((col) => (
+            <div class="mg-col"><p class="mg-h">{col.heading}</p>{col.links.map((l) => <NavLink link={l} />)}</div>
+          ))}
+          <a class:list={['mg-card', { flat: !m.card.img, go: m.card.cta }]} href={m.card.href}>{m.card.img ? <img src={m.card.img} alt="" width="1600" height="1000" loading="lazy" /> : <span class="mg-stat">{m.card.stat}</span>}<span class="mg-k">{m.card.kicker}</span><span class="mg-t">{m.card.title}</span><span class="mg-d">{m.card.text}</span></a>
+        </div>
+      ))}
+    </div>
+  </div>
+</header>

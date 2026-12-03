@@ -1,0 +1,18 @@
+---
+// The data path on the platform page, drawn from the extension list (available data engines with their marks), so the
+// diagram and the marketplace cannot disagree. fx.js adds the lines and pulses; without it the tiles and caption say
+// the same thing.
+import Logo from './Logo.astro';
+import ExtensionIcon from './ExtensionIcon.astro';
+import { ENGINES } from '../../data/asap/extensions';
+---
+<figure class="flow" data-flow data-reveal>
+  <div class="flow-grid">
+    <ul class="flow-src" aria-label="Data engines">
+      {ENGINES.map((e) => <li class="flow-node"><span class="flow-ic"><ExtensionIcon extension={e} /></span><span>{e.name}</span></li>)}
+    </ul>
+    <div class="flow-hub"><span class="flow-mark"><Logo /></span><span><strong>ASAP data layer</strong><small>One adapter per engine. Access rules are enforced here, next to the data.</small></span></div>
+    <div class="flow-out"><span><strong>Your workspace</strong><small>Tables you query and edit where they live.</small></span></div>
+  </div>
+  <figcaption>The path a read or a write takes: from your workspace, through the data layer, to the engine itself. Nothing is copied, so there is nothing to keep in sync. All {ENGINES.length} engines pass the battery in the data layer; PostgreSQL and MongoDB are also offered in the product’s own source switch today (see the table). The marks are trademarks of their owners.</figcaption>
+</figure>

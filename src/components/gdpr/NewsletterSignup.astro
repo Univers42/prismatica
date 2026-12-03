@@ -6,7 +6,7 @@ interface Props {
 const { id = 'newsletter-signup' } = Astro.props;
 ---
 
-<form class="newsletter-signup" data-newsletter-signup novalidate>
+<form class="newsletter-signup" method="post" data-newsletter-signup novalidate>
 	<h3>Prismatica newsletter</h3>
 	<p>Receive occasional product and privacy-aware workspace updates.</p>
 	<div class="field">

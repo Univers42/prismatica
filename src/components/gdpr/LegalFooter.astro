@@ -1,0 +1,26 @@
+---
+// The legal links on every page that has no site footer (legal, auth and newsletter pages): the privacy policy,
+// the cookie list and the legal notice stay one click away everywhere (GDPR art. 12-13, LCEN art. 1-1).
+import { t, type SupportedLocale } from '../../lib/i18n';
+
+type Props = { readonly locale: SupportedLocale };
+const { locale } = Astro.props;
+const links = [
+	{ key: 'footer.linkPrivacy', href: '/legal/privacy-policy/' },
+	{ key: 'footer.linkCookies', href: '/legal/cookies/' },
+	{ key: 'footer.linkDataRights', href: '/legal/data-rights/' },
+	{ key: 'footer.linkTerms', href: '/legal/terms/' },
+	{ key: 'footer.linkLegalNotice', href: '/legal/notice/' },
+] as const;
+const here = Astro.url.pathname;
+---
+
+<footer class="legal-footer">
+	<nav aria-label="Legal">
+		<ul role="list">
+			{links.map((link) => (
+				<li><a href={link.href} data-i18n={link.key} aria-current={here === link.href ? 'page' : undefined}>{t(locale, link.key as any)}</a></li>
+			))}
+		</ul>
+	</nav>
+</footer>

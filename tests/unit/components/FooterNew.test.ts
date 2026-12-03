@@ -61,9 +61,22 @@ describe('FooterNew Component Specification', () => {
       expect(content).toContain("href: '/legal/terms/'");
       expect(content).toContain("href: '/legal/cookies/'");
       expect(content).toContain("href: '/legal/data-rights/'");
+      expect(content).toContain("href: '/legal/notice/'");
     });
 
-    it('provides an accessible cookie management trigger button within legal navigation', () => {
+    it('informs at the point of newsletter collection and links to the privacy policy (GDPR art. 13)', () => {
+      expect(content).toContain('data-i18n="footer.newsletterMeta"');
+      expect(content).toContain('href="/legal/privacy-policy/#newsletter"');
+      expect(content).toContain('data-i18n="footer.newsletterPrivacy"');
+    });
+
+    it('takes the privacy contact from the legal data, not a hard-coded address', () => {
+      expect(content).toContain('mailto:${DATA_CONTROLLER.email}');
+      expect(content).not.toMatch(/mailto:[a-z0-9.]+@/);
+    });
+
+    it('offers the cookie settings button only when an optional purpose needs consent', () => {
+      expect(content).toContain("group.headingKey === 'footer.groupLegal' && OPTIONAL_PURPOSES.length > 0 &&");
       expect(content).toContain('data-manage-cookies');
       expect(content).toContain('class="footer-new__link-button"');
       expect(content).toContain('type="button"');
@@ -147,7 +160,7 @@ describe('FooterNew Component Specification', () => {
 
     it('contains GDPR contact notice with designated email link', () => {
       expect(content).toContain('data-i18n="footer.gdprContact"');
-      expect(content).toContain('href="mailto:dev.pro.photo@gmail.com"');
+      expect(content).toContain('href={`mailto:${DATA_CONTROLLER.email}`}');
     });
   });
 
@@ -168,6 +181,8 @@ describe('FooterNew Component Specification', () => {
       'footer.linkTerms',
       'footer.linkCookies',
       'footer.linkDataRights',
+      'footer.linkLegalNotice',
+      'footer.newsletterPrivacy',
       'footer.cookieSettings',
       'footer.copyright',
       'footer.gdprContact',

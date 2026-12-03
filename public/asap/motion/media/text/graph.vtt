@@ -1,0 +1,21 @@
+WEBVTT - text descriptions (kind: descriptions) for graph.mp4, video only, no audio
+
+graph-1
+00:00:00.000 --> 00:00:05.000
+Graph view: “basic3d.sphere” turns 9980 nodes into a sphere.
+
+graph-2
+00:00:05.000 --> 00:00:08.000
+Legend lists node types and counts.
+
+graph-3
+00:00:08.000 --> 00:00:11.000
+“basic3d.helix”: nodes wind into spiral rings.
+
+graph-4
+00:00:11.000 --> 00:00:19.000
+“hierarchical3d”: nodes stack into layered discs, seen face-on.
+
+graph-5
+00:00:19.000 --> 00:00:26.400
+Dragging rotates the view: the discs line up as a cone of rings.

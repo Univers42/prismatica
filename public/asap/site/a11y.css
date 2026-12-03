@@ -1,0 +1,170 @@
+/* Accessibility layer (RGAA 4.1 / WCAG 2.1 AA). Loaded last on every page, so it wins over the look.
+   Each block names the criterion it serves. Change a value here only after re-running tools/a11y. */
+
+/* 10.7 — every focusable thing shows where the keyboard is. Fields that hid their outline get it back;
+   the ring colour (#8EA2FF) has more than 3:1 against every dark surface of the site. */
+.ask:focus-within, .pal-in:focus-within { outline: 2px solid var(--cobalt-lt); outline-offset: 2px; }
+.ask input:focus-visible, .pal-in input:focus-visible { outline: none; }
+.rfind input:focus-visible, .mk-find input:focus-visible { outline: 2px solid var(--cobalt-lt); outline-offset: 2px; }
+.board.gl:focus-visible { outline: 2px solid var(--cobalt-lt); outline-offset: 4px; border-radius: 18px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline-color: var(--cobalt-lt); }
+
+/* 13.8 — "Pause animations" button in the header. Pressed = still. */
+.nav-motion { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .04); color: var(--ink); cursor: pointer; }
+.nav-motion:hover { background: rgba(255, 255, 255, .1); }
+.nav-motion svg { fill: currentColor; }
+.nav-motion .i-play, .nav-motion[aria-pressed="true"] .i-pause { display: none; }
+.nav-motion[aria-pressed="true"] .i-play { display: block; }
+@media (max-width: 1020px), (pointer: coarse) { .nav-motion { width: 44px; height: 44px; } }
+
+/* 13.8 — still mode: nothing moves by itself. Set in <head> from the button or the system setting. */
+html.still *, html.still *::before, html.still *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+html.still [data-reveal] { opacity: 1 !important; transform: none !important; }
+html.still { scroll-behavior: auto !important; }   /* the page itself: `html.still *` does not match <html> */
+
+/* 13.8 — a blinking caret or a looping cue stops on its own within 5 seconds. */
+.j-cue::after { animation-iteration-count: 2 !important; }
+.kscreen[data-blank="1"] .ks-pane:first-child h4::after, .ks-in span::after,
+.kscreen[data-blank="1"] .ks-pane:first-child .ks-h::after { animation-iteration-count: 4 !important; }
+
+/* 9.1 — footer group titles are real headings now (h2); same look as before. */
+.foot .foot-h { margin: 0 0 12px; font-size: 13px; line-height: 1.4; letter-spacing: 0; color: var(--ink); font-weight: 600; }
+.foot .foot-h a { color: var(--ink); margin: 0; }
+@media (max-width: 600px) { .foot .foot-h { margin-bottom: 4px; } }
+.foot-a11y a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 8.9 — menu card title was a <b>; now a span with the same look. */
+.mg-card > .mg-t { position: relative; z-index: 1; font-size: 18px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; }
+
+/* 12.3 — site map page. */
+.smap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px 32px; }
+.smap > li > a { font-size: 18px; font-weight: 650; color: var(--ink); }
+.smap ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.smap ul li { margin: 0; padding: 0; }
+.smap ul a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); }
+.smap a:hover { color: var(--ink); }
+.smap .st { margin-left: 6px; font-size: 12px; }
+
+/* 10.4 / 10.11 — long words and links wrap instead of overflowing at 320 px or 200 % text. */
+.inner-page main, .foot { overflow-wrap: anywhere; }
+
+/* Text kept for screen readers only. Classic clip pattern: some checkers (IBM Equal Access) read clip-path: inset(50%)
+   as "hidden from everyone" and then report the label as empty. */
+.vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: none; white-space: nowrap; }
+
+/* 3.2 — text contrast, measured on rendered pixels with tools/a11y/contrast.mjs (thresholds 4.5:1, 3:1 from 24 px).
+   The floating header is glass: at 66 % its grey links fell to 2.1:1 over bright content scrolling under it.
+   At 90 % the worst case (white behind) still leaves about 5.6:1. */
+.nav, .nav[data-over="dark"], .nav[data-over="light"] { background: rgba(12, 13, 17, .9); }
+.method, .ext-note { color: var(--on-dark-2); }
+.glasscard { background: rgba(14, 16, 20, .82); }
+.mk-chip .i, .mk-dot .i, .rchip .i { opacity: .85; }
+.vid .meta .st { background: rgba(10, 11, 14, .88); }
+
+/* 11.1 / 11.4 — form labels are visible and sit just left of their field (above it on narrow screens).
+   Errors (role="alert") name the field and give an example; they read well on the dark band (> 7:1). */
+.ask { align-items: center; }
+.ask .ask-l { flex: none; padding-left: 16px; font-size: 14px; font-weight: 600; color: var(--on-dark); white-space: nowrap; }
+.ask.light .ask-l { color: var(--ink); }
+@media (max-width: 560px) { .ask { border-radius: 22px; } .ask .ask-l { flex-basis: 100%; padding: 8px 12px 0; text-align: left; } }
+.formerr { margin: 12px auto 0; max-width: 520px; font-size: 14.5px; font-weight: 600; color: #FFB4A8; }
+.formerr:empty { display: none; }
+.ask input[aria-invalid="true"] { box-shadow: inset 0 -2px 0 #FFB4A8; }
+.nav-k kbd { color: var(--ink); }
+
+/* 4.1 / 4.5 / 4.7 — each video sits with the text of what it shows and its audio-described version. */
+.vidbox { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.vgrid > .vidbox.feature { grid-column: span 3; }
+@media (max-width: 900px) { .vgrid > .vidbox.feature { grid-column: span 2; } }
+@media (max-width: 600px) { .vgrid > .vidbox.feature { grid-column: auto; } }
+.tx-d { font-size: 14px; color: var(--on-dark-2); }
+.tx-d summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--on-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.tx-d[open] { padding: 4px 16px 14px; border-radius: 14px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.tx-d .tx-note { margin: 4px 0 8px; }
+.tx { margin: 0; padding: 0 0 0 1.4em; display: grid; gap: 6px; line-height: 1.5; }
+.tx time { font: 500 12.5px var(--mono); color: var(--on-dark); margin-right: 6px; }
+.tx-ad { margin: 12px 0 0; }
+.tx-ad a { color: var(--cobalt-lt); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; min-height: 44px; align-items: center; }
+.p-bar { gap: 10px; }
+.p-bar .p-title { margin: 0 auto 0 0; font-size: 15px; font-weight: 600; line-height: 1.3; color: #fff; }
+.p-ad { min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); background: transparent; color: #fff; font: inherit; font-size: 13.5px; cursor: pointer; }
+.p-ad[aria-pressed="true"] { background: #fff; color: #0B0C0F; }
+.p-ad[aria-pressed="true"]::before { content: "✓ "; }
+@media (max-width: 1020px), (pointer: coarse) { .p-ad { min-height: 44px; } }
+
+/* 3.2 — the "denied" verdict in the permissions illustration sat at 2.8:1 on the night surface. #FF9C8F gives > 7:1. */
+.matrix .mx-test em { color: #FF9C8F; }
+/* 3.2 — "Skip the introduction" was drawn at 70 % opacity (4.4:1). Full opacity gives > 7:1. */
+.jr .j-skip { opacity: 1; color: var(--on-dark); }
+
+/* 4.1.2 / RGAA 7.1 — on phones the chapter dots hid their names with display:none, leaving seven unnamed buttons.
+   The names stay in the accessibility tree, visually hidden. */
+@media (max-width: 759px) {
+  .jr .j-rail span { display: block; position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* 3.2 — on phones, bright frames of a poster reached the video title (2.8:1) and the section chips sat on 82 % glass
+   over light pictures (4.3:1). Deeper scrim, denser chip bar. */
+.vid::after { background: linear-gradient(to top, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .62) 38%, rgba(0, 0, 0, 0) 72%); }
+.toc ul { background: rgba(14, 15, 20, .94); }
+
+/* 10.11 — the docked agent illustration sits fixed in the bottom-right corner. Text scrolls past it, but the last
+   lines of the page could never leave its spot: the footer gets room below so everything can scroll clear. */
+body:has(.agent-canvas) .foot { padding-bottom: 120px; }
+@media (max-width: 700px) { body:has(.agent-canvas) .foot { padding-bottom: 96px; } }
+
+/* 10.7 / WCAG 2.4.11 (technique C43) — Tab scrolls the focused element clear of the fixed header (top) and of the
+   docked agent and its speech bubble (bottom right), instead of leaving it underneath them. */
+html { scroll-padding-top: 96px; scroll-padding-bottom: 200px; }
+@media (max-width: 700px) { html { scroll-padding-top: 84px; scroll-padding-bottom: 120px; } }
+
+/* 10.11 — at 320 px the header row (logo, pause, commands, call to action, menu) was wider than the screen and
+   pushed the menu button half off it. Below 400 px the call to action moves into the menu sheet (it is there too). */
+@media (max-width: 400px) { .nav-end > .pill { display: none; } }
+
+/* 3.3 / 10.7 in Windows contrast themes (forced colours): box-shadow rings and masks vanish or hide controls.
+   Give round icon buttons a real border, keep disabled arrows readable, drop the edge fade of rows. */
+@media (forced-colors: active) {
+  .arr, .mk-pad, .nav-motion, .p-ad, .p-close, .mk-x, .rpad, .mk-all { border: 1px solid ButtonText; }
+  .arr:disabled, .mk-pad:disabled { opacity: 1; color: GrayText; border-color: GrayText; }
+  .mk-row, .rail, .bots { -webkit-mask-image: none; mask-image: none; }
+  :focus-visible { outline: 3px solid Highlight !important; }
+  .infra { background-image: none; }   /* decorative photo behind text: system colours need a plain ground */
+}
+
+/* 10.2 — the layer names of the architecture steps ("Control · Go"…) lived only in CSS (::before attr()) and
+   vanished without styles. They are text in the page now, with the same look. */
+.steps.plain li::before { content: none; display: none; }
+.steps .step-k { display: block; margin: 0 0 16px; font: 500 12px/1.3 var(--mono); letter-spacing: .08em; color: var(--cobalt-lt); }
+
+/* 12.7 / 10.7 — on phones the focused skip link appeared under the floating header. It now sits above it. */
+.skip:focus, .skip:focus-visible { z-index: 1000; }
+/* 10.7 — a table wider than the screen scrolls in its own box; that box takes keyboard focus, so it shows it. */
+.tbl-scroll:focus-visible { outline: 2px solid var(--cobalt-lt); outline-offset: -3px; border-radius: 20px; }   /* inside: .tbl clips overflow */
+
+/* 3.2 — the label of the current chapter (right-hand dots of the introduction) sat straight on the 3D scene and fell
+   to 1.2:1 over bright frames. A dark backing keeps it above 7:1 whatever is drawn behind. */
+.j-rail span { padding: 5px 9px; border-radius: 999px; background: rgba(12, 13, 17, .88); color: var(--on-dark); line-height: 1; }
+/* 3.2 — on phones the hint under the 3D keyboard overlaps the keys (2.5:1). Same backing as above. */
+.board-hint { width: fit-content; max-width: 100%; margin-inline: auto; padding: 5px 12px; border-radius: 14px; background: rgba(12, 13, 17, .88); color: var(--on-dark); }
+/* 3.2 — command bar: the hints, the key legend and the placeholder were #6A6D76 / #7C7F88 on #101116 (3.6:1).
+   --ink-2 keeps 5.4:1 or more on the bar, on the selected row and on the key caps. */
+.pal li .i, .pal-foot, .pal-in input::placeholder { color: var(--ink-2); }
+/* 11.1 / WCAG 3.3.2 — the command field has a visible label: the placeholder disappears as soon as one types. */
+.pal-lab { flex: none; font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--cobalt-lt); }
+/* 6.1 — arrows drawn by CSS are decoration: the empty alternative keeps them out of link names
+   ("Next →" was read "Next right arrow"). Browsers without the syntax drop the line and keep the arrow. */
+.mg-card.go strong::after, .next .card h3::after { content: " →" / ""; }
+.more::after { content: "→" / ""; }
+.more[href^="http"]::after { content: "↗" / ""; }
+/* 3.3 / WCAG 1.4.11 — a text field is found by its edge: the edge must reach 3:1 against what surrounds it.
+   The search fields and the email forms drew a 1 px white line at 10–14 % (1.1:1 on the night ground).
+   #70747E gives 3.2:1 to 4.2:1 on every dark ground these fields sit on (measured: tools/a11y/nontext.mjs). */
+.rfind input, .mk-find input { border-color: #70747E; }
+.ask { box-shadow: inset 0 0 0 1px #70747E; }
+.ask.light { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px #70747E, 0 30px 60px -40px rgba(0, 0, 0, .9); }
+/* 3.2 — measured with the opened states (tools/a11y/contrast.mjs --states 1):
+   search placeholders were 45 % white over the field fill (3.7–4.05:1), now 60 % (5.5:1 or more, focused fill included);
+   the category line of the extension sheet was #7C808B (4.4:1), now --ink-2 (6.5:1 or more). */
+.rfind input::placeholder, .mk-find input::placeholder { color: rgba(236, 238, 245, .6); }
+.mk-kind { color: var(--ink-2); }

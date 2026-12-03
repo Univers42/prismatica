@@ -5,14 +5,14 @@ import { useAuth, type AuthResult } from '../hooks/useAuth';
 
 export function loginCodeMarkup(): string {
 	return `
-		<form class="portal-login-code" novalidate hidden>
+		<form class="portal-login-code" method="post" novalidate hidden>
 			<p class="portal-note">We emailed a 6-digit code to your address. It expires in a few minutes.</p>
 			<div class="field">
 				<label for="portal-login-code">Sign-in code</label>
 				<input id="portal-login-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="\\d{6}" maxlength="6" placeholder="123456" required />
 			</div>
 			<output class="portal-form-error" data-login-code-error aria-live="polite" hidden></output>
-			<button class="button button--primary button--full" type="submit" data-login-code-submit>Verify code</button>
+			<button class="portal-cta" type="submit" data-login-code-submit>Verify code</button>
 			<div class="portal-alt-actions">
 				<button class="portal-link-action" type="button" data-login-code-resend>Resend code</button>
 				<button class="portal-link-action" type="button" data-login-code-cancel>Cancel</button>
@@ -78,9 +78,11 @@ export function bindLoginCodeStep(portal: HTMLElement, hooks: CodeStepHooks): vo
 	step.addEventListener('submit', (event) => {
 		event.preventDefault();
 		submit.disabled = true;
+		submit.setAttribute('aria-busy', 'true');
 		say(error, '');
 		void hooks.auth.verifyLoginCode(input.value.trim()).then(settle).finally(() => {
 			submit.disabled = false;
+			submit.removeAttribute('aria-busy');
 		});
 	});
 

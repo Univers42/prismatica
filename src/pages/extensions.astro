@@ -1,0 +1,54 @@
+---
+// The extensions page, ported from the ASAP design record on 2 December 2026. This file is the source now.
+// A status word here (Available, In development, Planned) is a claim: keep it in step with the product.
+import AsapLayout from '../layouts/AsapLayout.astro';
+import ExtensionStore from '../components/asap/ExtensionStore.astro';
+import { counts as n } from '../data/asap/extensions';
+---
+
+<AsapLayout page="extensions" title="Extensions — ASAP" description="Every ASAP extension with its real status: databases and APIs, built-in tools, Google and the work tools your team already runs.">
+<header class="ph">
+    <p class="eyebrow">Extensions</p>
+    <h1>Bring the tools you already run.</h1>
+    <p class="lead">{n.total} extensions are listed today: {n.ok} available, {n.dev} in development and {n.plan} planned. Each one carries its real status, so you can tell what works now from what is on the way.</p>
+    <p class="ph-key"><span class="st ok">Available</span><span class="st dev">In development</span><span class="st plan">Planned</span><a href="#labels">What the labels mean</a></p>
+  </header>
+
+  <section class="ext" id="market">
+    <div class="ext-in">
+      <h2 class="sr">All extensions</h2>
+      <ExtensionStore />
+    </div>
+  </section>
+
+  <section class="sec" id="labels">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Status</p>
+        <h2>What the labels mean.</h2>
+        <p>A label moves only when the extension has passed the checks that apply to it. Code existing is not proof that something works.</p>
+      </div>
+      <ul class="cards" data-reveal>
+        <li class="card"><span class="st ok">Available</span><div class="big">{n.ok}</div><p>Works in ASAP today and has passed its checks. For a database, that means the full conformance battery.</p><a class="more" href="/platform/#engines">See the results</a></li>
+        <li class="card"><span class="st dev">In development</span><div class="big">{n.dev}</div><p>Being built now. You may see it in the product, but it is not ready to rely on. No date is promised.</p></li>
+        <li class="card"><span class="st plan">Planned</span><div class="big">{n.plan}</div><p>On the list and not built yet. We name it so you know the direction. No date is promised.</p></li>
+      </ul>
+      <p class="method" data-reveal>There are no ratings, install counts or reviews here, because there are none to show yet.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Categories</p>
+        <h2>Four shelves.</h2>
+      </div>
+      <div class="cards four" data-reveal>
+        <a class="card" href="?cat=data#market"><div class="big">{n.data}</div><h3>Databases and APIs</h3><p>Your data stays where it lives.</p></a>
+        <a class="card" href="?cat=built#market"><div class="big">{n.built}</div><h3>Built in</h3><p>Part of every workspace.</p></a>
+        <a class="card" href="?cat=google#market"><div class="big">{n.google}</div><h3>Google</h3><p>Your Google account, in your pages.</p></a>
+        <a class="card" href="?cat=work#market"><div class="big">{n.work}</div><h3>Work tools</h3><p>The tools your team already runs.</p></a>
+      </div>
+    </div>
+  </section>
+</AsapLayout>

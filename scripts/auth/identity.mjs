@@ -21,6 +21,18 @@ export function keyHash(value) {
 	return createHash('sha256').update(String(value ?? '')).digest('hex').slice(0, 32);
 }
 
+/**
+ * An address as it may appear in a log line: its first letter, its domain and a short hash, so lines about the
+ * same account can be matched during an incident without the logs holding the address itself (GDPR art. 5(1)(c);
+ * the audit table keeps the full record where security needs it).
+ */
+export function maskEmail(value) {
+	const email = normalizeEmail(value);
+	const at = email.lastIndexOf('@');
+	if (at < 1) return '[no valid address]';
+	return `${email[0]}***@${email.slice(at + 1)}#${keyHash(email).slice(0, 8)}`;
+}
+
 /** One account's sign-in lockout: the lock and the failure count. /login and /verify-password share them. */
 export function loginLockKeys(email) {
 	const hashed = keyHash(normalizeEmail(email));

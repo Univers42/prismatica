@@ -1,0 +1,10 @@
+---
+// One link of a menu panel, with its status mark (In development, Planned) or an arrow when it leaves the site.
+import { MARK_LABEL, type NavLink } from '../../data/asap/nav';
+
+type Props = { link: NavLink };
+const { link } = Astro.props;
+const external = link.mark === 'ext' || /^https?:/.test(link.href);
+const status = link.mark && link.mark !== 'ext' ? link.mark : null;
+---
+<a href={link.href} rel={external ? 'noopener' : undefined}>{link.label}{status && <> <span class={`mg-st ${status}`}>{MARK_LABEL[status]}</span></>}{external && <span class="mg-out" aria-hidden="true">↗</span>}</a>

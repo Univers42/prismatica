@@ -1,0 +1,154 @@
+---
+// The platform page, ported from the ASAP design record on 2 December 2026. This file is the source now.
+// A status word here (Available, In development, Planned) is a claim: keep it in step with the product.
+import AsapLayout from '../layouts/AsapLayout.astro';
+import Flow from '../components/asap/Flow.astro';
+import { counts as n } from '../data/asap/extensions';
+---
+
+<AsapLayout page="platform" title="Platform — ASAP" description="The platform under ASAP: seven data sources checked with one conformance battery, a permission matrix with a live test, your own machines, and measured speed." player>
+<header class="ph">
+    <p class="eyebrow">Platform</p>
+    <h1>Your data stays in its engine. <span class="muted">ASAP comes to it.</span></h1>
+    <p class="lead">ASAP reads and writes where your data already lives. There is no copy to keep in sync and no migration to plan. Before we call an engine available, we run the same battery of checks against it and publish the result.</p>
+    <p class="ctas"><a class="pill" href="#engines">See the results</a><a class="pill glass" href="/developers/#tests">How we test</a></p>
+  </header>
+
+  <nav class="toc" aria-label="On this page"><ul>
+    <li><a href="#engines">Data engines</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#machines">Your machines</a></li><li><a href="#architecture">Architecture</a></li>
+    <li><a href="#access">Tokens and keys</a></li><li><a href="#numbers">Measured speed</a></li>
+  </ul></nav>
+
+  <section class="sec" id="engines">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="label"><span class="eyebrow">Data engines</span><span class="st ok">Available</span></p>
+        <h2>Seven data sources. One battery of checks.</h2>
+        <p>Each source is driven through the same conformance tests against a real engine: create, read, update and delete, upsert, atomic batches, aggregates, filtering, transactions and introspection. The battery also checks honesty: an operation a source says it does not support must fail, never appear to succeed.</p>
+      </div>
+      <Flow />
+      <div class="tbl" data-reveal>
+        <div class="tbl-scroll" tabindex="0" role="region" aria-label="Conformance results by engine">
+          <table>
+            <caption>Conformance checks, run on 1 December 2026</caption>
+            <thead><tr><th scope="col">Engine</th><th scope="col">Passed</th><th scope="col">Skipped</th><th scope="col">Failed</th><th scope="col" class="cell-start">Notes</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">PostgreSQL</th><td class="pass">14</td><td>1</td><td>0</td><td class="txt">Also read live in the product, on PostgreSQL 16.</td></tr>
+              <tr><th scope="row">MySQL</th><td class="pass">14</td><td>4</td><td>0</td><td class="txt">Works in the data layer. Not yet offered as a source in the product’s interface.</td></tr>
+              <tr><th scope="row">SQLite</th><td class="pass">12</td><td>9</td><td>0</td><td class="txt">Skips are type checks SQLite cannot express.</td></tr>
+              <tr><th scope="row">MongoDB</th><td class="pass">11</td><td>7</td><td>0</td><td class="txt">Also read live in the product, on MongoDB 7.</td></tr>
+              <tr><th scope="row">SQL Server</th><td class="pass">10</td><td>4</td><td>0</td><td class="txt">Works in the data layer. The run with verified TLS has not been done yet.</td></tr>
+              <tr><th scope="row">DynamoDB</th><td class="pass">9</td><td>5</td><td>0</td><td class="txt">Tested against the local emulator, not against AWS. No aggregates, as declared.</td></tr>
+              <tr><th scope="row">HTTP / REST</th><td class="pass">6</td><td>6</td><td>0</td><td class="txt">Create, read, update, delete and filtering only, as declared.</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td>76</td><td>36</td><td>0</td><td class="txt"></td></tr></tfoot>
+          </table>
+        </div>
+        <p class="tbl-note">A skipped check is an operation the engine cannot express. The battery proves that such an operation returns an error instead of silently succeeding.</p>
+      </div>
+      <p class="method" data-reveal>In the deployment we checked, the product’s own source switch offers JSON, CSV, MongoDB 7 and PostgreSQL 16. The other engines are proven in the data layer and are not in that switch yet.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="permissions">
+    <div class="sec-in split">
+      <div class="split-copy" data-reveal>
+        <p class="label"><span class="eyebrow">Permissions</span><span class="st ok">Available</span></p>
+        <h2>Who sees what, in one matrix.</h2>
+        <p>Access is decided from attributes: the person’s role, their clearance level, the resource and the field. You set it in one grid of roles against resources.</p>
+        <ul class="ticks">
+          <li><strong>Roles with clearance levels,</strong> so an analyst and a director can share a table and see different things.</li>
+          <li><strong>Field masks</strong> hide single columns from a role without hiding the record.</li>
+          <li><strong>A live decision test.</strong> Ask “can this person export this table?” and get the answer, with the reason, before they try.</li>
+        </ul>
+      </div>
+      <div data-reveal>
+        <div class="vidbox"><a class="vid" href="/asap/motion/media/governance.mp4" data-webm="/asap/motion/media/governance-960.webm" data-title="Permissions, tested live" data-tx="governance" data-ad="/asap/motion/media/governance-ad.mp4"><img src="/asap/site/img/ui-governance.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Permissions, tested live</strong><span>Screen recording · 0:23</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Permissions, tested live</span></summary>
+<p class="tx-note">Silent screen recording, 0:23. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Settings › Permissions: “Role × resource access matrix, field masks, and live decision testing”. Roles are in rows, resources in columns; cells cycle – → r → rw → rwd (view / edit / full); badges: M field mask, C attribute conditions, × explicit deny.</li>
+  <li><time datetime="PT4S">0:04</time> Scrolling reveals more roles; several cells carry a “C” (attribute conditions) badge.</li>
+  <li><time datetime="PT8S">0:08</time> Below the matrix: “Conditions &amp; field masks” with an “Inspect policy” selector, and “View as”: “Simulate a person from the roster against the live decision endpoint.”, with a “Test access” button.</li>
+  <li><time datetime="PT11S">0:11</time> The “Machines” page opens: “Your own computers, opened from ASAP”. workstation-01 and lab-node-02 (linux-x64) are Online, studio-mac (darwin-arm64) is Offline; fingerprints are masked.</li>
+  <li><time datetime="PT17S">0:17</time> The “AI agents” page opens: “The agents of your workspace, and what each may do”. Four built-in agents are listed: Database architect, Doc writer, Analyst, ASAP guide.</li>
+</ol>
+<p class="tx-ad"><a href="/asap/motion/media/governance-ad.mp4">Permissions, tested live, version with spoken audio description (MP4, 0:23)</a></p></details></div>
+        <p class="figcap">The permission matrix in the Acme demo workspace, with its decision test.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="machines">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="label"><span class="eyebrow">Your machines</span><span class="st ok">Available</span></p>
+        <h2>Your computers, paired to your workspace.</h2>
+        <p>Pair a computer you own and it appears in the workspace. Its files and its terminal open as panes, next to your pages and tables.</p>
+      </div>
+      <ul class="cards" data-reveal>
+        <li class="card"><h3>Files and terminal</h3><p>Browse a paired computer’s files and run commands on it without leaving ASAP.</p></li>
+        <li class="card"><h3>Remembered, within limits</h3><p>A paired computer stays remembered for up to 12 hours idle, within 30 days.</p></li>
+        <li class="card"><h3>Yours to remove</h3><p>Every paired machine is listed with its state. Removing one asks you to confirm.</p></li>
+      </ul>
+      <div class="note" data-reveal><strong>What we checked</strong><p>We saw three paired computers in a live workspace: two running Linux, online, and one Mac, offline. This is about computers you pair yourself. It is not a desktop edition of ASAP.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="architecture">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Architecture</p>
+        <h2>Three layers, each in the language that suits it.</h2>
+        <p>The platform under ASAP is split into three parts with separate jobs. The code is public, so this can be read, not only believed.</p>
+      </div>
+      <ol class="steps plain" data-reveal>
+        <li><p class="step-k">Control · Go</p><h3>The control layer</h3><p>Looks after workspaces and tenants: provisioning, organisations, teams, authorisation, metering and backup.</p></li>
+        <li><p class="step-k">Data · Rust</p><h3>The data layer</h3><p>Talks to the engines. One adapter per data source, and the access rules are enforced here, next to the data.</p></li>
+        <li><p class="step-k">Application · TypeScript</p><h3>The application layer</h3><p>The services the workspace calls: permissions, query routing, schema, sessions, storage and the agent service.</p></li>
+      </ol>
+      <div class="note" data-reveal><strong>Where it stands</strong><p>The data layer is being moved from TypeScript to Rust, and that move is still in progress. Editions and their memory footprints are <span class="st dev">In development</span>: figures exist, and we will publish them once we have measured them again ourselves.</p></div>
+      <p class="gap-above" data-reveal><a class="more" href="/developers/#architecture">Architecture, for developers</a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="access">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Tokens and keys</p>
+        <h2>Access for the people who build on it.</h2>
+        <p>Seen running in the product on 1 December 2026.</p>
+      </div>
+      <ul class="cards" data-reveal>
+        <li class="card"><h3>Personal access tokens</h3><p>Tokens for your own scripts, managed from the developer settings.</p></li>
+        <li class="card"><h3>SSH and GPG keys</h3><p>Register your keys once, in the same place.</p></li>
+        <li class="card"><h3>An MCP server</h3><p>Let external AI tools that speak the Model Context Protocol work with your workspace.</p><a class="more" href="/agents/#mcp">MCP server</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="numbers">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Measured speed</p>
+        <h2>Built to answer inside a single frame.</h2>
+        <p>These are the numbers we measured, with how we measured them. We re-run them before we change them.</p>
+      </div>
+      <dl class="nums" data-reveal>
+        <div><dt><span class="num-tick">12.4</span><span class="unit">ms</span></dt><dd>from the first keystroke to search results on screen</dd></div>
+        <div><dt><span class="num-tick">14.5</span><span class="unit">ms</span></dt><dd>from Ctrl K to a search field ready to type</dd></div>
+        <div><dt><span class="num-tick">76</span><span class="unit">/ 0</span></dt><dd>engine checks passed / failed, across seven data sources</dd></div>
+      </dl>
+      <p class="method" data-reveal>Medians of 25 runs each in the ASAP development deployment, Acme demo workspace, 1 December 2026: Chromium 149 on a 16-thread AMD Ryzen workstation, timed from the key event to the next painted frame. Search runs on the device, so these are not network or database timings.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-in">
+      <div class="next" data-reveal>
+        <a class="card" href="/extensions/?cat=data#market"><span class="tag">Extensions</span><h3>Databases and APIs</h3><p>The {n.data} data sources, as extensions with their status.</p></a>
+        <a class="card" href="/developers/"><span class="tag">Developers</span><h3>Read the documentation</h3><p>Guides, architecture and the test suites.</p></a>
+        <a class="card" href="/agents/"><span class="tag">Agents</span><h3>Agents that ask first</h3><p>Whatever an agent proposes still waits for a person.</p></a>
+      </div>
+    </div>
+  </section>
+</AsapLayout>

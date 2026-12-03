@@ -1,0 +1,16 @@
+// The sign-in dialog on the ASAP site: only the tokens and the dialog's own styles, not the old site's page styles.
+// The dialog sets its own ASAP night values for the system tokens (_portal-asap.scss).
+@use 'abstracts/tokens';
+@use 'themes/color-modes';
+@use 'components/portal';
+@use 'components/portal-dialog';
+@use 'components/portal-fields';
+@use 'components/portal-oauth';
+@use 'components/portal-sky';
+@use 'components/portal-asap';
+
+// The old site's reset made the hidden attribute always win; the dialog relies on it (register-only rows, recovery).
+// Scoped to the dialog so the ASAP runtime keeps its own rules.
+.portal [hidden] {
+	display: none !important;
+}

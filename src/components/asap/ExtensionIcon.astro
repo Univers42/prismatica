@@ -1,0 +1,12 @@
+---
+// An extension's mark, drawn from its shapes in src/data/asap/extensions.ts: a stroked line icon or a filled brand mark.
+import type { Extension } from '../../data/asap/extensions';
+
+type Props = { extension: Extension };
+const { extension } = Astro.props;
+const stroke: Record<string, string> = extension.line
+	? { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }
+	: {};
+const shapes = extension.icon.map(({ tag, ...attrs }) => ({ Tag: tag, attrs: extension.line ? attrs : { fill: 'currentColor', ...attrs } }));
+---
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" {...stroke}>{shapes.map(({ Tag, attrs }) => <Tag {...attrs} />)}</svg>
