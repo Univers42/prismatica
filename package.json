@@ -51,6 +51,7 @@
     "@astrojs/check": "^0.9.10",
     "@astrojs/sitemap": "^3.7.4",
     "@grobase/js": "file:./vendor/grobase-js",
+    "@universe42/libcss": "^1.0.0",
     "astro": "^7.3.8",
     "sanitize-html": "^2.18.0",
     "sass": "^1.94.2"
