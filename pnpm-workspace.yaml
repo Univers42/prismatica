@@ -15,7 +15,7 @@ ignoredBuiltDependencies:
   - sharp
   - lighthouse
 minimumReleaseAgeExclude:
-  - '@universe42/libcss@1.0.0'
+  - '@universe42/libcss'
 # Skip the pre-exec deps-status check (the only path that makes ignored build
 # scripts a fatal error). Mirrors verify-deps-before-run=false in .npmrc.
 verifyDepsBeforeRun: false
