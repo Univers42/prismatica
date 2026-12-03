@@ -5,6 +5,7 @@
 import Header from '../components/asap/Header.astro';
 import Footer from '../components/asap/Footer.astro';
 import { CREATE_ACCOUNT_HREF } from '../data/asap/nav';
+import { authConfig } from '../lib/auth-config';
 
 type Props = {
 	page: string;
@@ -22,6 +23,8 @@ const { page, title, description, player = false, turnstile = false } = Astro.pr
 const home = page === 'home';
 const cta = Astro.props.cta ?? !['accessibility', 'sitemap', 'signin'].includes(page);
 const S = '/asap/site';
+// Turnstile guards the account dialog (/signin/) and the newsletter form (home page), when a site key is set.
+const loadTurnstile = Boolean(authConfig.turnstileSiteKey) && (turnstile || home);
 
 const styles = home
 	? ['site', 'sections', 'journey', 'night', 'nav', 'touch', 'a11y']
@@ -72,7 +75,7 @@ const buildSha = process.env.VERCEL_GIT_COMMIT_SHA ?? 'local';
 <link rel="icon" type="image/svg+xml" href="/asap/brand/marks/through-line-icon.svg">
 {styles.map((s) => <link rel="stylesheet" href={`${S}/${s}.css`}>)}
 <script is:inline src="/asap/site/head.js"></script>
-{turnstile && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>}
+{loadTurnstile && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>}
 </head>
 <body class={home ? undefined : 'inner-page'}>
 <a class="skip" href="#main">Skip to content</a>
