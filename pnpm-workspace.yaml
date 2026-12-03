@@ -1,8 +1,8 @@
 allowBuilds:
-  '@parcel/watcher': set this to true or false
-  esbuild: set this to true or false
-  puppeteer: set this to true or false
-  sharp: set this to true or false
+  '@parcel/watcher': false
+  esbuild: false
+  puppeteer: false
+  sharp: false
 # Single-package "workspace" file — in pnpm v11 this is the home for settings that
 # used to live under package.json#pnpm. Acknowledge dependencies whose install
 # scripts we intentionally skip (.npmrc has ignore-scripts=true) so that pnpm does
@@ -15,7 +15,7 @@ ignoredBuiltDependencies:
   - sharp
   - lighthouse
 minimumReleaseAgeExclude:
-  - '@universe42/libcss@1.0.0'
+  - '@universe42/libcss'
 # Skip the pre-exec deps-status check (the only path that makes ignored build
 # scripts a fatal error). Mirrors verify-deps-before-run=false in .npmrc.
 verifyDepsBeforeRun: false
