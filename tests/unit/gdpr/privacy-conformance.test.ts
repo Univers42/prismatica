@@ -53,14 +53,19 @@ describe('Legal links on every page (GDPR art. 12-13, LCEN)', () => {
 		const layout = read('src/layouts/Layout.astro');
 		expect(layout).toContain('legalFooter = true');
 		expect(layout).toContain('{legalFooter && <LegalFooter locale={activeLocale} />}');
-		for (const page of ['src/pages/index.astro', 'src/pages/404.astro']) {
-			const html = read(page);
-			expect(html).toContain('legalFooter={false}');
-			expect(html).toContain('<FooterNew');
-		}
 		const footer = read('src/components/gdpr/LegalFooter.astro');
 		for (const href of ['/legal/privacy-policy/', '/legal/cookies/', '/legal/data-rights/', '/legal/terms/', '/legal/notice/']) {
 			expect(footer).toContain(`href: '${href}'`);
+		}
+		// Pages in the ASAP shell: its footer writes every link of LEGAL_NAV.
+		expect(read('src/layouts/AsapLayout.astro')).toContain('<Footer page={page} />');
+		expect(read('src/components/asap/Footer.astro')).toContain('{LEGAL_NAV.map(');
+		const nav = read('src/data/asap/nav.ts');
+		for (const href of ['/legal/privacy-policy/', '/legal/cookies/', '/legal/data-rights/', '/legal/terms/', '/legal/notice/']) {
+			expect(nav).toContain(`href: '${href}'`);
+		}
+		for (const page of ['src/pages/index.astro', 'src/pages/404.astro', 'src/pages/signin.astro']) {
+			expect(read(page)).toContain('<AsapLayout');
 		}
 	});
 });

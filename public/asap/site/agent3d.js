@@ -277,6 +277,7 @@ function start() {
         ey.iris.position.set(gx * 0.4, gy * 0.4, 0); ey.look.position.set(gx, gy, 0.012); ey.brow.rotation.z = Math.PI / 2 + ey.sd * (cur.brow + brow); ey.brow.position.y = 0.8 + (big - 1) * 0.6; });
       smile.visible = mth === 'smile'; laugh.visible = mth === 'laugh'; ooh.visible = mth === 'ooh'; laugh.scale.setScalar(1); smile.scale.setScalar(1); cheekMat.opacity = chk;
       renderer.render(scene, cam); im.getContext('2d').drawImage(canvas, 0, 0, im.width, im.height); im.hidden = false; }
+    document.dispatchEvent(new Event('asap:portraits'));
   } catch (e) {}
     wear('guide', 1); for (const n in acc) { acc[n].scale.setScalar(0.0001); acc[n].visible = false; } antenna.scale.setScalar(1);
     cam.fov = FOV; cam.updateProjectionMatrix(); renderer.setPixelRatio(pr); buf = 0; body.rotation.set(0, 0, 0); lower.rotation.set(0, 0, 0); }

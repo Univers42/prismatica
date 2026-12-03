@@ -1,47 +1,12 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import HeaderNew from '../components/sections/HeaderNew.astro';
-import FooterNew from '../components/sections/FooterNew.astro';
-import Button from '../components/ui/Button.astro';
+import AsapLayout from '../layouts/AsapLayout.astro';
 ---
 
-<Layout title="404: Not Found — Prismatica" legalFooter={false}>
-	<HeaderNew />
-	<main id="main-content" class="section-shell not-found">
-		<h1 class="not-found__code">404</h1>
-		<p class="not-found__text">The page you're looking for doesn't exist, has been moved, or is temporarily unavailable.</p>
-		<div class="not-found__action">
-			<Button variant="primary" href="/">Return to Home</Button>
-		</div>
-	</main>
-	<FooterNew />
-</Layout>
-
-<style>
-	.not-found {
-		min-height: 60vh;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		gap: 1.5rem;
-	}
-
-	.not-found__code {
-		font-size: 5rem;
-		margin: 0;
-		line-height: 1;
-		color: var(--system-text-strong);
-	}
-
-	.not-found__text {
-		font-size: 1.25rem;
-		color: var(--system-text-muted);
-		max-width: 40ch;
-	}
-
-	.not-found__action {
-		margin-top: 1rem;
-	}
-</style>
+<AsapLayout page="404" title="Page not found — ASAP" description="This page does not exist or has moved." cta={false}>
+  <header class="ph">
+    <p class="eyebrow">404</p>
+    <h1>This page does not exist.</h1>
+    <p class="lead">It may have moved, or the link may be wrong. Everything on the site is one click away from the menu, or from the site map.</p>
+    <p class="ctas"><a class="pill" href="/">Go to the home page</a><a class="pill glass" href="/sitemap/">Open the site map</a></p>
+  </header>
+</AsapLayout>

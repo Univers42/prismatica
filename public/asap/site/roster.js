@@ -6,6 +6,8 @@
   if (!list || !list.animate) return;
   const calm = document.documentElement.classList.contains('still');   // "Pause animations" or the system reduced-motion setting (set in <head>)
   const EASE = 'cubic-bezier(.2, .8, .2, 1)', GROUPS = { agent: 'Agents', feature: 'Skills and memory', planned: 'Planned' };
+  // Portraits are canvases (img-src allows 'self' only, so no data: URLs): copy pixels from one to another.
+  const copy = (dst, src) => { const c = dst.getContext('2d'); c.clearRect(0, 0, dst.width, dst.height); c.drawImage(src, 0, 0, dst.width, dst.height); };
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = asapHTML(html); return n; };
 
   // layout test only: ?robots=100 repeats the real cards so the rail can be tried at size
@@ -13,13 +15,13 @@
   for (let i = seed.length; i < want; i++) { const c = seed[i % seed.length].cloneNode(true); c.querySelector('strong').textContent += ' ' + (i + 1); c.dataset.copy = ''; list.append(c); }
 
   const items = [...list.children].map((li, i) => { const b = li.querySelector('.bot'), q = s => b.querySelector(s), st = q('.st');
-    return { i, li, b, form: b.dataset.form, group: b.dataset.group || 'agent', tint: b.dataset.tint || '#5b7cff', img: q('img'), name: q('strong').textContent, role: q('.bot-role').textContent,
+    return { i, li, b, form: b.dataset.form, group: b.dataset.group || 'agent', tint: b.dataset.tint || '#5b7cff', pic: q('canvas[data-portrait]'), name: q('strong').textContent, role: q('.bot-role').textContent,
       mood: q('.bot-mood').textContent, line: q('.bot-line').textContent, st: st.textContent, stc: st.className, text: b.textContent.toLowerCase() }; });
 
   const root = el('div', 'roster');
   root.innerHTML = asapHTML(`
     <div class="rs" aria-live="polite">
-      <div class="rs-art"><span class="rs-glow"></span><span class="rs-floor"></span><img class="rs-img" alt="" hidden><img class="rs-img" alt="" hidden><span class="rs-letter" aria-hidden="true"></span><span class="rs-doing" aria-hidden="true"></span></div>
+      <div class="rs-art"><span class="rs-glow"></span><span class="rs-floor"></span><canvas class="rs-img" width="400" height="400" aria-hidden="true" hidden></canvas><canvas class="rs-img" width="400" height="400" aria-hidden="true" hidden></canvas><span class="rs-letter" aria-hidden="true"></span><span class="rs-doing" aria-hidden="true"></span></div>
       <div class="rs-info">
         <p class="rs-role" data-k></p><h3 class="rs-name" data-k></h3>
         <p class="rs-tags" data-k><span class="bot-mood"></span><span class="st"></span></p>
@@ -55,10 +57,10 @@
   const edges = () => { const max = list.scrollWidth - list.clientWidth; pads[0].hidden = list.scrollLeft < 4; pads[1].hidden = list.scrollLeft > max - 4; rail.classList.toggle('more-l', !pads[0].hidden); rail.classList.toggle('more-r', !pads[1].hidden); };
 
   const show = (it, dir) => {
-    const inn = imgs[face ^= 1], out = imgs[face ^ 1], has = !!it.img.getAttribute('src');
-    if (has) inn.src = it.img.src; inn.hidden = !has; $('.rs-letter').textContent = has ? '' : it.name[0]; inn.dataset.of = it.i;
+    const inn = imgs[face ^= 1], out = imgs[face ^ 1], has = !!(it.pic && !it.pic.hidden);
+    if (has) copy(inn, it.pic); inn.hidden = !has; $('.rs-letter').textContent = has ? '' : it.name[0]; inn.dataset.of = it.i;
     if (!calm) {
-      if (!out.hidden) { const ghost = out.cloneNode(); art.append(ghost); ghost.animate([{ opacity: 1, transform: 'translateX(0) scale(1)' }, { opacity: 0, transform: `translateX(${-dir * 56}px) scale(.9)` }], { duration: 320, easing: EASE }).onfinish = () => ghost.remove(); setTimeout(() => ghost.remove(), 400); }
+      if (!out.hidden) { const ghost = out.cloneNode(); copy(ghost, out); art.append(ghost); ghost.animate([{ opacity: 1, transform: 'translateX(0) scale(1)' }, { opacity: 0, transform: `translateX(${-dir * 56}px) scale(.9)` }], { duration: 320, easing: EASE }).onfinish = () => ghost.remove(); setTimeout(() => ghost.remove(), 400); }
       inn.animate([{ opacity: 0, transform: `translateX(${dir * 64}px) scale(.9)` }, { opacity: 1, transform: 'translateX(0) scale(1)' }], { duration: 520, easing: EASE });
       info.querySelectorAll('[data-k]').forEach((n, k) => n.animate([{ opacity: 0, transform: `translateY(12px)` }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 40 + k * 45, easing: EASE, fill: 'backwards' }));
     }
@@ -85,7 +87,9 @@
   find.addEventListener('input', apply);
   none.querySelector('button').addEventListener('click', () => { find.value = ''; chips.querySelector('.rchip').click(); find.focus(); });
   items.forEach(it => { it.b.addEventListener('click', () => pick(it.i));
-    it.img.addEventListener('load', () => { if (it.i === sel) { const cur = imgs[face]; cur.src = it.img.src; cur.hidden = false; $('.rs-letter').textContent = ''; } }); });
+  });
+  // agent3d.js draws the portraits after this script has run; show the current one as soon as it exists.
+  document.addEventListener('asap:portraits', () => { const it = items[sel]; if (it && it.pic && !it.pic.hidden) { const cur = imgs[face]; copy(cur, it.pic); cur.hidden = false; $('.rs-letter').textContent = ''; } });
   list.addEventListener('keydown', e => { const k = e.key; if (k === 'ArrowRight' || k === 'ArrowDown') step(1, true); else if (k === 'ArrowLeft' || k === 'ArrowUp') step(-1, true);
     else if (k === 'Home' && shown.length) pick(shown[0].i, { focus: true }); else if (k === 'End' && shown.length) pick(shown[shown.length - 1].i, { focus: true }); else return; e.preventDefault(); });
   root.querySelectorAll('.rs-step').forEach(b => b.addEventListener('click', () => step(+b.dataset.step)));

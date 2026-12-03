@@ -1,0 +1,121 @@
+---
+// The ASAP site shell: head, shared header and footer, and the design runtime from public/asap/site/.
+// The runtime is plain files served same-origin (no bundling), so the page works the same as the design record.
+// Home: the scroll journey (WebGL), the 3D keyboard and the 3D guide. Inner pages: reveal, section chips, flow lines.
+import Header from '../components/asap/Header.astro';
+import Footer from '../components/asap/Footer.astro';
+import { CREATE_ACCOUNT_HREF } from '../data/asap/nav';
+
+type Props = {
+	page: string;
+	title: string;
+	description: string;
+	/** The page has <a class="vid"> links: load the video dialog. */
+	player?: boolean;
+	/** Statements and notices do not end with a sales pitch. */
+	cta?: boolean;
+	/** The page shows the account dialog: load the Cloudflare Turnstile widget. */
+	turnstile?: boolean;
+};
+
+const { page, title, description, player = false, turnstile = false } = Astro.props;
+const home = page === 'home';
+const cta = Astro.props.cta ?? !['accessibility', 'sitemap', 'signin'].includes(page);
+const S = '/asap/site';
+
+const styles = home
+	? ['site', 'sections', 'journey', 'night', 'nav', 'touch', 'a11y']
+	: ['site', 'sections', 'night', 'nav', 'pages', 'fx', 'touch', 'a11y'];
+
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const ogImage = site ? new URL(`${S}/img/tour-poster.jpg`, site).href : `${S}/img/tour-poster.jpg`;
+
+// Astro injects no CSP in `astro dev`; production gets its hashed policy from astro.config.mjs.
+const isDev = import.meta.env.DEV;
+const developmentCsp = [
+	"default-src 'self'",
+	"base-uri 'self'",
+	"object-src 'none'",
+	"form-action 'self'",
+	"img-src 'self' data: blob:",
+	"media-src 'self' blob:",
+	"worker-src 'self' blob:",
+	"font-src 'self'",
+	"style-src 'self' 'unsafe-inline'",
+	"frame-src https://challenges.cloudflare.com",
+	"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com",
+	"connect-src 'self' http://localhost:* https://localhost:* ws://localhost:* wss://localhost:*",
+].join('; ');
+// CI's deploy job polls for this to know production serves the commit it just gated.
+const buildSha = process.env.VERCEL_GIT_COMMIT_SHA ?? 'local';
+---
+<!doctype html>
+<html lang="en" class="no-js" data-home={home ? '' : undefined}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0C10">
+<title>{title}</title>
+<meta name="description" content={description}>
+{canonical && <link rel="canonical" href={canonical}>}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASAP">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={ogImage}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="prismatica-build" content={buildSha}>
+<meta name="prismatica-csp-mode" content={isDev ? 'development' : 'production'}>
+{isDev && <meta http-equiv="Content-Security-Policy" content={developmentCsp}>}
+<link rel="icon" type="image/svg+xml" href="/asap/brand/marks/through-line-icon.svg">
+{styles.map((s) => <link rel="stylesheet" href={`${S}/${s}.css`}>)}
+<script is:inline src="/asap/site/head.js"></script>
+{turnstile && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>}
+</head>
+<body class={home ? undefined : 'inner-page'}>
+<a class="skip" href="#main">Skip to content</a>
+
+<Header page={page} />
+
+<main id="main" class={home ? undefined : `page page-${page}`}>
+<slot />
+{!home && cta && (
+  <section class="band">
+    <div class="band-in" data-reveal>
+      <h2>Get early access.</h2>
+      <p>We are opening ASAP to a small number of teams first. Tell us which tools you use and we will show you what ASAP does with them.</p>
+      <p class="ctas"><a class="pill beam" href={CREATE_ACCOUNT_HREF}>Request access</a><a class="pill glass" href="/#videos">Watch the product tour</a></p>
+    </div>
+  </section>
+)}
+</main>
+
+<Footer page={page} />
+
+{home ? (
+  <>
+    <script is:inline src="/asap/site/ext.js" defer></script>
+    <script is:inline src="/asap/site/nav.js" defer></script>
+    <script is:inline src="/asap/site/site.js" defer></script>
+    <script is:inline src="/asap/site/player.js" defer></script>
+    <script is:inline src="/asap/site/keys.js" defer></script>
+    <script is:inline src="/asap/site/roster.js" defer></script>
+    <script is:inline src="/asap/site/palette.js" defer></script>
+    <script is:inline type="module" src="/asap/site/journey/journey.js"></script>
+    <script is:inline type="module" src="/asap/site/keyboard3d.js"></script>
+    <script is:inline type="module" src="/asap/site/agent3d.js"></script>
+  </>
+) : (
+  <>
+    {page === 'extensions' && <script is:inline src="/asap/site/ext.js" defer></script>}
+    <script is:inline src="/asap/site/nav.js" defer></script>
+    <script is:inline src="/asap/site/page.js" defer></script>
+    <script is:inline src="/asap/site/fx.js" defer></script>
+    {player && <script is:inline src="/asap/site/player.js" defer></script>}
+    <script is:inline src="/asap/site/palette.js" defer></script>
+  </>
+)}
+</body>
+</html>

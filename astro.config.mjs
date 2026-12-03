@@ -96,7 +96,8 @@ export default defineConfig({
 				"manifest-src 'self'",
 				"font-src 'self'",
 				"connect-src 'self' https:",
-				"trusted-types prismatica-static-markup",
+				// asap-static-markup: the ASAP site runtime (public/asap/site/head.js) writes its own static markup through it.
+				"trusted-types prismatica-static-markup asap-static-markup",
 				"require-trusted-types-for 'script'",
 			],
 			scriptDirective: { resources: ["'self'", 'https://challenges.cloudflare.com'] },

@@ -1,0 +1,39 @@
+---
+// Sign in and create an account. The page is the place "Sign in" and "Get early access" point to; the form itself is
+// the account dialog (src/scripts/portal.ts), which talks to the auth gateway. /signin/ opens it on sign in,
+// /signin/#create on create account; the address typed on the home page arrives through session storage.
+import '../styles/asap-portal.scss';
+import AsapLayout from '../layouts/AsapLayout.astro';
+import { authConfig } from '../lib/auth-config';
+---
+<AsapLayout page="signin" title="Sign in — ASAP" description="Sign in to ASAP or create your account with your work email." cta={false} turnstile={Boolean(authConfig.turnstileSiteKey)}>
+  <header class="ph">
+    <p class="eyebrow">Account</p>
+    <h1>Sign in to ASAP.</h1>
+    <p class="lead">Early access is open to a first group of teams. Sign in, or create your account with your work email: you confirm the address, then your workspace opens.</p>
+    <p class="ctas"><button type="button" class="pill" data-asap-account="connect">Sign in</button><button type="button" class="pill glass" data-asap-account="start">Create your account</button></p>
+    <noscript><p class="lead">The account form needs JavaScript. Turn it on for this site, then reload the page.</p></noscript>
+  </header>
+</AsapLayout>
+
+<script>
+	import { openPortal, type PortalMode } from '../scripts/portal';
+
+	const open = (mode: PortalMode): void => {
+		openPortal(mode);
+		let email: string | null = null;
+		try {
+			email = sessionStorage.getItem('asap-signup-email');
+			sessionStorage.removeItem('asap-signup-email');
+		} catch { /* storage off */ }
+		const field = document.querySelector<HTMLInputElement>('.portal input[type="email"]');
+		if (email && field) {
+			field.value = email;
+			field.dispatchEvent(new Event('input', { bubbles: true }));
+		}
+	};
+	document.querySelectorAll<HTMLButtonElement>('[data-asap-account]').forEach((button) => {
+		button.addEventListener('click', () => open(button.dataset.asapAccount as PortalMode));
+	});
+	open(location.hash === '#create' ? 'start' : 'connect');
+</script>

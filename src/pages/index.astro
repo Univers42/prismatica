@@ -104,7 +104,7 @@ import ExtensionStore from '../components/asap/ExtensionStore.astro';
       <div class="cmd"><span class="combo" id="kb-combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span><span class="act" id="kb-act">Search pages or run a command</span></div>
       <div class="meter" role="status" aria-live="polite"><span id="kb-note">Key to frame, on this page, in your browser</span><strong id="kb-live">— ms</strong></div>
     </div>
-    <div class="board" id="board" tabindex="0" role="group" aria-label="Shortcut demo. Focus here and press a shortcut such as Control K or Control P, or use the shortcut buttons below." data-reveal></div>
+    <div class="board" id="board" tabindex="0" role="region" aria-label="Shortcut demo. Focus here and press a shortcut such as Control K or Control P, or use the shortcut buttons below." data-reveal></div>
     <ul class="shortcuts" aria-label="ASAP keyboard shortcuts">
       <li><button type="button" data-combo="mod+k"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span>Search</button></li>
       <li><button type="button" data-combo="mod+p"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>P</kbd></span>Go to page</button></li>
@@ -150,6 +150,8 @@ import ExtensionStore from '../components/asap/ExtensionStore.astro';
       <div><p class="eyebrow">In detail</p><h2 id="know-h">Get to know ASAP.</h2></div>
       <div class="arrows"><button type="button" class="arr" data-dir="-1" aria-label="Previous cards" aria-controls="rail">‹</button><button type="button" class="arr" data-dir="1" aria-label="Next cards" aria-controls="rail">›</button></div>
     </div>
+    {/* A row that scrolls sideways must take keyboard focus to be scrolled with the arrow keys (RGAA 12.13). */}
+    {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex */}
     <ul class="rail" id="rail" tabindex="0" aria-labelledby="know-h">
       <li class="kcard light">
         <p class="k-eyebrow">Connections</p><h3>Your tools stay where they are.</h3>
@@ -420,7 +422,7 @@ import ExtensionStore from '../components/asap/ExtensionStore.astro';
     <div class="cta-card" data-reveal>
       <h2>Get early access.</h2>
       <p>ASAP is in early access. Create your account with your work email: you confirm the address, then your workspace opens.</p>
-      <form class="ask" action="/signin/" novalidate aria-label="Create your account" data-asap-start>
+      <form class="ask" action="/signin/#create" method="post" novalidate aria-label="Create your account" data-asap-start>
         <label class="ask-l" for="em">Work email</label><input id="em" type="email" placeholder="name@company.com" autocomplete="email" required aria-describedby="em-err">
         <button class="pill" type="submit">Create your account</button>
       </form>
@@ -454,3 +456,27 @@ import ExtensionStore from '../components/asap/ExtensionStore.astro';
     </div>
   </section>
 </AsapLayout>
+
+<script>
+	// "Create your account": the address goes to the account form through this tab's session storage, never in a URL.
+	const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+	const form = document.querySelector<HTMLFormElement>('form[data-asap-start]');
+	if (form) {
+		const input = form.querySelector('input') as HTMLInputElement;
+		const err = document.getElementById('em-err') as HTMLElement;
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const email = input.value.trim();
+			const ok = EMAIL.test(email);
+			input.setAttribute('aria-invalid', String(!ok));
+			if (!ok) {
+				err.textContent = `Work email: ${email ? 'this is not an email address' : 'this field is empty'}. Enter an address like name@company.com.`;
+				input.focus();
+				return;
+			}
+			err.textContent = '';
+			try { sessionStorage.setItem('asap-signup-email', email); } catch { /* storage off: the form opens empty */ }
+			location.href = '/signin/#create';
+		});
+	}
+</script>
