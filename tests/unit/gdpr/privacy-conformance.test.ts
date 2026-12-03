@@ -2,7 +2,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
-import { execFileSync } from 'child_process';
 import { DATA_CONTROLLER, LEGAL_NOTICE, OPTIONAL_PURPOSES } from '../../../src/data/legal';
 
 const read = (file: string): string => fs.readFileSync(path.resolve(process.cwd(), file), 'utf-8');
@@ -72,7 +71,8 @@ describe('Legal links on every page (GDPR art. 12-13, LCEN)', () => {
 
 describe('Personal data never travels in a URL', () => {
 	it('declares method="post" on every form that collects personal data', () => {
-		const files = execFileSync('git', ['ls-files', 'src'], { encoding: 'utf-8' }).split('\n').filter((f) => /\.(astro|ts)$/.test(f));
+		// Walk src/ on disk: CI runs in a container without git.
+		const files = (fs.readdirSync(path.resolve(process.cwd(), 'src'), { recursive: true }) as string[]).map((f) => path.join('src', f)).filter((f) => /\.(astro|ts)$/.test(f));
 		const offenders: string[] = [];
 		for (const file of files) {
 			for (const tag of read(file).match(/<form\b[^>]*>/g) ?? []) {
