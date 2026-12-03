@@ -1,0 +1,11 @@
+---
+// The extension list. Plain HTML, readable without script; ext.js turns it into the marketplace (filters, search,
+// detail sheet) and reads everything it needs from these data-st / data-cat attributes.
+import ExtensionIcon from './ExtensionIcon.astro';
+import { EXTENSIONS, STATUS_LABEL } from '../../data/asap/extensions';
+---
+<ul class="store">
+  {EXTENSIONS.map((e) => (
+    <li data-st={e.status} data-cat={e.category}><span class="ic"><ExtensionIcon extension={e} /></span><div><h3>{e.name}</h3><p>{e.text}</p></div><span class={`st ${e.status}`}>{STATUS_LABEL[e.status]}</span></li>
+  ))}
+</ul>

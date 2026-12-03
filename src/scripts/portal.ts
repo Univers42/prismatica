@@ -3,7 +3,9 @@ import { authConfig } from '../lib/auth-config';
 import { announce, ensureButtonLabels } from './theme';
 import { bindLoginCodeStep } from './portal-login-code';
 import { bindLoginApproveStep } from './portal-login-approve';
-import { createPortalMarkup } from './portal-markup';
+import { createPortalMarkup, LOGIN_NOTE } from './portal-markup';
+import { bindPortalMotion } from './portal-motion';
+import { mountPortalSky } from './portal-sky';
 import { bindPortalOAuth } from './portal-oauth';
 import { mountTurnstile } from './portal-turnstile';
 import {
@@ -69,7 +71,7 @@ function syncAuthModeCopy(controls: AuthModeControls, mode: 'login' | 'register'
 			? authConfig.requireEmailVerification
 				? 'Create an account with email verification before opening your workspace.'
 				: 'Create a local development account and open your workspace.'
-			: 'Sign in to connect Prismatica with the osionos app.';
+			: LOGIN_NOTE;
 	}
 	if (controls.submitBtn) controls.submitBtn.textContent = isRegister ? 'Create workspace account' : 'Sign in';
 	controls.registerBtn?.setAttribute('aria-pressed', String(isRegister));
@@ -144,6 +146,8 @@ export function openPortal(mode: PortalMode): void {
 	}
 
 	mountTurnstile(portal);
+	mountPortalSky(portal);
+	bindPortalMotion(portal);
 	const elements = portalFormElements(portal);
 	if (!elements) return;
 

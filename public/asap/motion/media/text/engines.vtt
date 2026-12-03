@@ -1,0 +1,25 @@
+WEBVTT - text descriptions (kind: descriptions) for engines.mp4, video only, no audio
+
+engines-1
+00:00:00.000 --> 00:00:03.000
+“invoices 1” opens from the Shared folder.
+
+engines-2
+00:00:03.000 --> 00:00:06.000
+The “Invoices” table loads; rows scroll.
+
+engines-3
+00:00:06.000 --> 00:00:09.500
+Badge hover: engine “SQL Server”, database “finance”.
+
+engines-4
+00:00:09.500 --> 00:00:13.000
+“Split editor right” gives two panes of invoices.
+
+engines-5
+00:00:13.000 --> 00:00:17.500
+Left pane opens “Pad Thai”, a SQLite table: “ASAP-restaurant.db”.
+
+engines-6
+00:00:17.500 --> 00:00:21.867
+Hover: TLS “Not applicable (local file)”. Right pane unchanged.

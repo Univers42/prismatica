@@ -1,0 +1,28 @@
+---
+// Shared footer: the site map (id="sitemap", where the phone menu button lands without script), the status key,
+// the legal links (GDPR art. 12-13, LCEN art. 1-1: one click away from every page) and the accessibility state.
+import Logo from './Logo.astro';
+import { NAV, LEGAL_NAV, GITHUB_URL, LINKEDIN_URL, A11Y_STATUS, CREATE_ACCOUNT_HREF } from '../../data/asap/nav';
+
+type Props = { page: string };
+const { page } = Astro.props;
+const home = page === 'home';
+const here = (href: string) => (Astro.url.pathname === href ? 'page' : undefined);
+const small = home
+	? 'Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Timings were measured the same day (method beside each number). 3D illustrations are renders, not photographs. The guide character and its Architect, Writer and Analyst forms are illustrations of ASAP’s built-in agents, not people and not live agents on this page.'
+	: 'Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Check results and timings were measured the same day, with the method beside each number. Counts of files and tests were taken from the public code.';
+---
+<footer class="foot" id="sitemap">
+  <div class="foot-in">
+    <div class="foot-brand"><a class="brand" href={home ? '#top' : '/'} aria-label="ASAP, home"><Logo /><span>ASAP</span></a><p>One place for everyday work.</p><a class="pill sm" href={home ? '#cta' : CREATE_ACCOUNT_HREF}>Get early access</a></div>
+    {NAV.map((m) => (
+      <div><h2 class="foot-h"><a href={m.href}>{m.label}</a></h2>{m.big.slice(1).map((l) => <a href={l.href}>{l.label}</a>)}</div>
+    ))}
+  </div>
+  <div class="foot-base">
+    <p class="foot-key"><span class="st ok">Available</span><span class="st dev">In development</span><span class="st plan">Planned</span><a href="/company/#claims">What the labels mean</a></p>
+    <p class="foot-legal">{LEGAL_NAV.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}<a href={GITHUB_URL} rel="noopener">GitHub</a><a href={LINKEDIN_URL} rel="noopener">LinkedIn</a></p>
+    <p class="foot-a11y"><a href="/sitemap/" aria-current={page === 'sitemap' ? 'page' : undefined}>Site map</a><a href="/accessibility/" aria-current={page === 'accessibility' ? 'page' : undefined}>Accessibility: {A11Y_STATUS}</a></p>
+  </div>
+  <p class="small">{small}</p>
+</footer>

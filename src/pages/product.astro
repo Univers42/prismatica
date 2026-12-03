@@ -1,0 +1,198 @@
+---
+// The product page, ported from the ASAP design record on 2 December 2026. This file is the source now.
+// A status word here (Available, In development, Planned) is a claim: keep it in step with the product.
+import AsapLayout from '../layouts/AsapLayout.astro';
+import { counts as n } from '../data/asap/extensions';
+---
+
+<AsapLayout page="product" title="Product — ASAP" description="The ASAP workspace: pages, databases, a knowledge graph, a whiteboard and messaging in panes side by side. Every capability carries its real status." player>
+<header class="ph">
+    <p class="eyebrow">Product</p>
+    <h1>One workspace for <span class="muted">the work that crosses tools.</span></h1>
+    <p class="lead">A table to check, a page to write, a decision to record, a question for a colleague. ASAP puts them in panes side by side, so the everyday part of work stops meaning six open applications.</p>
+    <p class="ctas"><a class="pill" href="/#cta">Get early access</a><a class="pill glass" href="/#videos">Watch the product tour</a></p>
+    <p class="ph-key"><span class="st ok">Available</span><span class="st dev">In development</span><span class="st plan">Planned</span><span>Every capability on this page carries one of these.</span></p>
+  </header>
+
+  <nav class="toc" aria-label="On this page"><ul>
+    <li><a href="#workspace">Workspace</a></li><li><a href="#pages">Pages</a></li><li><a href="#databases">Databases</a></li><li><a href="#graph">Knowledge graph</a></li>
+    <li><a href="#whiteboard">Whiteboard</a></li><li><a href="#messaging">Messaging</a></li><li><a href="#more">Everyday</a></li><li><a href="#coming">Coming</a></li>
+  </ul></nav>
+
+  <section class="sec" id="workspace">
+    <div class="sec-in split">
+      <div class="split-copy" data-reveal>
+        <p class="label"><span class="eyebrow">Workspace</span><span class="st ok">Available</span></p>
+        <h2>Everything open at once, in one window.</h2>
+        <p>ASAP is laid out like the tools people already know how to drive: a tree of pages on the left, tabs across the top, and panes you can split and place side by side.</p>
+        <ul class="ticks">
+          <li><strong>Tabs and split panes.</strong> Keep a table, a page and a conversation in view together.</li>
+          <li><strong>A page tree</strong> with folders, favourites and recents, shown as a tree or as a gallery.</li>
+          <li><strong>One command bar</strong> for search, commands, settings and help. It reaches every page.</li>
+          <li><strong>A shortcut for every everyday action,</strong> and each one can be rebound.</li>
+        </ul>
+        <a class="more" href="/#speed">See how fast the command bar answers</a>
+      </div>
+      <div data-reveal>
+        <figure class="window"><div class="bar"><span class="i"></span><span class="i"></span><span class="i"></span><span>Acme workspace — ASAP</span></div><img src="/asap/site/img/ui-engines.jpg" width="1600" height="1000" alt="The ASAP workspace: a page tree on the left, tabs across the top and an invoices table in the main pane."></figure>
+        <p class="figcap">The Acme demo workspace, with a table from SQL Server open and a second table from SQLite in the next tab.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pages">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="label"><span class="eyebrow">Pages</span><span class="st ok">Available</span></p>
+        <h2>Write next to the work.</h2>
+        <p>A page is made of blocks: text, checklists, tables, callouts, files. It sits beside the table it talks about, and it can hold that table inside it.</p>
+      </div>
+      <ul class="cards" data-reveal>
+        <li class="card"><h3>Blocks you already know</h3><p>Type “/” for the block menu, or write Markdown shortcuts and let the page format itself. Blocks nest inside each other.</p></li>
+        <li class="card"><h3>Pages that carry data</h3><p>A cover, properties, comments and suggested links to related pages. A database can be embedded straight into the text.</p></li>
+        <li class="card"><h3>A canvas when a page needs layout</h3><p>Arrange a page as cells on a grid, start from a template, and adjust each cell from an inspector.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="databases">
+    <div class="sec-in split rev">
+      <div class="split-copy" data-reveal>
+        <p class="label"><span class="eyebrow">Databases</span><span class="st ok">Available</span></p>
+        <h2>Your records, in the view the question needs.</h2>
+        <p>Open a table, filter and sort it, chart it, and attach automations to it. The records stay in the database they already live in; ASAP reads and writes them there.</p>
+        <ul class="chips" aria-label="View types">
+          <li class="seen">Table</li><li class="seen">Chart</li><li>Board</li><li>Calendar</li><li>Timeline</li><li>Gallery</li><li>List</li><li>Map</li><li>Dashboard</li><li>Feed</li>
+        </ul>
+        <div class="note"><strong>What we checked</strong><p>Ten view types exist in the code. We have used two in the running product, table and chart, together with filters, sorting, automations and paging. The other eight are not yet checked by us, so we do not show them as proven.</p></div>
+        <a class="more" href="/platform/#engines">Which databases ASAP works with</a>
+      </div>
+      <div data-reveal>
+        <div class="vidbox"><a class="vid" href="/asap/motion/media/engines.mp4" data-webm="/asap/motion/media/engines-960.webm" data-title="Two engines, one workspace" data-tx="engines" data-ad="/asap/motion/media/engines-ad.mp4"><img src="/asap/motion/media/engines-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Two engines, one workspace</strong><span>Screen recording · 0:22</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Two engines, one workspace</span></summary>
+<p class="tx-note">Silent screen recording, 0:22. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> “invoices 1” opens from the Shared folder in the explorer; the loader reads “Loading mssql · ASAP-finance…”.</li>
+  <li><time datetime="PT3S">0:03</time> Its “Invoices” table loads, with columns Id, Order Ref, Customer Ref, Amount Cents and Gl Account Id; the rows scroll down.</li>
+  <li><time datetime="PT6S">0:06</time> Hovering the “SQL Server · platform/finance” badge opens the “ASAP-finance” details: engine SQL Server, location platform/finance, database finance, TLS driver default, isolation shared_rls; supports read, write, upsert, batch writes, aggregates, schema read.</li>
+  <li><time datetime="PT9S">0:09</time> From the Selection menu, “Split editor right”: the invoices table now shows in two side-by-side panes.</li>
+  <li><time datetime="PT13S">0:13</time> “Pad Thai” opens in the left pane, with columns Id, Menu Id and Price Cents; its badge reads “SQLite · ASAP-restaurant.db”.</li>
+  <li><time datetime="PT17S">0:17</time> Hovering that badge shows the “ASAP-restaurant” details: engine SQLite, location ASAP-restaurant.db, TLS “Not applicable (local file)”, isolation shared_rls; supports read, write, upsert, batch writes, aggregates, schema read, schema changes. The right pane still shows the SQL Server invoices.</li>
+</ol>
+<p class="tx-ad"><a href="/asap/motion/media/engines-ad.mp4">Two engines, one workspace, version with spoken audio description (MP4, 0:22)</a></p></details></div>
+        <p class="figcap">An invoices table from SQL Server and a menu from SQLite, open in the same workspace.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="graph">
+    <div class="sec-in split">
+      <div class="split-copy" data-reveal>
+        <p class="label"><span class="eyebrow">Knowledge graph</span><span class="st ok">Available</span></p>
+        <h2>See how everything is connected.</h2>
+        <p>Every page, record and link in a workspace can be drawn as one graph. Follow a customer to their invoices, to the notes about them, to the people involved.</p>
+        <ul class="ticks">
+          <li>Built from links, relations, tags and the page hierarchy.</li>
+          <li>Several layouts, including force-directed, circular and treemap.</li>
+          <li>Pages and database records appear in the same picture.</li>
+        </ul>
+      </div>
+      <div data-reveal>
+        <div class="vidbox"><a class="vid" href="/asap/motion/media/graph.mp4" data-webm="/asap/motion/media/graph-960.webm" data-title="9,980 records as one graph" data-tx="graph" data-ad="/asap/motion/media/graph-ad.mp4"><img src="/asap/site/img/ui-graph.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>9,980 records as one graph</strong><span>Screen recording · 0:26</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: 9,980 records as one graph</span></summary>
+<p class="tx-note">Silent screen recording, 0:26. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Graph view in the Home tab, filter “Everything”, “9980 nodes · 9843 links”. The “basic3d.sphere” layout is clicked and the nodes form a coloured sphere.</li>
+  <li><time datetime="PT5S">0:05</time> The legend lists node types with counts: folder 361, page 852, tags 89, customers 400, products 400, employees 61, inventory 400, orders 400, order_items 400, projects 40, tasks 400, tickets 400.</li>
+  <li><time datetime="PT8S">0:08</time> The “basic3d.helix” layout is clicked: the nodes wind into spiral rings.</li>
+  <li><time datetime="PT11S">0:11</time> The “hierarchical3d” layout is clicked: the nodes stack into layered discs, seen face-on.</li>
+  <li><time datetime="PT19S">0:19</time> Dragging on the canvas rotates the view: the discs line up as a cone of coloured rings.</li>
+</ol>
+<p class="tx-ad"><a href="/asap/motion/media/graph-ad.mp4">9,980 records as one graph, version with spoken audio description (MP4, 0:26)</a></p></details></div>
+        <p class="figcap">Every page, record and link in the Acme demo workspace: 9,980 of them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="whiteboard">
+    <div class="sec-in split rev">
+      <div class="split-copy" data-reveal>
+        <p class="label"><span class="eyebrow">Whiteboard</span><span class="st ok">Available</span></p>
+        <h2>Room to think out loud.</h2>
+        <p>A drawing canvas is part of every workspace. It is written in Rust and compiled to run in the browser.</p>
+        <ul class="ticks">
+          <li>Opens as a pane beside your pages and tables.</li>
+          <li>The largest board we opened while checking held 7,106 elements.</li>
+        </ul>
+      </div>
+      <div data-reveal>
+        <div class="vidbox"><a class="vid" href="/asap/motion/media/whiteboard.mp4" data-webm="/asap/motion/media/whiteboard-960.webm" data-title="Whiteboard" data-tx="whiteboard" data-ad="/asap/motion/media/whiteboard-ad.mp4"><img src="/asap/site/img/ui-whiteboard.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Whiteboard</strong><span>Screen recording · 0:22</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Whiteboard</span></summary>
+<p class="tx-note">Silent screen recording, 0:22. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Whiteboard tab, “Your Boards” list. The empty “Launch plan” board opens: blank canvas, drawing toolbar.</li>
+  <li><time datetime="PT6S">0:06</time> The rectangle tool is selected and a style panel opens (presets, stroke, background, width, sloppiness, edges). Two rounded boxes are drawn side by side.</li>
+  <li><time datetime="PT11S">0:11</time> Ellipse tool: an ellipse drawn below them.</li>
+  <li><time datetime="PT15S">0:15</time> Arrow tool: an arrow is drawn from the left box to the right box.</li>
+  <li><time datetime="PT18S">0:18</time> A second arrow runs from the right box down to the ellipse. The board shows “Saved”.</li>
+</ol>
+<p class="tx-ad"><a href="/asap/motion/media/whiteboard-ad.mp4">Whiteboard, version with spoken audio description (MP4, 0:22)</a></p></details></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="messaging">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="label"><span class="eyebrow">Messaging</span><span class="st ok">Available</span></p>
+        <h2>The conversation, beside the thing it is about.</h2>
+        <p>Channels and direct messages live in the workspace, so a question about a table can be asked next to the table.</p>
+      </div>
+      <ul class="cards" data-reveal>
+        <li class="card"><h3>Channels and direct messages</h3><p>Delivered in real time, with history and notifications.</p></li>
+        <li class="card"><h3>More than text</h3><p>Images, attachments, reactions, emoji and voice input in the message box.</p></li>
+        <li class="card"><span class="st dev">In development</span><h3>Video rooms</h3><p>Rooms are listed inside channels. Calls need a media server we have not tested yet, so we do not offer them today.</p></li>
+      </ul>
+      <div class="note" data-reveal><strong>What we checked</strong><p>We read channels and direct messages in a live workspace: connection state, history, images, reactions, attachments and notifications. Our check was read-only, so we did not send messages ourselves.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="more">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Everyday</p>
+        <h2>The small things that make a workspace yours.</h2>
+        <p>Seen running in the product on 1 December 2026.</p>
+      </div>
+      <ul class="cards" data-reveal>
+        <li class="card"><h3>Tasks</h3><p>Every task across the workspace in one list, with overdue and undated work grouped apart.</p></li>
+        <li class="card"><h3>Import</h3><p>Bring in ZIP archives, Markdown, HTML, JSON and plain text as pages. Media goes to the library.</p></li>
+        <li class="card"><h3>Themes</h3><p>A gallery with glass, paper and frost surfaces. Duplicate a theme, change it, export it as a file.</p></li>
+        <li class="card"><h3>Your computers</h3><p>Pair your own machines and open their files and terminal from the workspace.</p><a class="more" href="/platform/#machines">Your machines</a></li>
+        <li class="card"><h3>Problem reports</h3><p>Report an issue from inside the product and follow its status there.</p></li>
+        <li class="card"><span class="st dev">In development</span><h3>On a phone</h3><p>Bottom tabs, stacked pages and real back navigation. It runs on a phone-sized screen today. Some touch targets are still small, so it stays in development.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="coming">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Coming</p>
+        <h2>Being built now.</h2>
+        <p>These exist in the product as previews. We list them so you know where ASAP is going, not because they are ready. No date is promised.</p>
+      </div>
+      <ul class="cards two" data-reveal>
+        <li class="card"><span class="st dev">In development</span><h3>Mail and Calendar</h3><p>Mail opens as a preview with sample data and no mailbox connected. Calendar runs today with events kept in your browser only; sync with your company calendar is in development.</p></li>
+        <li class="card"><span class="st dev">In development</span><h3>Video rooms</h3><p>Calling from inside a channel. Present in the interface, not yet tested by us end to end.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-in">
+      <div class="next" data-reveal>
+        <a class="card" href="/platform/"><span class="tag">Platform</span><h3>Where the data lives</h3><p>Seven data sources, a permission matrix and your own machines.</p></a>
+        <a class="card" href="/agents/"><span class="tag">Agents</span><h3>Agents that ask first</h3><p>Five built-in agents. Every write waits for your approval.</p></a>
+        <a class="card" href="/extensions/"><span class="tag">Extensions</span><h3>The tools you already run</h3><p>{n.total} extensions, each with its real status.</p></a>
+      </div>
+    </div>
+  </section>
+</AsapLayout>

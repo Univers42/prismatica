@@ -3,6 +3,7 @@ import Button from '../ui/Button.astro';
 import PrismaticaLogo from '../brand/PrismaticaLogo.astro';
 import { t, DEFAULT_LOCALE, SUPPORTED_LOCALES, type SupportedLocale } from '../../lib/i18n';
 import { normalizeLocale } from '../../lib/locale';
+import { DATA_CONTROLLER, OPTIONAL_PURPOSES } from '../../data/legal';
 import '../../styles/sections/_footer-new.scss';
 
 type Props = {
@@ -42,6 +43,7 @@ const groups = [
 			{ labelKey: 'footer.linkTerms', href: '/legal/terms/' },
 			{ labelKey: 'footer.linkCookies', href: '/legal/cookies/' },
 			{ labelKey: 'footer.linkDataRights', href: '/legal/data-rights/' },
+			{ labelKey: 'footer.linkLegalNotice', href: '/legal/notice/' },
 		],
 	},
 ] as const;
@@ -69,7 +71,8 @@ const groups = [
 				<div class="footer-new__newsletter-turnstile" data-turnstile-slot></div>
 				<input type="hidden" name="turnstileToken" data-turnstile-token />
 				<output class="footer-new__newsletter-status" data-newsletter-status aria-live="polite"></output>
-				<p class="footer-new__newsletter-meta" data-i18n="footer.newsletterMeta">{t(activeLocale, 'footer.newsletterMeta')}</p>
+				<!-- GDPR art. 13 at the point of collection (grid C3): who, why, and a link to the rest. -->
+				<p class="footer-new__newsletter-meta"><span data-i18n="footer.newsletterMeta">{t(activeLocale, 'footer.newsletterMeta')}</span> <a href="/legal/privacy-policy/#newsletter" data-i18n="footer.newsletterPrivacy">{t(activeLocale, 'footer.newsletterPrivacy' as any)}</a></p>
 			</form>
 		</section>
 
@@ -81,7 +84,8 @@ const groups = [
 						{group.links.map((link) => (
 							<li><a href={link.href} data-i18n={link.labelKey}>{t(activeLocale, link.labelKey as any)}</a></li>
 						))}
-						{group.headingKey === 'footer.groupLegal' && (
+						{/* Only when something optional needs consent (OPTIONAL_PURPOSES); today nothing does. */}
+						{group.headingKey === 'footer.groupLegal' && OPTIONAL_PURPOSES.length > 0 && (
 							<li><button class="footer-new__link-button" type="button" data-manage-cookies data-i18n="footer.cookieSettings">{t(activeLocale, 'footer.cookieSettings' as any)}</button></li>
 						)}
 					</ul>
@@ -92,7 +96,7 @@ const groups = [
 
 	<div class="footer-new__base">
 		<p data-i18n="footer.copyright">{t(activeLocale, 'footer.copyright', { year: String(year) })}</p>
-		<p class="footer-new__gdpr"><span data-i18n="footer.gdprContact">{t(activeLocale, 'footer.gdprContact')}</span> <a href="mailto:dev.pro.photo@gmail.com">dev.pro.photo@gmail.com</a></p>
+		<p class="footer-new__gdpr"><span data-i18n="footer.gdprContact">{t(activeLocale, 'footer.gdprContact')}</span> <a href={`mailto:${DATA_CONTROLLER.email}`}>{DATA_CONTROLLER.email}</a></p>
 		<ul class="footer-new__social" role="list">
 			<li>
 				<a href="https://github.com/Univers42/prismatica" target="_blank" rel="noopener noreferrer" aria-label="GitHub">

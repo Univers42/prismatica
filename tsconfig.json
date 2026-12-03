@@ -1,5 +1,5 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "eslint.config.mjs"]
+  "exclude": ["dist", "eslint.config.mjs", "public/asap"]
 }

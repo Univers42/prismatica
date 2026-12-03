@@ -8,7 +8,7 @@ import { createClient, MiniBaasError } from '@grobase/js';
 import { createAccountMail, REGISTER_ACCEPTED } from './auth/account-mail.mjs';
 import { createGotrueApi } from './auth/gotrue-api.mjs';
 import { enforceStartupGuards, isProductionOrigin } from './auth/guards.mjs';
-import { EMAIL_REGEX, keyHash, loginLockKeys, PASSWORD_REGEX, USERNAME_REGEX } from './auth/identity.mjs';
+import { EMAIL_REGEX, keyHash, loginLockKeys, maskEmail, PASSWORD_REGEX, USERNAME_REGEX } from './auth/identity.mjs';
 import { createLinkFlows } from './auth/link-flows.mjs';
 import { approveRoutes } from './auth/approve-routes.mjs';
 import { acceptBridgeProof, BRIDGE_PROOF_HEADER, stableStringify } from './auth/bridge-proof.mjs';
@@ -358,7 +358,7 @@ async function signInNoticeRecentlySent(notice) {
 
 async function sendLoginSecurityNotification(email, outcome, context, notice, alwaysSend) {
 	if (!mailConfigured()) {
-		console.warn(`[auth-gateway] login security alert skipped for ${email}: the email service is not configured.`);
+		console.warn(`[auth-gateway] login security alert skipped for ${maskEmail(email)}: the email service is not configured.`);
 		await audit('login_alert_skipped', null, { email, reason: 'mail_not_configured' });
 		return;
 	}
@@ -375,7 +375,7 @@ async function sendLoginSecurityNotification(email, outcome, context, notice, al
 	await store.set(notice.key, '1', notice.ttlSec).catch((error) => {
 		console.warn(`[auth-gateway] sign-in notice key not stored: ${error instanceof Error ? error.message : 'unknown error'}`);
 	});
-	console.info(`[auth-gateway] login security alert accepted by the email service for ${email} from ${context.ipAddress}.`);
+	console.info(`[auth-gateway] login security alert accepted by the email service for ${maskEmail(email)}.`);
 	await audit('login_alert_sent', null, { email, outcome, ip_address: context.ipAddress, location: context.location });
 }
 
@@ -753,7 +753,7 @@ async function handleLogin(request, response) {
 		const lockRemainingMs = await store.pttl(lockKey);
 		if (lockRemainingMs > 0) {
 			await audit('login_locked', request, { email, ip });
-			console.warn(`[auth-gateway] login: ${email} is locked out for ${Math.ceil(lockRemainingMs / 1000)}s more; the password was not checked`);
+			console.warn(`[auth-gateway] login: ${maskEmail(email)} is locked out for ${Math.ceil(lockRemainingMs / 1000)}s more; the password was not checked`);
 			json(response, 429, { message: 'Too many failed attempts for this account. Try again later or reset your password.' }, { 'retry-after': String(Math.ceil(lockRemainingMs / 1000)) });
 			return;
 		}
@@ -793,7 +793,7 @@ async function handleLogin(request, response) {
 			// Generic message and fixed 401 — never leak whether the email exists,
 			// the lockout counter, or GoTrue internals to an unauthenticated caller. The operator's
 			// log says what the caller may not: the password WAS checked, for which account.
-			console.warn(`[auth-gateway] login: the auth service rejected the password for ${email} (HTTP ${result.response.status}; ${failures}/${config.loginLockoutThreshold} before a ${config.loginLockoutSec}s lockout)`);
+			console.warn(`[auth-gateway] login: the auth service rejected the password for ${maskEmail(email)} (HTTP ${result.response.status}; ${failures}/${config.loginLockoutThreshold} before a ${config.loginLockoutSec}s lockout)`);
 			json(response, 401, { message: 'Invalid credentials.' });
 			return;
 		}
@@ -877,7 +877,7 @@ async function requestNewsletterOptIn(request, email) {
 	try {
 		await sendNewsletterConfirm(request, email, token);
 	} catch (error) {
-		console.error(`[auth-gateway] newsletter confirmation email failed for ${email}: ${error instanceof Error ? error.message : 'unknown error'}`);
+		console.error(`[auth-gateway] newsletter confirmation email failed for ${maskEmail(email)}: ${error instanceof Error ? error.message : 'unknown error'}`);
 		await audit('newsletter_confirmation_email_failed', request, { email, error: error instanceof Error ? error.message : 'unknown_error' });
 		return {
 			ok: false,
@@ -942,7 +942,7 @@ async function handleNewsletterConfirm(request, response) {
 	const email = typeof result.payload?.email === 'string' ? result.payload.email : '';
 	if (EMAIL_REGEX.test(email) && mailConfigured()) {
 		await sendNewsletterWelcome(request, email, token).catch(async (error) => {
-			console.error(`[auth-gateway] newsletter welcome failed for ${email}: ${error instanceof Error ? error.message : 'unknown error'}`);
+			console.error(`[auth-gateway] newsletter welcome failed for ${maskEmail(email)}: ${error instanceof Error ? error.message : 'unknown error'}`);
 			await audit('newsletter_welcome_email_failed', request, { email, error: error instanceof Error ? error.message : 'unknown_error' });
 		});
 	}
@@ -964,7 +964,7 @@ async function handleNewsletterUnsubscribe(request, response) {
 	const email = typeof result.payload?.email === 'string' ? result.payload.email : '';
 	if (EMAIL_REGEX.test(email) && mailConfigured()) {
 		await sendNewsletterUnsubscribe(request, email).catch(async (error) => {
-			console.error(`[auth-gateway] newsletter unsubscribe email failed for ${email}: ${error instanceof Error ? error.message : 'unknown error'}`);
+			console.error(`[auth-gateway] newsletter unsubscribe email failed for ${maskEmail(email)}: ${error instanceof Error ? error.message : 'unknown error'}`);
 			await audit('newsletter_unsubscribe_email_failed', request, { email, error: error instanceof Error ? error.message : 'unknown_error' });
 		});
 	}

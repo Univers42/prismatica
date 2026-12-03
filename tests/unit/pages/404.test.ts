@@ -11,15 +11,11 @@ describe('404 Page', () => {
 		
 		const content = fs.readFileSync(filePath, 'utf-8');
 		
-		// 2. Imports the layout
-		expect(content).toMatch(/import Layout from ['"]\.\.\/layouts\/Layout\.astro['"]/);
-		
-		// 3. Contains Layout, Header and Footer wrappers
-		expect(content).toContain('<Layout');
-		expect(content).toContain('</Layout>');
-		expect(content).toMatch(/<Header.*?\/>/);
-		expect(content).toMatch(/<Footer.*?\/>/);
-		
+		// 2. Renders in the ASAP shell, which writes the shared header and footer (with the legal links)
+		expect(content).toMatch(/import AsapLayout from ['"]\.\.\/layouts\/AsapLayout\.astro['"]/);
+		expect(content).toContain('<AsapLayout');
+		expect(content).toContain('</AsapLayout>');
+
 		// 4. Contains a link to return home
 		expect(content).toContain('href="/"');
 		

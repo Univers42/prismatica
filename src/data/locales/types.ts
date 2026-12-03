@@ -157,6 +157,7 @@ export interface UIStrings {
     readonly newsletterButton: string;
     readonly newsletterConsent: string;
     readonly newsletterMeta: string;
+    readonly newsletterPrivacy: string;
     readonly cookieSettings: string;
     readonly groupProduct: string;
     readonly linkOverview: string;
@@ -169,6 +170,7 @@ export interface UIStrings {
     readonly linkTerms: string;
     readonly linkCookies: string;
     readonly linkDataRights: string;
+    readonly linkLegalNotice: string;
     readonly copyright: string;
     readonly gdprContact: string;
   };

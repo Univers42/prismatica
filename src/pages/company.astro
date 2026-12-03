@@ -1,0 +1,118 @@
+---
+// The company page, ported from the ASAP design record on 2 December 2026. This file is the source now.
+// A status word here (Available, In development, Planned) is a claim: keep it in step with the product.
+import AsapLayout from '../layouts/AsapLayout.astro';
+---
+
+<AsapLayout page="company" title="Company — ASAP" description="Who builds ASAP, how every claim on this site is labelled and checked, the latest changes, and where to reach us.">
+<header class="ph">
+    <p class="eyebrow">Company</p>
+    <h1>One place for everyday work. <span class="muted">Built to be checked.</span></h1>
+    <p class="lead">ASAP connects the applications your company already uses into one place for everyday work, without replacing them, without a migration, and under your control.</p>
+    <p class="ctas"><a class="pill" href="/#cta">Get early access</a><a class="pill glass" href="#claims">How we label claims</a></p>
+  </header>
+
+  <nav class="toc" aria-label="On this page"><ul>
+    <li><a href="#about">About</a></li><li><a href="#team">Team</a></li><li><a href="#claims">Claims</a></li><li><a href="#changelog">Changelog</a></li><li><a href="#contact">Contact</a></li><li><a href="#legal">Legal</a></li>
+  </ul></nav>
+
+  <section class="sec" id="about">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">About</p>
+        <h2>What we are building, and what we hold to.</h2>
+        <p>Most everyday work is small: check a table, write a note, record a decision, ask a colleague. It is spread over many tools. ASAP brings that part of the day into one workspace and leaves the specialist tools to do their jobs.</p>
+      </div>
+      <ul class="cards" data-reveal>
+        <li class="card"><span class="tag">01</span><h3>Your tools stay where they are</h3><p>ASAP reads and writes where your data already lives. Nothing has to be migrated first.</p><a class="more" href="/platform/#engines">Data engines</a></li>
+        <li class="card"><span class="tag">02</span><h3>Under your control</h3><p>Permissions you can test before anyone tries, agents that ask before they write, and your own computers paired to your workspace.</p><a class="more" href="/platform/#permissions">Permissions</a></li>
+        <li class="card"><span class="tag">03</span><h3>Fast enough to stay out of the way</h3><p>Every everyday action has a shortcut, and the screen answers inside a single frame.</p><a class="more" href="/platform/#numbers">Measured speed</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="team">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Team</p>
+        <h2>The people behind ASAP.</h2>
+      </div>
+      <ul class="people" data-reveal>
+        <li><span class="mono" aria-hidden="true">D</span><span><strong>Dylan Lesieur</strong><span>Founder and Chief Executive Officer</span></span></li>
+        <li><span class="mono" aria-hidden="true">R</span><span><strong>Regina</strong><span>Chief Operating Officer</span></span></li>
+        <li><span class="mono" aria-hidden="true">M</span><span><strong>Mostafa</strong><span>Chief Technology Officer</span></span></li>
+      </ul>
+      <p class="method" data-reveal>More of the team will be introduced here. We do not use stock photographs or generated portraits.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="claims">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Claims</p>
+        <h2>How we label what we say.</h2>
+        <p>One rule runs through this site: a capability is called Available only after it has passed the checks that apply to it. Code existing is not proof that it works.</p>
+      </div>
+      <ul class="cards four" data-reveal>
+        <li class="card"><span class="st ok">Available</span><h3>Works today</h3><p>Used in the running product or proven by its test battery, with the limits written beside it.</p></li>
+        <li class="card"><span class="st dev">In development</span><h3>Being built</h3><p>Present as a preview or not yet tested end to end. Not ready to rely on. No date is promised.</p></li>
+        <li class="card"><span class="st plan">Planned</span><h3>Not built yet</h3><p>Named so you know the direction. No date is promised.</p></li>
+        <li class="card"><span class="tag">Illustration</span><h3>A drawing, not the product</h3><p>3D scenes and the robot characters are illustrations and are marked as such.</p></li>
+      </ul>
+      <ul class="cards gap-above-s" data-reveal>
+        <li class="card"><h3>Numbers come with their method</h3><p>Every timing and count shows how, when and on what machine it was measured. We re-run a number before we change it.</p></li>
+        <li class="card"><h3>Pictures are the real product</h3><p>Screenshots and recordings come from a demo workspace in the running product. No mock-ups.</p></li>
+        <li class="card"><h3>Nothing borrowed</h3><p>No invented customers, testimonials, ratings or badges. When there is something real to show, it will be here.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="changelog">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Changelog</p>
+        <h2>Latest changes.</h2>
+        <p>From the development build.</p>
+      </div>
+      <ul class="chlog" data-reveal>
+        <li><time datetime="2026-11-28">28 Nov 2026</time><span>A phone layout: bottom tabs, stacked pages and real back navigation.</span></li>
+        <li><time datetime="2026-11-27">27 Nov 2026</time><span>One top bar for search, commands, settings, the assistant, people and help.</span></li>
+        <li><time datetime="2026-11-27">27 Nov 2026</time><span>A theme gallery: customise, duplicate, and import or export themes as files.</span></li>
+        <li><time datetime="2026-11-27">27 Nov 2026</time><span>Paired computers stay remembered for files and terminal, up to 12 hours idle, within 30 days.</span></li>
+        <li><time datetime="2026-11-27">27 Nov 2026</time><span>Familiar code-editor shortcuts, plus Go back and Go forward.</span></li>
+      </ul>
+      <a class="more" href="/#loop" data-reveal>Get product notes by email</a>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Contact</p>
+        <h2>Talk to us.</h2>
+      </div>
+      <div class="next" data-reveal>
+        <a class="card" href="/#cta"><span class="tag">Early access</span><h3>Request access</h3><p>Tell us which tools you use. We are opening ASAP to a small number of teams first.</p></a>
+        <a class="card" href="https://github.com/Univers42" rel="noopener"><span class="tag">GitHub <span aria-hidden="true">↗</span></span><h3>Follow the code</h3><p>The repositories are public.</p></a>
+        <a class="card" href="https://www.linkedin.com/groups/42835490/" rel="noopener"><span class="tag">LinkedIn <span aria-hidden="true">↗</span></span><h3>Join the group</h3><p>News and discussion.</p></a>
+      </div>
+      <p class="method" data-reveal>A contact address for press and partnerships will be published here with the new site.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="legal">
+    <div class="sec-in">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Legal</p>
+        <h2>The documents that apply.</h2>
+        <p>The privacy notice, the legal notice and the list of cookies and storage cover this site. The terms of service cover the product.</p>
+      </div>
+      <div class="cards four" data-reveal>
+        <a class="card" href="/legal/privacy-policy/"><span class="tag">This site</span><h3>Privacy notice</h3><p>What we collect, why, for how long, and your rights.</p></a>
+        <a class="card" href="/legal/notice/"><span class="tag">This site</span><h3>Legal notice</h3><p>Who publishes and hosts the site.</p></a>
+        <a class="card" href="/legal/cookies/"><span class="tag">This site</span><h3>Cookies and storage</h3><p>What this site and your workspace keep in your browser, and why.</p></a>
+        <a class="card" href="/legal/terms/"><span class="tag">The product</span><h3>Terms of service</h3><p>The terms for using the product.</p></a>
+      </div>
+    </div>
+  </section>
+</AsapLayout>

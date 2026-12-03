@@ -14,7 +14,7 @@ import Layout from '../../layouts/Layout.astro';
 				<dt>Network address</dt><dd data-approve-address></dd>
 				<dt>Place</dt><dd data-approve-place></dd>
 			</dl>
-			<form data-approve-form novalidate hidden>
+			<form method="post" data-approve-form novalidate hidden>
 				<div class="field">
 					<label for="approve-number">Number shown on the screen you are signing in on</label>
 					<input id="approve-number" data-approve-number name="number" type="text" inputmode="numeric" autocomplete="off" pattern="\d{2}" maxlength="2" placeholder="42" required />

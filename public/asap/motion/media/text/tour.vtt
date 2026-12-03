@@ -1,0 +1,133 @@
+WEBVTT - text descriptions (kind: descriptions) for tour.mp4, video only, no audio
+
+tour-1
+00:00:00.000 --> 00:00:03.500
+Empty page “Untitled” opens; the cursor enters its body.
+
+tour-2
+00:00:03.500 --> 00:00:08.000
+Typed: “Numbers come straight from the finance database. Nothing was copied.”
+
+tour-3
+00:00:08.000 --> 00:00:14.000
+Heading “This week”, three to-dos: chase open invoices, confirm menu stock, review analyst access.
+
+tour-4
+00:00:14.000 --> 00:00:18.300
+“/” opens the “Basic blocks” menu: page, text, headings, lists. It closes.
+
+tour-5
+00:00:18.300 --> 00:00:21.300
+“invoices 1” opens from the Shared folder.
+
+tour-6
+00:00:21.300 --> 00:00:24.300
+The “Invoices” table loads; rows scroll.
+
+tour-7
+00:00:24.300 --> 00:00:27.800
+Badge hover: engine “SQL Server”, database “finance”.
+
+tour-8
+00:00:27.800 --> 00:00:31.300
+“Split editor right” gives two panes of invoices.
+
+tour-9
+00:00:31.300 --> 00:00:35.800
+Left pane opens “Pad Thai”, a SQLite table: “ASAP-restaurant.db”.
+
+tour-10
+00:00:35.800 --> 00:00:39.800
+Hover: TLS “Not applicable (local file)”. Right pane unchanged.
+
+tour-11
+00:00:39.800 --> 00:00:44.700
+Graph view: “basic3d.sphere” turns 9980 nodes into a sphere.
+
+tour-12
+00:00:44.700 --> 00:00:47.700
+Legend lists node types and counts.
+
+tour-13
+00:00:47.700 --> 00:00:50.700
+“basic3d.helix”: nodes wind into spiral rings.
+
+tour-14
+00:00:50.700 --> 00:00:58.700
+“hierarchical3d”: nodes stack into layered discs, seen face-on.
+
+tour-15
+00:00:58.700 --> 00:01:05.700
+Dragging rotates the view: the discs line up as a cone of rings.
+
+tour-16
+00:01:05.700 --> 00:01:12.100
+Whiteboard tab, “Your Boards” list. The empty “Launch plan” board opens: blank canvas, drawing toolbar.
+
+tour-17
+00:01:12.100 --> 00:01:17.100
+Rectangle tool: two rounded boxes drawn side by side.
+
+tour-18
+00:01:17.100 --> 00:01:20.600
+Ellipse tool: an ellipse drawn below them.
+
+tour-19
+00:01:20.600 --> 00:01:24.100
+Arrow tool: arrow from left box to right box.
+
+tour-20
+00:01:24.100 --> 00:01:27.200
+A second arrow points down to the ellipse.
+
+tour-21
+00:01:27.300 --> 00:01:30.300
+Calendar view switches from Week to Month.
+
+tour-22
+00:01:30.300 --> 00:01:33.300
+Back to Week, then Agenda.
+
+tour-23
+00:01:33.300 --> 00:01:36.800
+Agenda: events by day, Nov 30 to Dec 6.
+
+tour-24
+00:01:36.800 --> 00:01:42.800
+Week view again. Side panel: “Bridge architecture review”, calendar “Projects”, repeat “Weekly”.
+
+tour-25
+00:01:42.800 --> 00:01:45.800
+Assistant: “How can I help you today?”
+
+tour-26
+00:01:45.800 --> 00:01:50.600
+Typed: “Draft a follow-up plan for the five largest open invoices”.
+
+tour-27
+00:01:50.600 --> 00:01:54.100
+Connectors offered: Slack, Gmail, Google Drive, GitHub, Linear.
+
+tour-28
+00:01:54.100 --> 00:01:59.400
+Pointer hovers four shortcuts, from “Summarize the open page” to “Draft a page”.
+
+tour-29
+00:01:59.400 --> 00:02:03.700
+Settings › Permissions: an access matrix, roles in rows, resources in columns.
+
+tour-30
+00:02:03.700 --> 00:02:07.200
+Scrolling reveals more roles, some with “C” badges.
+
+tour-31
+00:02:07.200 --> 00:02:10.700
+Below: “Conditions &amp; field masks” and “View as”.
+
+tour-32
+00:02:10.700 --> 00:02:16.700
+“Machines” page: workstation-01 and lab-node-02 online, studio-mac offline.
+
+tour-33
+00:02:16.700 --> 00:02:22.300
+“AI agents”: four built-in agents, Database architect, Doc writer, Analyst, ASAP guide.

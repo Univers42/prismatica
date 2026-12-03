@@ -108,6 +108,11 @@
 	font-size: 0.78rem;
 	color: var(--system-text-muted);
 }
+.footer-new__newsletter-meta a {
+	color: var(--ink);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
 .footer-new__nav {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));

@@ -1,0 +1,81 @@
+/* The journey: the opening of the page. With the script (html.jr) it is one pinned picture that the scroll flies
+   through, with the copy fading in over it. Without it, the same chapters are ordinary sections with still images. */
+.journey { position: relative; background: #000; color: var(--on-dark); }
+#journey-gl, .j-rail, .j-cue, .j-skip { display: none; }
+.jc { max-width: var(--max); margin: 0 auto; padding: 84px var(--gutter); display: grid; gap: 40px; align-items: center; }
+.jc:first-of-type { padding-top: calc(132px + env(safe-area-inset-top, 0px)); }
+.jc h2 { font-size: clamp(32px, 4.3vw, 62px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; margin: 0 0 20px; text-wrap: balance; }
+.jc p { text-wrap: pretty; }
+.jc-in > p:not([class]) { font-size: clamp(17px, 1.4vw, 20px); color: var(--on-dark-2); max-width: 560px; margin: 0 0 22px; }
+.jc .sub { margin-left: 0; max-width: 470px; }
+.jc .ctas { justify-content: flex-start; }
+.jc .eyebrow strong { font-weight: 500; color: var(--on-dark-2); margin-right: 10px; }
+.j-still { width: 100%; height: auto; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line-dark); }
+.j-num { font: 500 clamp(54px, 8vw, 116px)/1 var(--sans); letter-spacing: -0.05em; color: #fff; margin: 0 0 18px; font-variant-numeric: tabular-nums; }
+.j-num span { font: 500 .3em/1 var(--mono); letter-spacing: 0; color: var(--cobalt-lt); margin-left: .35em; }
+.j-more { color: var(--cobalt-lt); font-size: 15px; text-underline-offset: 4px; }
+@media (min-width: 900px) { .jc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* ---- running ---- */
+.jr .journey { height: 820vh; }
+.jr .j-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.jr #journey-gl { display: block; position: absolute; inset: 0; }
+.jr #journey-gl canvas { display: block; }
+.jr .j-still { display: none; }
+.jr .jc { position: absolute; inset: 0; max-width: none; margin: 0; padding: calc(76px + env(safe-area-inset-top, 0px)) var(--gutter) 9vh; display: flex; justify-content: center; align-items: flex-end; text-align: center;
+  opacity: 0; visibility: hidden; pointer-events: none; }
+.jr .jc.in, .jr .jc-hero:not([style]) { visibility: visible; opacity: 1; }
+.jr .jc-in { position: relative; max-width: 780px; pointer-events: none; will-change: transform; }
+.jr .jc.on a, .jr .jc.on button { pointer-events: auto; }
+.jr .jc-in::before { content: ""; position: absolute; inset: -70px -110px; z-index: -1; background: radial-gradient(closest-side, rgba(3, 4, 10, .86), rgba(3, 4, 10, .6) 55%, rgba(3, 4, 10, 0)); }
+.jr .jc-in h1, .jr .jc-in h2, .jr .jc-in p { text-shadow: 0 1px 18px rgba(0, 0, 0, .9); }
+.jr .jc-in > p:not([class]) { margin-left: auto; margin-right: auto; }
+.jr .jc h2 { text-shadow: 0 2px 34px rgba(0, 0, 0, .7); }
+.jr .jc.left { text-align: left; align-items: center; justify-content: flex-start; padding-bottom: 0; padding-top: 56px; }
+.jr .jc.left .jc-in { width: 100%; max-width: calc(var(--max) - 2 * var(--gutter)); margin: 0 auto; }
+.jr .jc.left .jc-in > * { max-width: 520px; }
+.jr .jc.left .jc-in > p:not([class]) { margin-left: 0; }
+.jr .jc.left .jc-in::before { inset: -60px auto -60px -90px; width: 700px; }
+
+.jr .j-rail { display: flex; flex-direction: column; gap: 4px; position: absolute; right: max(10px, calc(var(--gutter) - 30px)); top: 50%; transform: translateY(-50%); z-index: 3; }
+.j-rail button { all: unset; cursor: pointer; display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 22px; padding: 0 6px; border-radius: 999px; }
+.j-rail button::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .28); transition: background .3s, transform .3s, box-shadow .3s; }
+.j-rail button[aria-current="step"]::after { background: var(--cobalt-lt); transform: scale(1.5); box-shadow: 0 0 12px var(--cobalt-lt); }
+.j-rail span { font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--on-dark-2); opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s; }
+.j-rail button:hover span, .j-rail button:focus-visible span, .j-rail button[aria-current="step"] span { opacity: 1; transform: none; }
+.j-rail button:focus-visible { outline: 2px solid var(--cobalt-lt); }
+
+.jr .j-cue { display: flex; pointer-events: none; flex-direction: column; align-items: center; gap: 10px; position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); margin: 0;
+  font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--on-dark-2); }
+.j-cue::after { content: ""; width: 1px; height: 34px; background: linear-gradient(var(--cobalt-lt), transparent); animation: j-cue 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes j-cue { 0% { transform: scaleY(0); opacity: 0; } 40% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1) translateY(16px); opacity: 0; } }
+.jr .j-skip { display: block; position: absolute; left: var(--gutter); bottom: 22px; z-index: 3; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark-2);
+  text-decoration: none; padding: 8px 0; opacity: .7; transition: opacity .2s; }
+.j-skip:hover { opacity: 1; }
+
+/* the guide waits outside while the visitor is inside the eye */
+.in-journey .agent-canvas, .in-journey .agent-chip, .in-journey .agent-btn { opacity: 0 !important; visibility: hidden; pointer-events: none; }
+.agent-canvas { transition: opacity .5s; }
+
+@media (max-width: 759px) {
+  .jr .jc, .jr .jc.left { align-items: flex-end; justify-content: flex-start; text-align: left; padding: 70px 20px 78px; }
+  .jr .jc-in > p:not([class]) { margin-left: 0; }
+  .jr .jc-hero h1 { font-size: 35px; margin-bottom: 14px; }
+  .jr .jc-hero .kicker { margin-bottom: 16px; font-size: 13px; }
+  .jr .jc-hero .sub { font-size: 16px; margin-bottom: 20px; }
+  .jr .jc-hero .readout { display: none; }
+  .jr .jc h2 { font-size: 32px; }
+  .jr .j-cue { display: none; }
+  .jr .j-rail span { display: none; }
+  .jr .j-rail { right: 4px; }
+  .jr .j-skip { bottom: 18px; }
+}
+
+/* frame-time readout, shown with ?fps */
+.j-hud { position: absolute; right: 12px; bottom: 10px; z-index: 5; margin: 0; padding: 6px 10px; border-radius: 8px; background: rgba(0, 0, 0, .7); color: #9fe6b0; font: 500 11px/1.3 var(--mono); pointer-events: none; }
+
+/* A machine that draws on its processor (no graphics card behind the browser): blurring what is behind a panel is
+   the most expensive thing a page can ask of it, so the glass becomes a plain tint. */
+.soft *, .soft *::before, .soft *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.soft .nav { background: rgba(251, 251, 250, .95); }
+.soft .nav[data-over="dark"] { background: rgba(8, 9, 12, .88); }

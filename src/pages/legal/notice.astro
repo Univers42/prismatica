@@ -1,0 +1,53 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { LEGAL_NOTICE, DATA_CONTROLLER, POLICY_LAST_UPDATED } from '../../data/legal';
+// Mentions légales: who publishes and who hosts the site (LCEN, law 2004-575 of 21 June 2004, art. 1-1, as amended
+// in 2024). Every fact comes from LEGAL_NOTICE in src/data/legal.ts; unknown ones show as "[To be confirmed: …]".
+---
+
+<Layout title="Legal Notice — Prismatica" description="Who publishes and hosts the Prismatica website, as French law requires.">
+	<main id="main-content" class="legal-page section-shell">
+		<a href="/" class="legal-page__back">← Back to Prismatica</a>
+		<h1>Legal Notice</h1>
+		<p><strong>Last updated:</strong> {POLICY_LAST_UPDATED}</p>
+		<p>This page gives the information that French law requires about who publishes and who hosts this website (<span lang="fr">Loi pour la confiance dans l’économie numérique</span>, article 1-1). Facts in brackets are being collected from the publisher’s registration documents.</p>
+
+		<section>
+			<h2 id="publisher">Publisher</h2>
+			<div class="legal-table-scroll" tabindex="0" role="region" aria-label="Publisher of the site">
+				<table class="legal-table">
+					<caption class="visually-hidden">Publisher of the site</caption>
+					<tbody>
+						<tr><th scope="row">Company name and legal form</th><td>{LEGAL_NOTICE.publisher}</td></tr>
+						<tr><th scope="row">Share capital</th><td>{LEGAL_NOTICE.shareCapital}</td></tr>
+						<tr><th scope="row">Registered office address</th><td>{LEGAL_NOTICE.address}</td></tr>
+						<tr><th scope="row">Email and phone</th><td><a href={`mailto:${DATA_CONTROLLER.email}`}>{DATA_CONTROLLER.email}</a> · {LEGAL_NOTICE.phone}</td></tr>
+						<tr><th scope="row">Registration</th><td>{LEGAL_NOTICE.registration}</td></tr>
+						<tr><th scope="row">VAT number</th><td>{LEGAL_NOTICE.vat}</td></tr>
+						<tr><th scope="row">Director of publication</th><td>{LEGAL_NOTICE.director}</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section>
+			<h2 id="host">Host</h2>
+			<div class="legal-table-scroll" tabindex="0" role="region" aria-label="Host of the site">
+				<table class="legal-table">
+					<caption class="visually-hidden">Host of the site</caption>
+					<tbody>
+						<tr><th scope="row">Hosting provider of the website</th><td>{LEGAL_NOTICE.host.name}</td></tr>
+						<tr><th scope="row">Address</th><td>{LEGAL_NOTICE.host.address}</td></tr>
+						<tr><th scope="row">Phone</th><td>{LEGAL_NOTICE.host.phone}</td></tr>
+						<tr><th scope="row">Sign-in service and workspace</th><td>{LEGAL_NOTICE.serviceHost}</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section>
+			<h2 id="related">Personal data</h2>
+			<p>How we handle personal data, which cookies and storage the site uses, and how to exercise your rights: <a href="/legal/privacy-policy/">Privacy Policy</a>, <a href="/legal/cookies/">Cookie Policy</a> and <a href="/legal/data-rights/">Data Rights</a>.</p>
+		</section>
+	</main>
+</Layout>

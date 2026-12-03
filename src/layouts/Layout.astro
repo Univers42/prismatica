@@ -2,6 +2,8 @@
 import '../styles/main.scss';
 import favicon from '../assets/brand/favicon.svg';
 import ConsentBanner from '../components/gdpr/ConsentBanner.astro';
+import LegalFooter from '../components/gdpr/LegalFooter.astro';
+import { OPTIONAL_PURPOSES } from '../data/legal';
 import { authConfig } from '../lib/auth-config';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, t, type SupportedLocale } from '../lib/i18n';
 import { normalizeLocale, getLocaleDirection } from '../lib/locale';
@@ -14,6 +16,8 @@ type Props = {
 	noindex?: boolean;
 	referrerPolicy?: string;
 	locale?: string;
+	/** false on pages that render the full site footer (FooterNew), which already carries the legal links. */
+	legalFooter?: boolean;
 };
 
 const {
@@ -24,6 +28,7 @@ const {
 	noindex = false,
 	referrerPolicy,
 	locale = DEFAULT_LOCALE,
+	legalFooter = true,
 } = Astro.props;
 
 const activeLocale = normalizeLocale(locale, {
@@ -122,9 +127,11 @@ const isBeta = process.env.VERCEL_GIT_COMMIT_REF === 'develop';
 			<span class="aurora-bg__blob aurora-bg__blob--c"></span>
 		</div>
 		<slot />
-		<!-- Consent lives in the layout so the choice can be reviewed or withdrawn from every
-		     page (GDPR Art. 7(3)), including the "Manage cookie preferences" controls. -->
-		<ConsentBanner />
+		{legalFooter && <LegalFooter locale={activeLocale} />}
+		<!-- Consent lives in the layout so the choice can be reviewed or withdrawn from every page (GDPR Art. 7(3)).
+		     It is rendered only when something optional needs consent (OPTIONAL_PURPOSES in data/legal.ts): asking
+		     for consent to purposes the site does not have is neither specific nor informed (EDPB Guidelines 05/2020). -->
+		{OPTIONAL_PURPOSES.length > 0 && <ConsentBanner />}
 		{isBeta && <p class="beta-badge">Beta · {buildSha.slice(0, 7)}</p>}
 		<!-- premium.ts is imported by main.ts (a second bundled <script src> in
 		     this layout was dropped by Astro's script hoisting). -->

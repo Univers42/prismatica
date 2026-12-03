@@ -1,40 +1,482 @@
 ---
-import AppTour from '../components/sections/AppTour.astro';
-import BackendArchitecture from '../components/sections/BackendArchitecture.astro';
-import CanvasWindowsSection from '../components/sections/CanvasWindowsSection.astro';
-import DocsTeaser from '../components/sections/DocsTeaser.astro';
-import FaqSection from '../components/sections/FaqSection.astro';
-import FeatureTrio from '../components/sections/FeatureTrio.astro';
-import FinalCta from '../components/sections/FinalCta.astro';
-import FooterNew from '../components/sections/FooterNew.astro';
-import HeaderNew from '../components/sections/HeaderNew.astro';
-import HeroNew from '../components/sections/HeroNew.astro';
-import Pricing from '../components/sections/Pricing.astro';
-import MascotDock from '../components/layout/MascotDock.astro';
-import StoryStage from '../components/layout/StoryStage.astro';
-import Notification from '../components/ui/Notification.astro';
-import Layout from '../layouts/Layout.astro';
-
-const requestedLocale = Astro.url.searchParams.get('lang') ?? undefined;
+// The home page, ported from the ASAP design record on 2 December 2026. This file is the source now.
+// A status word here (Available, In development, Planned) is a claim: keep it in step with the product.
+import AsapLayout from '../layouts/AsapLayout.astro';
+import NewsletterForm from '../components/asap/NewsletterForm.astro';
+import ExtensionStore from '../components/asap/ExtensionStore.astro';
 ---
 
-<Layout title="Prismatica — All your business apps, connected in one space" locale={requestedLocale}>
-	<div aria-live="polite" aria-atomic="true" class="visually-hidden" id="global-announcer"></div>
-	<Notification />
-	<HeaderNew locale={requestedLocale} />
-	<StoryStage />
-	<main id="main-content" class="swipe-stack" data-swipe-stack>
-		<section class="swipe-stack__scene" data-stage="hero"><div class="swipe-stack__card swipe-stack__card--hero"><div class="swipe-stack__hero-combo"><HeroNew locale={requestedLocale} /></div></div></section>
-		<section class="swipe-stack__scene" data-stage="apps"><div class="swipe-stack__card"><AppTour locale={requestedLocale} /></div></section>
-		<section class="swipe-stack__scene" data-stage="product"><div class="swipe-stack__card"><FeatureTrio locale={requestedLocale} /></div></section>
-		<section class="swipe-stack__scene" data-stage="canvas"><div class="swipe-stack__card"><CanvasWindowsSection locale={requestedLocale} /></div></section>
-		<section class="swipe-stack__scene" data-stage="architecture"><div class="swipe-stack__card"><BackendArchitecture locale={requestedLocale} /></div></section>
-		<section class="swipe-stack__scene" data-stage="pricing"><div class="swipe-stack__card"><Pricing locale={requestedLocale} /></div></section>
-		<section class="swipe-stack__scene" data-stage="docs"><div class="swipe-stack__card"><DocsTeaser locale={requestedLocale} /></div></section>
-		<section class="swipe-stack__scene" data-stage="faq"><div class="swipe-stack__card"><FaqSection locale={requestedLocale} /></div></section>
-		<section class="swipe-stack__scene" data-stage="cta"><div class="swipe-stack__card"><FinalCta locale={requestedLocale} /></div></section>
-	</main>
-	<div class="swipe-stack__tail"><FooterNew locale={requestedLocale} /></div>
-	<MascotDock />
-</Layout>
+<AsapLayout page="home" title="ASAP — one place for everyday work" description="ASAP connects the applications your company already uses into one place for everyday work, without replacing them, without a migration, under your control. Built to think in milliseconds." player>
+<section class="journey" data-agent="guide" id="top" aria-label="Introduction">
+    <div class="j-pin">
+      <div id="journey-gl" aria-hidden="true"></div>
+      <div class="jc jc-hero left" data-jc="hero">
+        <div class="jc-in">
+          <p class="kicker"><span class="dot" aria-hidden="true"></span>Early access is open to a first group of teams</p>
+          <h1>Do the everyday in ASAP.<br><span class="muted">Built to think in milliseconds.</span></h1>
+          <p class="sub">ASAP connects the applications your company already uses into one place for everyday work — without replacing them, without a migration, under your control.</p>
+          <div class="ctas"><a class="pill" href="#cta">Get early access</a><a class="pill glass" href="#videos">Watch the tour</a></div>
+          <a class="readout" href="#speed"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span><span>to search results</span><strong>12.4 ms</strong><span class="tag">measured</span></a>
+        </div>
+        <p class="j-cue" aria-hidden="true">Scroll to look inside</p>
+        <img class="j-still" src="/asap/site/journey/still-eye.jpg" width="1280" height="800" alt="A large dark glass eye with a cobalt iris. Points of light show through its pupil.">
+      </div>
+      <div class="jc" data-jc="cloud">
+        <div class="jc-in">
+          <p class="eyebrow"><strong>01</strong>The everyday</p>
+          <h2>Every day, a company is thousands of small actions.</h2>
+          <p>Messages, meetings, documents, records — spread across tools that do not talk to each other.</p>
+        </div>
+        <img class="j-still" src="/asap/site/journey/still-cloud.jpg" width="1280" height="800" loading="lazy" alt="A wide cloud of small points of light in a dark space.">
+      </div>
+      <div class="jc" data-jc="line">
+        <div class="jc-in">
+          <p class="eyebrow"><strong>02</strong>The line</p>
+          <h2>ASAP runs one line through them.</h2>
+          <p>One place to find, read and act. Connected to your tools, not a copy of them.</p>
+        </div>
+        <img class="j-still" src="/asap/site/journey/still-line.jpg" width="1280" height="800" loading="lazy" alt="The points of light have gathered into the ASAP mark: a letter A with a line running through it.">
+      </div>
+      <div class="jc" data-jc="tools">
+        <div class="jc-in">
+          <p class="eyebrow"><strong>03</strong>Your tools</p>
+          <h2>The tools you already run stay where they are.</h2>
+          <p>Mail, calendar, documents, contacts, databases and your own computers. No migration, no replacement. <a class="j-more" href="#extensions">Every connection shows its real status.</a></p>
+        </div>
+        <img class="j-still" src="/asap/site/journey/still-tools.jpg" width="1280" height="800" loading="lazy" alt="Glass keys for mail, calendar, documents, contacts, databases and computers, each joined to one line of light.">
+      </div>
+      <div class="jc" data-jc="place">
+        <div class="jc-in">
+          <p class="eyebrow"><strong>04</strong>One place</p>
+          <h2>One place for the everyday.</h2>
+          <p>Pages, databases, calendar, whiteboards and built-in agents in one interface. These are real screens of the product.</p>
+        </div>
+        <img class="j-still" src="/asap/site/journey/still-place.jpg" width="1280" height="800" loading="lazy" alt="Screens of the ASAP product floating either side of the line of light.">
+      </div>
+      <div class="jc left" data-jc="speed">
+        <div class="jc-in">
+          <p class="eyebrow"><strong>05</strong>Speed</p>
+          <h2>Built to think in milliseconds.</h2>
+          <p class="j-num">12.4<span>ms</span></p>
+          <p>Median of 25 measured runs, from the first keystroke to search results on screen. Each bar is one run, to scale. One machine, a demo workspace, 1 December 2026.</p>
+          <a class="j-more" href="#trust">How it was measured</a>
+        </div>
+        <img class="j-still" src="/asap/site/journey/still-speed.jpg" width="1280" height="800" loading="lazy" alt="Twenty-five bars of light of nearly equal height, one for each measured run.">
+      </div>
+      <div class="jc left" data-jc="end">
+        <div class="jc-in">
+          <p class="eyebrow"><strong>06</strong>Access</p>
+          <h2>Ready when you are.</h2>
+          <p>Early access is open to a first group of teams.</p>
+          <div class="ctas"><a class="pill" href="#cta">Get early access</a><a class="pill glass" href="#speed">See it in detail</a></div>
+        </div>
+        <img class="j-still" src="/asap/site/journey/still-mark.jpg" width="1280" height="800" loading="lazy" alt="The word ASAP in three dimensions, its letters mid-hop on a glowing cobalt line, shafts of light behind them.">
+      </div>
+      <nav class="j-rail" aria-label="Chapters of the introduction">
+        <button type="button"><span>Open</span></button><button type="button"><span>The everyday</span></button><button type="button"><span>The line</span></button><button type="button"><span>Your tools</span></button><button type="button"><span>One place</span></button><button type="button"><span>Speed</span></button><button type="button"><span>Access</span></button>
+      </nav>
+      <a class="j-skip" href="#speed">Skip the introduction</a>
+    </div>
+  </section>
 
+  <section class="tools" aria-label="Works across">
+    <p>Works across the tools a company already runs on</p>
+    <ul><li>Mail</li><li>Calendar</li><li>Documents</li><li>Contacts &amp; CRM</li><li>Databases</li><li>Your own computers</li></ul>
+  </section>
+
+  <!-- Speed: an interactive keyboard with ASAP's real shortcuts, and measured numbers -->
+  <section class="keys" data-agent="guide" data-say="Press a shortcut. I keep time." id="speed">
+    <div class="keys-head" data-reveal>
+      <p class="eyebrow">Speed</p>
+      <h2>Your hands stay on the keys.</h2>
+      <p>Every everyday action in ASAP has a shortcut, and the screen answers inside a single frame. This page works the same way: press <kbd data-mod>Ctrl</kbd> <kbd>K</kbd> now and go anywhere without the mouse.</p>
+      <p class="keys-try"><button type="button" class="pill" data-palette>Open the command bar <kbd data-mod>Ctrl</kbd><kbd>K</kbd></button><span>or point at the keyboard below and press one, or click a lit key</span></p>
+    </div>
+    <div class="cmdbar" data-reveal>
+      <div class="kscreen" aria-hidden="true" data-side="1" data-panes="1" data-focus="1" data-over="0">
+        <p class="ks-bar"><span class="i"></span><span class="i"></span><span class="i"></span><span class="ks-title">Invoices</span><em>Illustration</em></p>
+        <div class="ks-body">
+          <div class="ks-side"><strong>Workspace</strong><span class="on">Invoices</span><span>Clients</span><span>Roadmap</span><span>Notes</span><span>Conversations</span><span class="ks-new" hidden>Untitled</span></div>
+          <div class="ks-panes"><div class="ks-pane"><span class="ks-h">Invoices</span><span class="i"></span><span class="i"></span><span class="i"></span><span class="i"></span></div><div class="ks-pane"><span class="ks-h">Clients</span><span class="i"></span><span class="i"></span><span class="i"></span></div><div class="ks-pane"><span class="ks-h">Notes</span><span class="i"></span><span class="i"></span></div></div>
+          <div class="ks-over"><p class="ks-in"><span></span></p><ul></ul></div>
+        </div>
+      </div>
+      <div class="cmd"><span class="combo" id="kb-combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span><span class="act" id="kb-act">Search pages or run a command</span></div>
+      <div class="meter" role="status" aria-live="polite"><span id="kb-note">Key to frame, on this page, in your browser</span><strong id="kb-live">— ms</strong></div>
+    </div>
+    <div class="board" id="board" tabindex="0" role="region" aria-label="Shortcut demo. Focus here and press a shortcut such as Control K or Control P, or use the shortcut buttons below." data-reveal></div>
+    <ul class="shortcuts" aria-label="ASAP keyboard shortcuts">
+      <li><button type="button" data-combo="mod+k"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span>Search</button></li>
+      <li><button type="button" data-combo="mod+p"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>P</kbd></span>Go to page</button></li>
+      <li><button type="button" data-combo="mod+shift+p"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>⇧</kbd><kbd>P</kbd></span>Command palette</button></li>
+      <li><button type="button" data-combo="mod+alt+n"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd data-alt>Alt</kbd><kbd>N</kbd></span>New page</button></li>
+      <li><button type="button" data-combo="mod+\"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>\</kbd></span>Split pane</button></li>
+      <li><button type="button" data-combo="mod+b"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>B</kbd></span>Side bar</button></li>
+      <li><button type="button" data-combo="mod+alt+m"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd data-alt>Alt</kbd><kbd>M</kbd></span>Conversations</button></li>
+      <li><button type="button" data-combo="mod+,"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>,</kbd></span>Settings</button></li>
+    </ul>
+    <div class="stats" data-reveal>
+      <div><strong>12.4<span class="unit"> ms</span></strong><span>from the first keystroke to search results on screen</span></div>
+      <div><strong>14.5<span class="unit"> ms</span></strong><span>from <kbd data-mod>Ctrl</kbd> <kbd>K</kbd> to a search field ready to type</span></div>
+      <div><strong>76<span class="unit"> / 0</span></strong><span>engine checks passed / failed, across seven data sources</span></div>
+    </div>
+    <p class="method">Medians of 25 runs each in the ASAP development deployment, Acme demo workspace, 1 December 2026: Chromium 149 on a 16-thread AMD Ryzen workstation, timed from the key event to the next painted frame. Search runs on the device, so these are not network or database timings. Every shortcut can be rebound.</p>
+  </section>
+
+  <section class="product" data-agent="architect" id="product">
+    <div class="head" data-reveal>
+      <p class="eyebrow">Product</p>
+      <h2>One place for the everyday.</h2>
+      <p>The work that crosses tools — a table to check, a page to write, a decision to record — happens in one workspace, in panes side by side. When a job needs the specialist tool, ASAP gets out of the way.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Product views">
+      <button role="tab" id="tab-databases" aria-selected="true" aria-controls="view" data-src="/asap/site/img/ui-engines.jpg" data-cap="An invoices table read live from SQL Server in the Acme demo workspace. A menu from SQLite sits in the next tab." data-st="ok">Databases</button>
+      <button role="tab" id="tab-graph" aria-selected="false" aria-controls="view" data-src="/asap/site/img/ui-graph.jpg" data-cap="Every page, record and link in a demo workspace — 9,980 of them — drawn as one graph." data-st="ok">Graph</button>
+      <button role="tab" id="tab-whiteboard" aria-selected="false" aria-controls="view" data-src="/asap/site/img/ui-whiteboard.jpg" data-cap="A whiteboard written in Rust and compiled for the browser." data-st="ok">Whiteboard</button>
+      <button role="tab" id="tab-permissions" aria-selected="false" aria-controls="view" data-src="/asap/site/img/ui-governance.jpg" data-cap="Roles, clearance levels and field masks in one matrix, with a live test for any decision." data-st="ok">Permissions</button>
+      <button role="tab" id="tab-agents" aria-selected="false" aria-controls="view" data-src="/asap/site/img/ui-assistant.jpg" data-cap="Built-in agents work inside the workspace; every write they propose waits for approval." data-st="ok">Agents</button>
+      <button role="tab" id="tab-calendar" aria-selected="false" aria-controls="view" data-src="/asap/site/img/ui-calendar.jpg" data-cap="The calendar runs today with events kept in your browser. Sync with your company calendar is in development." data-st="dev">Calendar</button>
+    </div>
+    <figure class="window" id="view" role="tabpanel" aria-labelledby="tab-databases" tabindex="0">
+      <div class="bar"><span class="i"></span><span class="i"></span><span class="i"></span><span>Acme workspace — ASAP</span></div>
+      <img src="/asap/site/img/ui-engines.jpg" width="1600" height="1000" alt="Databases view of the ASAP workspace: an invoices table from SQL Server.">
+    </figure>
+    <p class="cap"><span class="st ok">Available</span> <span data-cap>An invoices table read live from SQL Server in the Acme demo workspace. A menu from SQLite sits in the next tab.</span></p>
+  </section>
+
+  <!-- Apple-style card carousel -->
+  <section class="know" data-agent="writer" id="know" aria-labelledby="know-h">
+    <div class="know-head">
+      <div><p class="eyebrow">In detail</p><h2 id="know-h">Get to know ASAP.</h2></div>
+      <div class="arrows"><button type="button" class="arr" data-dir="-1" aria-label="Previous cards" aria-controls="rail">‹</button><button type="button" class="arr" data-dir="1" aria-label="Next cards" aria-controls="rail">›</button></div>
+    </div>
+    {/* A row that scrolls sideways must take keyboard focus to be scrolled with the arrow keys (RGAA 12.13). */}
+    {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex */}
+    <ul class="rail" id="rail" tabindex="0" aria-labelledby="know-h">
+      <li class="kcard light">
+        <p class="k-eyebrow">Connections</p><h3>Your tools stay where they are.</h3>
+        <p>Mail, calendar, documents, contacts and databases keep their jobs. ASAP is where the quick actions across all of them happen.</p>
+        <img src="/asap/site/img/infra-night-960.jpg" alt="Night render: glass keys for each tool, wired by blue traces to a glass letter A." loading="lazy">
+      </li>
+      <li class="kcard">
+        <p class="k-eyebrow">Agents</p><h3>Agents that ask first.</h3>
+        <p>A database architect, a doc writer and an analyst are built in. Every write they propose waits for your approval.</p>
+        <div class="approve" aria-hidden="true">
+          <p class="ap-h"><span class="i">An</span><span><strong>Analyst</strong> proposes 3 changes to <strong>Invoices</strong></span></p>
+          <ul><li><span>#13 status</span><del>Open</del><ins>Paid</ins></li><li><span>#14 status</span><del>Open</del><ins>Paid</ins></li><li><span>#17 due</span><del>12 Dec</del><ins>19 Dec</ins></li></ul>
+          <p class="ap-f"><span>Nothing is saved yet</span><em>Reject</em><strong>Approve</strong></p>
+        </div>
+      </li>
+      <li class="kcard">
+        <p class="k-eyebrow">Permissions</p><h3>Who sees what, in one matrix.</h3>
+        <p>Roles, clearance levels and field masks — and a live test that tells you what a person can do before they try.</p>
+        <div class="matrix" role="img" aria-label="Illustration of a permissions matrix. Owner: read, write, export and share. Finance: read and write, export in part, no sharing. Analyst: read, write in part, no export or sharing. Guest: read in part only. A live test answers that the Analyst cannot export Invoices because of a field mask.">
+          <table><thead><tr><td></td><th scope="col">Read</th><th scope="col">Write</th><th scope="col">Export</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Owner</th><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr><tr><th scope="row">Finance</th><td class="f"></td><td class="f"></td><td class="h"></td><td class=""></td></tr><tr><th scope="row">Analyst</th><td class="f"></td><td class="h"></td><td class=""></td><td class=""></td></tr><tr><th scope="row">Guest</th><td class="h"></td><td class=""></td><td class=""></td><td class=""></td></tr></tbody></table>
+          <p class="mx-test"><span>Can <strong>Analyst</strong> export <strong>Invoices</strong>?</span><em>No — field mask</em></p>
+        </div>
+      </li>
+      <li class="kcard dark">
+        <p class="k-eyebrow">Machines</p><h3>Your computers, paired.</h3>
+        <p>Open the files and terminal of a paired computer from ASAP. Removing one asks you to confirm.</p>
+        <img src="/asap/site/img/crop-traces.jpg" alt="" loading="lazy">
+      </li>
+      <li class="kcard">
+        <p class="k-eyebrow">Pages</p><h3>Write next to the work.</h3>
+        <p>Pages, checklists and notes sit beside the tables they talk about.</p>
+        <div class="doc" aria-hidden="true"><strong>Weekly operations review</strong><span class="u"></span><span class="u"></span><span class="u s"></span><span>☐ Chase the three largest open invoices</span><span>☐ Confirm stock for the new menu</span><span>☐ Review access for the new analyst</span></div>
+      </li>
+      <li class="kcard">
+        <p class="k-eyebrow">Appearance</p><h3>Make it yours.</h3>
+        <p>A theme gallery with glass, paper and frost surfaces. Duplicate a theme, change it, export it as a file.</p>
+        <div class="themes" aria-hidden="true"><span class="sw-aurora">Aurora</span><span class="sw-fjord">Fjord</span><span class="sw-orchid">Orchid</span><span class="sw-sage">Sage</span><span class="sw-dusk">Dusk</span></div>
+      </li>
+      <li class="kcard dark">
+        <p class="k-eyebrow">Phone <span class="st dev">In development</span></p><h3>Pocket-sized.</h3>
+        <p>On a phone, ASAP becomes bottom tabs and stacked pages, with real back navigation.</p>
+        <div class="phone" aria-hidden="true"><span class="i"></span><span class="i"></span><span class="i"></span><span class="pn"><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span></span></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Extension store -->
+  <section class="team" data-agent="guide" data-say="Meet the team. Pick one and I become it." id="agents" aria-labelledby="team-h">
+    <div class="head" data-reveal>
+      <p class="eyebrow">Agents</p>
+      <h2 id="team-h">A whole team, built in.</h2>
+      <p>Five agents work inside the workspace today, each with one speciality. You can teach them a skill of your own, and more are planned. They propose; you decide: nothing an agent changes is saved until a person approves it.</p>
+    </div>
+    <ul class="bots" data-reveal>
+      <li><button type="button" class="bot" data-form="assistant" data-group="agent" data-tint="#8fc2ff">
+        <span class="bot-pic"><canvas data-portrait="assistant" width="400" height="400" aria-hidden="true" hidden></canvas></span>
+        <span class="bot-role">General agent</span><strong>Assistant</strong><span class="i bot-mood">Cheerful</span>
+        <span class="bot-line">Answers anything in the workspace and can pass you to a specialist.</span>
+        <span class="st ok">Available</span>
+      </button></li>
+      <li><button type="button" class="bot" data-form="architect" data-group="agent" data-tint="#aab4c8">
+        <span class="bot-pic"><canvas data-portrait="architect" width="400" height="400" aria-hidden="true" hidden></canvas></span>
+        <span class="bot-role">Database agent</span><strong>Architect</strong><span class="i bot-mood">Precise</span>
+        <span class="bot-line">Shapes your tables. Every write it proposes waits for your approval.</span>
+        <span class="st ok">Available</span>
+      </button></li>
+      <li><button type="button" class="bot" data-form="writer" data-group="agent" data-tint="#a9a2f5">
+        <span class="bot-pic"><canvas data-portrait="writer" width="400" height="400" aria-hidden="true" hidden></canvas></span>
+        <span class="bot-role">Doc agent</span><strong>Writer</strong><span class="i bot-mood">Thoughtful</span>
+        <span class="bot-line">Drafts pages next to the work they describe.</span>
+        <span class="st ok">Available</span>
+      </button></li>
+      <li><button type="button" class="bot" data-form="analyst" data-group="agent" data-tint="#4f6dff">
+        <span class="bot-pic"><canvas data-portrait="analyst" width="400" height="400" aria-hidden="true" hidden></canvas></span>
+        <span class="bot-role">Analysis agent</span><strong>Analyst</strong><span class="i bot-mood">Curious</span>
+        <span class="bot-line">Reads across your tools and shows what it found.</span>
+        <span class="st ok">Available</span>
+      </button></li>
+      <li><button type="button" class="bot" data-form="guide" data-group="agent" data-tint="#e6eaf6">
+        <span class="bot-pic"><canvas data-portrait="guide" width="400" height="400" aria-hidden="true" hidden></canvas></span>
+        <span class="bot-role">Guide agent</span><strong>Guide</strong><span class="i bot-mood">Welcoming</span>
+        <span class="bot-line">Shows you around. On this page it walks with you and takes the shape of the others.</span>
+        <span class="st ok">Available</span>
+      </button></li>
+      <li><button type="button" class="bot" data-form="apprentice" data-group="feature" data-tint="#ffc94d">
+        <span class="bot-pic"><canvas data-portrait="apprentice" width="400" height="400" aria-hidden="true" hidden></canvas></span>
+        <span class="bot-role">Your own skills</span><strong>Apprentice</strong><span class="i bot-mood">Eager</span>
+        <span class="bot-line">Import a skill file and the agents learn a new job, written by you.</span>
+        <span class="st ok">Available</span>
+      </button></li>
+      <li><button type="button" class="bot" data-form="keeper" data-group="feature" data-tint="#7fd9a8">
+        <span class="bot-pic"><canvas data-portrait="keeper" width="400" height="400" aria-hidden="true" hidden></canvas></span>
+        <span class="bot-role">Memory</span><strong>Keeper</strong><span class="i bot-mood">Discreet</span>
+        <span class="bot-line">The agents’ memory. A fact is kept only after you approve it.</span>
+        <span class="st ok">Available</span>
+      </button></li>
+      <li><button type="button" class="bot" data-form="courier" data-group="planned" data-tint="#ff8560">
+        <span class="bot-pic"><canvas data-portrait="courier" width="400" height="400" aria-hidden="true" hidden></canvas></span>
+        <span class="bot-role">External systems</span><strong>Courier</strong><span class="i bot-mood">Asleep for now</span>
+        <span class="bot-line">Acting across systems such as Slack and Teams. Not built yet.</span>
+        <span class="st plan">Planned</span>
+      </button></li>
+    </ul>
+    <p class="bots-note">Pick a robot and the one in the corner becomes it. The robots are drawings. Apprentice and Keeper stand for two features, imported skills and approved memory, not for separate agents.</p>
+  </section>
+
+  <section class="ext" data-agent="analyst" data-say="Every extension shows its real status." id="extensions">
+    <div class="ext-in">
+      <div class="ext-head" data-reveal>
+        <p class="eyebrow">Extensions</p>
+        <h2>Bring the tools you already run.</h2>
+        <p>Each extension carries its real status. Available means it works in ASAP today and has passed its checks.</p>
+      </div>
+      <ExtensionStore />
+      <p class="ext-note">Names are trademarks of their owners and appear only to say which tools an extension connects to.</p>
+    </div>
+  </section>
+
+  <!-- Video gallery -->
+  <section class="videos" data-agent="guide" data-say="These are real screen recordings." id="videos">
+    <div class="v-head" data-reveal>
+      <p class="eyebrow">Videos</p>
+      <h2>See it work.</h2>
+      <p>Screen recordings from the ASAP development deployment, in the Acme demo workspace. No mock-ups.</p>
+    </div>
+    <div class="vgrid">
+      <div class="vidbox feature"><a class="vid feature" href="/asap/motion/media/tour-1280.mp4" data-webm="/asap/motion/media/tour-1280.webm" data-title="Product tour" data-tx="tour" data-ad="/asap/motion/media/tour-ad.mp4">
+        <img src="/asap/site/img/tour-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        <span class="meta"><strong>Product tour</strong><span>Databases, graph, whiteboard, permissions, agents and calendar · 2:22</span></span>
+      </a><details class="tx-d"><summary>What the video shows<span class="vh">: Product tour</span></summary>
+<p class="tx-note">Silent screen recording, 2:22. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Empty page “Untitled” opens; the cursor enters its body.</li>
+  <li><time datetime="PT3S">0:03</time> Typed: “Numbers come straight from the finance database. Nothing was copied.”</li>
+  <li><time datetime="PT8S">0:08</time> Heading “This week” is typed, then three to-do items: “Chase the three largest open invoices”, “Confirm stock for the new menu”, “Review access for the new analyst”.</li>
+  <li><time datetime="PT14S">0:14</time> Typing “/” opens the “Basic blocks” menu (Page, Text, Heading 1 to Heading 6, Bulleted list, Numbered list), with a preview of “Heading 6”. The menu closes; the “/” stays on the line.</li>
+  <li><time datetime="PT18S">0:18</time> “invoices 1” opens from the Shared folder in the explorer; the loader reads “Loading mssql · ASAP-finance…”.</li>
+  <li><time datetime="PT21S">0:21</time> Its “Invoices” table loads, with columns Id, Order Ref, Customer Ref, Amount Cents and Gl Account Id; the rows scroll down.</li>
+  <li><time datetime="PT24S">0:24</time> Hovering the “SQL Server · platform/finance” badge opens the “ASAP-finance” details: engine SQL Server, location platform/finance, database finance, TLS driver default, isolation shared_rls; supports read, write, upsert, batch writes, aggregates, schema read.</li>
+  <li><time datetime="PT27S">0:27</time> From the Selection menu, “Split editor right”: the invoices table now shows in two side-by-side panes.</li>
+  <li><time datetime="PT31S">0:31</time> “Pad Thai” opens in the left pane, with columns Id, Menu Id and Price Cents; its badge reads “SQLite · ASAP-restaurant.db”.</li>
+  <li><time datetime="PT35S">0:35</time> Hovering that badge shows the “ASAP-restaurant” details: engine SQLite, location ASAP-restaurant.db, TLS “Not applicable (local file)”, isolation shared_rls; supports read, write, upsert, batch writes, aggregates, schema read, schema changes. The right pane still shows the SQL Server invoices.</li>
+  <li><time datetime="PT39S">0:39</time> Graph view in the Home tab, filter “Everything”, “9980 nodes · 9843 links”. The “basic3d.sphere” layout is clicked and the nodes form a coloured sphere.</li>
+  <li><time datetime="PT44S">0:44</time> The legend lists node types with counts: folder 361, page 852, tags 89, customers 400, products 400, employees 61, inventory 400, orders 400, order_items 400, projects 40, tasks 400, tickets 400.</li>
+  <li><time datetime="PT47S">0:47</time> The “basic3d.helix” layout is clicked: the nodes wind into spiral rings.</li>
+  <li><time datetime="PT50S">0:50</time> The “hierarchical3d” layout is clicked: the nodes stack into layered discs, seen face-on.</li>
+  <li><time datetime="PT58S">0:58</time> Dragging on the canvas rotates the view: the discs line up as a cone of coloured rings.</li>
+  <li><time datetime="PT65S">1:05</time> Whiteboard tab, “Your Boards” list. The empty “Launch plan” board opens: blank canvas, drawing toolbar.</li>
+  <li><time datetime="PT72S">1:12</time> The rectangle tool is selected and a style panel opens (presets, stroke, background, width, sloppiness, edges). Two rounded boxes are drawn side by side.</li>
+  <li><time datetime="PT77S">1:17</time> Ellipse tool: an ellipse drawn below them.</li>
+  <li><time datetime="PT80S">1:20</time> Arrow tool: an arrow is drawn from the left box to the right box.</li>
+  <li><time datetime="PT84S">1:24</time> A second arrow runs from the right box down to the ellipse. The board shows “Saved”.</li>
+  <li><time datetime="PT87S">1:27</time> ASAP Calendar, week of Nov 30 to Dec 6, with “Bridge architecture review” details open on the right. The view switches from Week to Month (December 2026).</li>
+  <li><time datetime="PT90S">1:30</time> Back to Week, then Agenda.</li>
+  <li><time datetime="PT93S">1:33</time> Agenda lists events by day, Mon Nov 30 to Sun Dec 6: “Calendar performance pass”, “Onboarding mentoring”, “Bridge architecture review”, “Focus block”, “BaaS sync smoke test”, “San Esteban”.</li>
+  <li><time datetime="PT96S">1:36</time> Week view again; the pointer rests on the event. Side panel: “Bridge architecture review”, calendar “Projects”, repeat “Weekly”, busy, “Add video meeting” checked, location “Localhost room”.</li>
+  <li><time datetime="PT102S">1:42</time> Assistant tab, new chat: “Good evening, Demo” and “How can I help you today?” above an “Ask ASAP AI…” box.</li>
+  <li><time datetime="PT105S">1:45</time> Typed: “Draft a follow-up plan for the five largest open invoices”.</li>
+  <li><time datetime="PT110S">1:50</time> Below the box: “Get better answers from your apps”, “Connect your own model”, Slack, Gmail, Google Drive, GitHub, Linear.</li>
+  <li><time datetime="PT114S">1:54</time> The pointer hovers the shortcuts “Summarize the open page”, “Catch up on this week”, “Find what I wrote” and “Draft a page”. The prompt is not sent.</li>
+  <li><time datetime="PT119S">1:59</time> Settings › Permissions: “Role × resource access matrix, field masks, and live decision testing”. Roles are in rows, resources in columns; cells cycle – → r → rw → rwd (view / edit / full); badges: M field mask, C attribute conditions, × explicit deny.</li>
+  <li><time datetime="PT123S">2:03</time> Scrolling reveals more roles; several cells carry a “C” (attribute conditions) badge.</li>
+  <li><time datetime="PT127S">2:07</time> Below the matrix: “Conditions &amp; field masks” with an “Inspect policy” selector, and “View as”: “Simulate a person from the roster against the live decision endpoint.”, with a “Test access” button.</li>
+  <li><time datetime="PT130S">2:10</time> The “Machines” page opens: “Your own computers, opened from ASAP”. workstation-01 and lab-node-02 (linux-x64) are Online, studio-mac (darwin-arm64) is Offline; fingerprints are masked.</li>
+  <li><time datetime="PT136S">2:16</time> The “AI agents” page opens: “The agents of your workspace, and what each may do”. Four built-in agents are listed: Database architect, Doc writer, Analyst, ASAP guide.</li>
+</ol>
+<p class="tx-ad"><a href="/asap/motion/media/tour-ad.mp4">Product tour, version with spoken audio description (MP4, 2:22)</a></p></details></div>
+      <div class="vidbox"><a class="vid" href="/asap/motion/media/engines.mp4" data-webm="/asap/motion/media/engines-960.webm" data-title="Two engines, one workspace" data-tx="engines" data-ad="/asap/motion/media/engines-ad.mp4"><img src="/asap/motion/media/engines-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Two engines, one workspace</strong><span>0:22</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Two engines, one workspace</span></summary>
+<p class="tx-note">Silent screen recording, 0:22. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> “invoices 1” opens from the Shared folder in the explorer; the loader reads “Loading mssql · ASAP-finance…”.</li>
+  <li><time datetime="PT3S">0:03</time> Its “Invoices” table loads, with columns Id, Order Ref, Customer Ref, Amount Cents and Gl Account Id; the rows scroll down.</li>
+  <li><time datetime="PT6S">0:06</time> Hovering the “SQL Server · platform/finance” badge opens the “ASAP-finance” details: engine SQL Server, location platform/finance, database finance, TLS driver default, isolation shared_rls; supports read, write, upsert, batch writes, aggregates, schema read.</li>
+  <li><time datetime="PT9S">0:09</time> From the Selection menu, “Split editor right”: the invoices table now shows in two side-by-side panes.</li>
+  <li><time datetime="PT13S">0:13</time> “Pad Thai” opens in the left pane, with columns Id, Menu Id and Price Cents; its badge reads “SQLite · ASAP-restaurant.db”.</li>
+  <li><time datetime="PT17S">0:17</time> Hovering that badge shows the “ASAP-restaurant” details: engine SQLite, location ASAP-restaurant.db, TLS “Not applicable (local file)”, isolation shared_rls; supports read, write, upsert, batch writes, aggregates, schema read, schema changes. The right pane still shows the SQL Server invoices.</li>
+</ol>
+<p class="tx-ad"><a href="/asap/motion/media/engines-ad.mp4">Two engines, one workspace, version with spoken audio description (MP4, 0:22)</a></p></details></div>
+      <div class="vidbox"><a class="vid" href="/asap/motion/media/graph.mp4" data-webm="/asap/motion/media/graph-960.webm" data-title="9,980 records as one graph" data-tx="graph" data-ad="/asap/motion/media/graph-ad.mp4"><img src="/asap/motion/media/graph-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>9,980 records as one graph</strong><span>0:26</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: 9,980 records as one graph</span></summary>
+<p class="tx-note">Silent screen recording, 0:26. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Graph view in the Home tab, filter “Everything”, “9980 nodes · 9843 links”. The “basic3d.sphere” layout is clicked and the nodes form a coloured sphere.</li>
+  <li><time datetime="PT5S">0:05</time> The legend lists node types with counts: folder 361, page 852, tags 89, customers 400, products 400, employees 61, inventory 400, orders 400, order_items 400, projects 40, tasks 400, tickets 400.</li>
+  <li><time datetime="PT8S">0:08</time> The “basic3d.helix” layout is clicked: the nodes wind into spiral rings.</li>
+  <li><time datetime="PT11S">0:11</time> The “hierarchical3d” layout is clicked: the nodes stack into layered discs, seen face-on.</li>
+  <li><time datetime="PT19S">0:19</time> Dragging on the canvas rotates the view: the discs line up as a cone of coloured rings.</li>
+</ol>
+<p class="tx-ad"><a href="/asap/motion/media/graph-ad.mp4">9,980 records as one graph, version with spoken audio description (MP4, 0:26)</a></p></details></div>
+      <div class="vidbox"><a class="vid" href="/asap/motion/media/governance.mp4" data-webm="/asap/motion/media/governance-960.webm" data-title="Permissions, tested live" data-tx="governance" data-ad="/asap/motion/media/governance-ad.mp4"><img src="/asap/motion/media/governance-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Permissions, tested live</strong><span>0:23</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Permissions, tested live</span></summary>
+<p class="tx-note">Silent screen recording, 0:23. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Settings › Permissions: “Role × resource access matrix, field masks, and live decision testing”. Roles are in rows, resources in columns; cells cycle – → r → rw → rwd (view / edit / full); badges: M field mask, C attribute conditions, × explicit deny.</li>
+  <li><time datetime="PT4S">0:04</time> Scrolling reveals more roles; several cells carry a “C” (attribute conditions) badge.</li>
+  <li><time datetime="PT8S">0:08</time> Below the matrix: “Conditions &amp; field masks” with an “Inspect policy” selector, and “View as”: “Simulate a person from the roster against the live decision endpoint.”, with a “Test access” button.</li>
+  <li><time datetime="PT11S">0:11</time> The “Machines” page opens: “Your own computers, opened from ASAP”. workstation-01 and lab-node-02 (linux-x64) are Online, studio-mac (darwin-arm64) is Offline; fingerprints are masked.</li>
+  <li><time datetime="PT17S">0:17</time> The “AI agents” page opens: “The agents of your workspace, and what each may do”. Four built-in agents are listed: Database architect, Doc writer, Analyst, ASAP guide.</li>
+</ol>
+<p class="tx-ad"><a href="/asap/motion/media/governance-ad.mp4">Permissions, tested live, version with spoken audio description (MP4, 0:23)</a></p></details></div>
+      <div class="vidbox"><a class="vid" href="/asap/motion/media/whiteboard.mp4" data-webm="/asap/motion/media/whiteboard-960.webm" data-title="Whiteboard" data-tx="whiteboard" data-ad="/asap/motion/media/whiteboard-ad.mp4"><img src="/asap/motion/media/whiteboard-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Whiteboard</strong><span>0:22</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Whiteboard</span></summary>
+<p class="tx-note">Silent screen recording, 0:22. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Whiteboard tab, “Your Boards” list. The empty “Launch plan” board opens: blank canvas, drawing toolbar.</li>
+  <li><time datetime="PT6S">0:06</time> The rectangle tool is selected and a style panel opens (presets, stroke, background, width, sloppiness, edges). Two rounded boxes are drawn side by side.</li>
+  <li><time datetime="PT11S">0:11</time> Ellipse tool: an ellipse drawn below them.</li>
+  <li><time datetime="PT15S">0:15</time> Arrow tool: an arrow is drawn from the left box to the right box.</li>
+  <li><time datetime="PT18S">0:18</time> A second arrow runs from the right box down to the ellipse. The board shows “Saved”.</li>
+</ol>
+<p class="tx-ad"><a href="/asap/motion/media/whiteboard-ad.mp4">Whiteboard, version with spoken audio description (MP4, 0:22)</a></p></details></div>
+      <div class="vidbox"><a class="vid" href="/asap/motion/media/assistant.mp4" data-webm="/asap/motion/media/assistant-960.webm" data-title="Asking an agent" data-tx="assistant" data-ad="/asap/motion/media/assistant-ad.mp4"><img src="/asap/motion/media/assistant-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Asking an agent</strong><span>0:17</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Asking an agent</span></summary>
+<p class="tx-note">Silent screen recording, 0:17. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Assistant tab, new chat: “Good evening, Demo” and “How can I help you today?” above an “Ask ASAP AI…” box.</li>
+  <li><time datetime="PT3S">0:03</time> Typed: “Draft a follow-up plan for the five largest open invoices”.</li>
+  <li><time datetime="PT8S">0:08</time> Below the box: “Get better answers from your apps”, “Connect your own model”, Slack, Gmail, Google Drive, GitHub, Linear.</li>
+  <li><time datetime="PT11S">0:11</time> The pointer hovers the shortcuts “Summarize the open page”, “Catch up on this week”, “Find what I wrote” and “Draft a page”. The prompt is not sent.</li>
+</ol>
+<p class="tx-ad"><a href="/asap/motion/media/assistant-ad.mp4">Asking an agent, version with spoken audio description (MP4, 0:17)</a></p></details></div>
+      <div class="vidbox"><a class="vid" href="/asap/motion/media/calendar.mp4" data-webm="/asap/motion/media/calendar-960.webm" data-title="Calendar (in development)" data-tx="calendar" data-ad="/asap/motion/media/calendar-ad.mp4"><img src="/asap/motion/media/calendar-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Calendar</strong><span><span class="st dev">In development</span> 0:16</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Calendar (in development)</span></summary>
+<p class="tx-note">Silent screen recording, 0:16. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> ASAP Calendar, week of Nov 30 to Dec 6, with “Bridge architecture review” details open on the right. The view switches from Week to Month (December 2026).</li>
+  <li><time datetime="PT3S">0:03</time> Back to Week, then Agenda.</li>
+  <li><time datetime="PT6S">0:06</time> Agenda lists events by day, Mon Nov 30 to Sun Dec 6: “Calendar performance pass”, “Onboarding mentoring”, “Bridge architecture review”, “Focus block”, “BaaS sync smoke test”, “San Esteban”.</li>
+  <li><time datetime="PT9S">0:09</time> Week view again; the pointer rests on the event. Side panel: “Bridge architecture review”, calendar “Projects”, repeat “Weekly”, busy, “Add video meeting” checked, location “Localhost room”.</li>
+</ol>
+<p class="tx-ad"><a href="/asap/motion/media/calendar-ad.mp4">Calendar (in development), version with spoken audio description (MP4, 0:16)</a></p></details></div>
+    </div>
+  </section>
+
+  <section class="infra" data-agent="architect" data-say="Your data stays in its engine." id="infrastructure">
+    <div class="infra-in">
+      <div class="copy" data-reveal>
+        <p class="eyebrow">Infrastructure</p>
+        <h2>Your data stays in its engine.</h2>
+        <p>ASAP reads and writes where your data already lives. No copy to keep in sync, no migration to plan. Before we say an engine works, we run the same battery of checks against it.</p>
+        <a class="pill glass" href="#cta">Read how we test</a>
+      </div>
+      <div class="glasscard" data-reveal>
+        <table>
+          <caption>Conformance checks, run on 1 December 2026</caption>
+          <thead><tr><th scope="col">Engine</th><th scope="col">Passed</th><th scope="col">Skipped</th><th scope="col">Failed</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PostgreSQL</th><td>14</td><td>1</td><td>0</td></tr>
+            <tr><th scope="row">MySQL</th><td>14</td><td>4</td><td>0</td></tr>
+            <tr><th scope="row">SQLite</th><td>12</td><td>9</td><td>0</td></tr>
+            <tr><th scope="row">MongoDB</th><td>11</td><td>7</td><td>0</td></tr>
+            <tr><th scope="row">SQL Server</th><td>10</td><td>4</td><td>0</td></tr>
+            <tr><th scope="row">DynamoDB</th><td>9</td><td>5</td><td>0</td></tr>
+            <tr><th scope="row">HTTP / REST</th><td>6</td><td>6</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">Skipped checks are ones an engine cannot express. DynamoDB was tested against its local emulator.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" data-agent="analyst" data-say="Every number here was measured." id="trust">
+    <p class="eyebrow" data-reveal>Trust</p>
+    <h2 data-reveal>Built to be checked.</h2>
+    <div class="cols" data-reveal>
+      <div><h3>Status on every claim</h3><p>Each capability on this site is marked Available, In development or Planned — and only moves when it has passed its checks.</p></div>
+      <div><h3>Numbers we measured</h3><p>Every timing on this page comes with its method, date and machine. We re-run them before we change them.</p></div>
+      <div><h3>Approval before any agent write</h3><p>Agents propose; people decide. Nothing an agent changes is saved until a person approves it.</p></div>
+    </div>
+  </section>
+
+  <section class="cta" data-agent="guide" data-say="Ready when you are." id="cta">
+    <div class="cta-card" data-reveal>
+      <h2>Get early access.</h2>
+      <p>ASAP is in early access. Create your account with your work email: you confirm the address, then your workspace opens.</p>
+      <form class="ask" action="/signin/#create" method="post" novalidate aria-label="Create your account" data-asap-start>
+        <label class="ask-l" for="em">Work email</label><input id="em" type="email" placeholder="name@company.com" autocomplete="email" required aria-describedby="em-err">
+        <button class="pill" type="submit">Create your account</button>
+      </form>
+      <!-- GDPR art. 13 (grid C3): who collects, why, and where the rest is, at the point of collection. -->
+      <p class="formlegal">This opens the account form with your address filled in. Nothing is sent until you submit that form; ASAP then uses the address to create your account and sign you in. <a href="/legal/privacy-policy/">How long we keep it and your rights</a></p>
+      <div class="formerr" id="em-err" role="alert"></div>
+      <div class="formnote" role="status"></div>
+    </div>
+  </section>
+
+  <!-- Stay in the loop: product notes + real changelog -->
+  <section class="loop" data-agent="writer" data-say="I only write when something ships." id="loop">
+    <div class="loop-in">
+      <div class="loop-sub" data-reveal>
+        <p class="eyebrow">Changelog</p>
+        <h2>Stay in the loop.</h2>
+        <p>Product notes when something ships. Nothing else.</p>
+        <NewsletterForm />
+      </div>
+      <div class="log" data-reveal>
+        <h3>Latest changes <span class="tag">development build</span></h3>
+        <ol>
+          <li><time datetime="2026-11-28">28 Nov 2026</time><p>A phone layout: bottom tabs, stacked pages and real back navigation.</p></li>
+          <li><time datetime="2026-11-27">27 Nov 2026</time><p>One top bar for search, commands, settings, the assistant, people and help.</p></li>
+          <li><time datetime="2026-11-27">27 Nov 2026</time><p>A theme gallery: customise, duplicate, and import or export themes as files.</p></li>
+          <li><time datetime="2026-11-27">27 Nov 2026</time><p>Paired computers stay remembered for files and terminal — up to 12 hours idle, within 30 days.</p></li>
+          <li><time datetime="2026-11-27">27 Nov 2026</time><p>Familiar code-editor shortcuts, plus Go back and Go forward.</p></li>
+        </ol>
+        <a class="more" href="#loop">Full changelog <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</AsapLayout>
+
+<script>
+	// "Create your account": the address goes to the account form through this tab's session storage, never in a URL.
+	const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+	const form = document.querySelector<HTMLFormElement>('form[data-asap-start]');
+	if (form) {
+		const input = form.querySelector('input') as HTMLInputElement;
+		const err = document.getElementById('em-err') as HTMLElement;
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const email = input.value.trim();
+			const ok = EMAIL.test(email);
+			input.setAttribute('aria-invalid', String(!ok));
+			if (!ok) {
+				err.textContent = `Work email: ${email ? 'this is not an email address' : 'this field is empty'}. Enter an address like name@company.com.`;
+				input.focus();
+				return;
+			}
+			err.textContent = '';
+			try { sessionStorage.setItem('asap-signup-email', email); } catch { /* storage off: the form opens empty */ }
+			location.href = '/signin/#create';
+		});
+	}
+</script>
